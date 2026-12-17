@@ -70,11 +70,15 @@ Named Subscriptions, Projektionen, Read-Model-Query, Snapshots, Admin).
 
 ## Regenerieren
 
-Der generierte Code ist eingecheckt. Nach Änderungen an `replaydb.proto` im
-Hauptrepo hierher kopieren und neu generieren:
+Die Stubs werden beim Release des Hauptrepos automatisch neu generiert, wenn
+sich `replaydb.proto` geändert hat (Workflow `SDK-Sync` im
+[Hauptrepo](https://github.com/replay-db/replaydb)). Die Generator-Logik liegt
+zentral im Hauptrepo (`scripts/generate-sdks.sh`), nicht in diesem Repo.
+Manuell aus einem Hauptrepo-Checkout:
 
 ```sh
-bash scripts/generate.sh   # protoc + protoc-gen-grpc-java im PATH
+bash scripts/generate-sdks.sh generate java <pfad-zu-diesem-checkout>
+# Voraussetzung: protoc im PATH, protoc-gen-grpc-java im PATH oder $GRPC_JAVA_PLUGIN
 ```
 
 ## Versionierung
