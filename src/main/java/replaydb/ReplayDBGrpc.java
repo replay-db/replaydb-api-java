@@ -1078,9 +1078,8 @@ public final class ReplayDBGrpc {
     /**
      * <pre>
      * Vorwärts-Lesen des globalen Logs ab `from_seq` (0 = vom Anfang, sonst
-     * Events mit global_seq &gt;= from_seq), aufsteigend, max Events. Liegt
-     * `from_seq` vor der frühesten verfügbaren Position (Retention), terminiert
-     * der RPC mit OutOfRange + PositionExpiredDetail.
+     * Events mit global_seq &gt;= from_seq), aufsteigend, max Events. Das Log ist
+     * strikt append-only; alle geschriebenen Positionen bleiben lesbar.
      * </pre>
      */
     default void readAll(replaydb.Replaydb.ReadAllRequest request,
@@ -1147,7 +1146,8 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Löscht State und optional die Dead-Letter-Queue; nur wenn inaktiv.
+     * Löscht ausschließlich Subscription-State; nur wenn inaktiv. Die
+     * Dead-Letter-Queue bleibt als strikt append-only Stream erhalten.
      * </pre>
      */
     default void deleteSubscription(replaydb.Replaydb.DeleteSubscriptionRequest request,
@@ -1338,7 +1338,8 @@ public final class ReplayDBGrpc {
      * ---- Snapshots (M3, T7.4/T7.8) ----
      * Client-supplied, opake Bytes (A8 — die DB kennt keine Aggregat-
      * Schemas); pro Stream genau ein Snapshot (überschreibt). Durable bei
-     * Ack (synchroner Flush, M3.6.3).
+     * Ack: synchroner LSM-Flush + fsync (M3.6.3) — Snapshots sind System-
+     * State in der LSM, nicht Teil des Append-Logs.
      * </pre>
      */
     default void setSnapshot(replaydb.Replaydb.SetSnapshotRequest request,
@@ -1348,8 +1349,8 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Liefert found/version/payload/first_available_version; kein Snapshot
-     * → found = false (kein Fehler).
+     * Liefert found/version/payload; kein Snapshot → found = false (kein
+     * Fehler).
      * </pre>
      */
     default void getSnapshot(replaydb.Replaydb.GetSnapshotRequest request,
@@ -1499,9 +1500,8 @@ public final class ReplayDBGrpc {
     /**
      * <pre>
      * Vorwärts-Lesen des globalen Logs ab `from_seq` (0 = vom Anfang, sonst
-     * Events mit global_seq &gt;= from_seq), aufsteigend, max Events. Liegt
-     * `from_seq` vor der frühesten verfügbaren Position (Retention), terminiert
-     * der RPC mit OutOfRange + PositionExpiredDetail.
+     * Events mit global_seq &gt;= from_seq), aufsteigend, max Events. Das Log ist
+     * strikt append-only; alle geschriebenen Positionen bleiben lesbar.
      * </pre>
      */
     public void readAll(replaydb.Replaydb.ReadAllRequest request,
@@ -1574,7 +1574,8 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Löscht State und optional die Dead-Letter-Queue; nur wenn inaktiv.
+     * Löscht ausschließlich Subscription-State; nur wenn inaktiv. Die
+     * Dead-Letter-Queue bleibt als strikt append-only Stream erhalten.
      * </pre>
      */
     public void deleteSubscription(replaydb.Replaydb.DeleteSubscriptionRequest request,
@@ -1781,7 +1782,8 @@ public final class ReplayDBGrpc {
      * ---- Snapshots (M3, T7.4/T7.8) ----
      * Client-supplied, opake Bytes (A8 — die DB kennt keine Aggregat-
      * Schemas); pro Stream genau ein Snapshot (überschreibt). Durable bei
-     * Ack (synchroner Flush, M3.6.3).
+     * Ack: synchroner LSM-Flush + fsync (M3.6.3) — Snapshots sind System-
+     * State in der LSM, nicht Teil des Append-Logs.
      * </pre>
      */
     public void setSnapshot(replaydb.Replaydb.SetSnapshotRequest request,
@@ -1792,8 +1794,8 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Liefert found/version/payload/first_available_version; kein Snapshot
-     * → found = false (kein Fehler).
+     * Liefert found/version/payload; kein Snapshot → found = false (kein
+     * Fehler).
      * </pre>
      */
     public void getSnapshot(replaydb.Replaydb.GetSnapshotRequest request,
@@ -1931,9 +1933,8 @@ public final class ReplayDBGrpc {
     /**
      * <pre>
      * Vorwärts-Lesen des globalen Logs ab `from_seq` (0 = vom Anfang, sonst
-     * Events mit global_seq &gt;= from_seq), aufsteigend, max Events. Liegt
-     * `from_seq` vor der frühesten verfügbaren Position (Retention), terminiert
-     * der RPC mit OutOfRange + PositionExpiredDetail.
+     * Events mit global_seq &gt;= from_seq), aufsteigend, max Events. Das Log ist
+     * strikt append-only; alle geschriebenen Positionen bleiben lesbar.
      * </pre>
      */
     @io.grpc.ExperimentalApi("https://github.com/grpc/grpc-java/issues/10918")
@@ -2004,7 +2005,8 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Löscht State und optional die Dead-Letter-Queue; nur wenn inaktiv.
+     * Löscht ausschließlich Subscription-State; nur wenn inaktiv. Die
+     * Dead-Letter-Queue bleibt als strikt append-only Stream erhalten.
      * </pre>
      */
     public replaydb.Replaydb.DeleteSubscriptionResponse deleteSubscription(replaydb.Replaydb.DeleteSubscriptionRequest request) throws io.grpc.StatusException {
@@ -2199,7 +2201,8 @@ public final class ReplayDBGrpc {
      * ---- Snapshots (M3, T7.4/T7.8) ----
      * Client-supplied, opake Bytes (A8 — die DB kennt keine Aggregat-
      * Schemas); pro Stream genau ein Snapshot (überschreibt). Durable bei
-     * Ack (synchroner Flush, M3.6.3).
+     * Ack: synchroner LSM-Flush + fsync (M3.6.3) — Snapshots sind System-
+     * State in der LSM, nicht Teil des Append-Logs.
      * </pre>
      */
     public replaydb.Replaydb.SetSnapshotResponse setSnapshot(replaydb.Replaydb.SetSnapshotRequest request) throws io.grpc.StatusException {
@@ -2209,8 +2212,8 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Liefert found/version/payload/first_available_version; kein Snapshot
-     * → found = false (kein Fehler).
+     * Liefert found/version/payload; kein Snapshot → found = false (kein
+     * Fehler).
      * </pre>
      */
     public replaydb.Replaydb.SnapshotInfo getSnapshot(replaydb.Replaydb.GetSnapshotRequest request) throws io.grpc.StatusException {
@@ -2345,9 +2348,8 @@ public final class ReplayDBGrpc {
     /**
      * <pre>
      * Vorwärts-Lesen des globalen Logs ab `from_seq` (0 = vom Anfang, sonst
-     * Events mit global_seq &gt;= from_seq), aufsteigend, max Events. Liegt
-     * `from_seq` vor der frühesten verfügbaren Position (Retention), terminiert
-     * der RPC mit OutOfRange + PositionExpiredDetail.
+     * Events mit global_seq &gt;= from_seq), aufsteigend, max Events. Das Log ist
+     * strikt append-only; alle geschriebenen Positionen bleiben lesbar.
      * </pre>
      */
     public java.util.Iterator<replaydb.Replaydb.ReadResult> readAll(
@@ -2402,7 +2404,8 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Löscht State und optional die Dead-Letter-Queue; nur wenn inaktiv.
+     * Löscht ausschließlich Subscription-State; nur wenn inaktiv. Die
+     * Dead-Letter-Queue bleibt als strikt append-only Stream erhalten.
      * </pre>
      */
     public replaydb.Replaydb.DeleteSubscriptionResponse deleteSubscription(replaydb.Replaydb.DeleteSubscriptionRequest request) {
@@ -2595,7 +2598,8 @@ public final class ReplayDBGrpc {
      * ---- Snapshots (M3, T7.4/T7.8) ----
      * Client-supplied, opake Bytes (A8 — die DB kennt keine Aggregat-
      * Schemas); pro Stream genau ein Snapshot (überschreibt). Durable bei
-     * Ack (synchroner Flush, M3.6.3).
+     * Ack: synchroner LSM-Flush + fsync (M3.6.3) — Snapshots sind System-
+     * State in der LSM, nicht Teil des Append-Logs.
      * </pre>
      */
     public replaydb.Replaydb.SetSnapshotResponse setSnapshot(replaydb.Replaydb.SetSnapshotRequest request) {
@@ -2605,8 +2609,8 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Liefert found/version/payload/first_available_version; kein Snapshot
-     * → found = false (kein Fehler).
+     * Liefert found/version/payload; kein Snapshot → found = false (kein
+     * Fehler).
      * </pre>
      */
     public replaydb.Replaydb.SnapshotInfo getSnapshot(replaydb.Replaydb.GetSnapshotRequest request) {
@@ -2756,7 +2760,8 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Löscht State und optional die Dead-Letter-Queue; nur wenn inaktiv.
+     * Löscht ausschließlich Subscription-State; nur wenn inaktiv. Die
+     * Dead-Letter-Queue bleibt als strikt append-only Stream erhalten.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<replaydb.Replaydb.DeleteSubscriptionResponse> deleteSubscription(
@@ -2939,7 +2944,8 @@ public final class ReplayDBGrpc {
      * ---- Snapshots (M3, T7.4/T7.8) ----
      * Client-supplied, opake Bytes (A8 — die DB kennt keine Aggregat-
      * Schemas); pro Stream genau ein Snapshot (überschreibt). Durable bei
-     * Ack (synchroner Flush, M3.6.3).
+     * Ack: synchroner LSM-Flush + fsync (M3.6.3) — Snapshots sind System-
+     * State in der LSM, nicht Teil des Append-Logs.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<replaydb.Replaydb.SetSnapshotResponse> setSnapshot(
@@ -2950,8 +2956,8 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Liefert found/version/payload/first_available_version; kein Snapshot
-     * → found = false (kein Fehler).
+     * Liefert found/version/payload; kein Snapshot → found = false (kein
+     * Fehler).
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<replaydb.Replaydb.SnapshotInfo> getSnapshot(

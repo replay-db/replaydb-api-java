@@ -205,7 +205,7 @@ public final class Replaydb extends com.google.protobuf.GeneratedFile {
      * ReadAll die Seqs &lt;= from_seq absteigend. from = 0 heißt hier „ab Head“
      * (letzte Version bzw. last_global_seq). Paging rückwärts: nächste Seite
      * mit from = kleinste gelieferte Position − 1; Ende bei leerer Seite
-     * bzw. kleinster vorhandener Position (Retention/Truncation beachten).
+     * bzw. beim Erreichen der Position 1 (strikt append-only, ohne Lücken).
      * </pre>
      *
      * <code>BACKWARDS = 1;</code>
@@ -237,7 +237,7 @@ public final class Replaydb extends com.google.protobuf.GeneratedFile {
      * ReadAll die Seqs &lt;= from_seq absteigend. from = 0 heißt hier „ab Head“
      * (letzte Version bzw. last_global_seq). Paging rückwärts: nächste Seite
      * mit from = kleinste gelieferte Position − 1; Ende bei leerer Seite
-     * bzw. kleinster vorhandener Position (Retention/Truncation beachten).
+     * bzw. beim Erreichen der Position 1 (strikt append-only, ohne Lücken).
      * </pre>
      *
      * <code>BACKWARDS = 1;</code>
@@ -910,8 +910,11 @@ public final class Replaydb extends com.google.protobuf.GeneratedFile {
 
   /**
    * <pre>
-   * Durability-Level (DESIGN.md 3): globaler Default, per Stream über Metadaten
-   * übersteuerbar.
+   * Durability-Level (DESIGN.md 3): seit Log-Manifest v2 gibt es NUR noch
+   * ALWAYS — der Server fsync't vor jedem Manifest-Update und vor dem Ack,
+   * das Manifest ist die Commit-Grenze. Die früheren Levels PERIODIC/NEVER
+   * sind entfernt; Nummern und Namen bleiben reserviert, damit alte Clients
+   * sauber ablehnbar bleiben (serverseitige Konversion → InvalidArgument).
    * </pre>
    *
    * Protobuf enum {@code replaydb.FsyncLevel}
@@ -920,29 +923,12 @@ public final class Replaydb extends com.google.protobuf.GeneratedFile {
       implements com.google.protobuf.ProtocolMessageEnum {
     /**
      * <pre>
-     * fsync vor Ack — acked = durable.
+     * fsync vor Manifest-Update und Ack — acked = committet.
      * </pre>
      *
      * <code>ALWAYS = 0;</code>
      */
     ALWAYS(0),
-    /**
-     * <pre>
-     * fsync alle fsync_periodic_ms Millisekunden.
-     * </pre>
-     *
-     * <code>PERIODIC = 1;</code>
-     */
-    PERIODIC(1),
-    /**
-     * <pre>
-     * Nur OS-Page-Cache: überlebt Prozess-Crash (`kill -9`), nicht
-     * Kernel-Panik/Stromausfall.
-     * </pre>
-     *
-     * <code>NEVER = 2;</code>
-     */
-    NEVER(2),
     UNRECOGNIZED(-1),
     ;
 
@@ -957,29 +943,12 @@ public final class Replaydb extends com.google.protobuf.GeneratedFile {
     }
     /**
      * <pre>
-     * fsync vor Ack — acked = durable.
+     * fsync vor Manifest-Update und Ack — acked = committet.
      * </pre>
      *
      * <code>ALWAYS = 0;</code>
      */
     public static final int ALWAYS_VALUE = 0;
-    /**
-     * <pre>
-     * fsync alle fsync_periodic_ms Millisekunden.
-     * </pre>
-     *
-     * <code>PERIODIC = 1;</code>
-     */
-    public static final int PERIODIC_VALUE = 1;
-    /**
-     * <pre>
-     * Nur OS-Page-Cache: überlebt Prozess-Crash (`kill -9`), nicht
-     * Kernel-Panik/Stromausfall.
-     * </pre>
-     *
-     * <code>NEVER = 2;</code>
-     */
-    public static final int NEVER_VALUE = 2;
 
 
     public final int getNumber() {
@@ -1007,8 +976,6 @@ public final class Replaydb extends com.google.protobuf.GeneratedFile {
     public static FsyncLevel forNumber(int value) {
       switch (value) {
         case 0: return ALWAYS;
-        case 1: return PERIODIC;
-        case 2: return NEVER;
         default: return null;
       }
     }
@@ -1096,10 +1063,8 @@ public final class Replaydb extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Fehlgeschlagen: der letzte Schritt endete mit Handler-Fehler, Trap
-     * oder Limit-Verstoß (Fehlertext in ProjectionInfo.error), oder die
-     * Start-/Checkpoint-Position liegt unter der frühesten verfügbaren
-     * Position (Retention → PositionExpiredDetail). Kein Auto-Retry in v1:
-     * StartProjection resumt ab Checkpoint, ResetProjection baut neu.
+     * oder Limit-Verstoß (Fehlertext in ProjectionInfo.error). Kein Auto-Retry
+     * in v1: StartProjection resumt ab Checkpoint, ResetProjection baut neu.
      * </pre>
      *
      * <code>FAILED = 2;</code>
@@ -1138,10 +1103,8 @@ public final class Replaydb extends com.google.protobuf.GeneratedFile {
     /**
      * <pre>
      * Fehlgeschlagen: der letzte Schritt endete mit Handler-Fehler, Trap
-     * oder Limit-Verstoß (Fehlertext in ProjectionInfo.error), oder die
-     * Start-/Checkpoint-Position liegt unter der frühesten verfügbaren
-     * Position (Retention → PositionExpiredDetail). Kein Auto-Retry in v1:
-     * StartProjection resumt ab Checkpoint, ResetProjection baut neu.
+     * oder Limit-Verstoß (Fehlertext in ProjectionInfo.error). Kein Auto-Retry
+     * in v1: StartProjection resumt ab Checkpoint, ResetProjection baut neu.
      * </pre>
      *
      * <code>FAILED = 2;</code>
@@ -6217,7 +6180,9 @@ com.google.protobuf.ByteString defaultValue) {
   }
   /**
    * <pre>
-   * Antwort auf Append: der Batch wurde committet.
+   * Antwort auf Append: der Batch wurde committet — die Daten sind gefsync't,
+   * das Log-Manifest (v2) auf den neuen Stand gezogen (Commit-Grenze) und
+   * erst danach wird geackt.
    * </pre>
    *
    * Protobuf type {@code replaydb.AppendResponse}
@@ -6583,7 +6548,9 @@ com.google.protobuf.ByteString defaultValue) {
     }
     /**
      * <pre>
-     * Antwort auf Append: der Batch wurde committet.
+     * Antwort auf Append: der Batch wurde committet — die Daten sind gefsync't,
+     * das Log-Manifest (v2) auf den neuen Stand gezogen (Commit-Grenze) und
+     * erst danach wird geackt.
      * </pre>
      *
      * Protobuf type {@code replaydb.AppendResponse}
@@ -23604,8 +23571,7 @@ com.google.protobuf.ByteString defaultValue) {
 
     /**
      * <pre>
-     * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-     * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+     * Maschinell auswertbarer Grund als ErrorDetail.
      * </pre>
      *
      * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -23614,8 +23580,7 @@ com.google.protobuf.ByteString defaultValue) {
     boolean hasDetail();
     /**
      * <pre>
-     * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-     * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+     * Maschinell auswertbarer Grund als ErrorDetail.
      * </pre>
      *
      * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -23624,8 +23589,7 @@ com.google.protobuf.ByteString defaultValue) {
     replaydb.Replaydb.ErrorDetail getDetail();
     /**
      * <pre>
-     * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-     * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+     * Maschinell auswertbarer Grund als ErrorDetail.
      * </pre>
      *
      * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -23732,8 +23696,7 @@ com.google.protobuf.ByteString defaultValue) {
     private replaydb.Replaydb.ErrorDetail detail_;
     /**
      * <pre>
-     * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-     * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+     * Maschinell auswertbarer Grund als ErrorDetail.
      * </pre>
      *
      * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -23745,8 +23708,7 @@ com.google.protobuf.ByteString defaultValue) {
     }
     /**
      * <pre>
-     * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-     * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+     * Maschinell auswertbarer Grund als ErrorDetail.
      * </pre>
      *
      * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -23758,8 +23720,7 @@ com.google.protobuf.ByteString defaultValue) {
     }
     /**
      * <pre>
-     * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-     * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+     * Maschinell auswertbarer Grund als ErrorDetail.
      * </pre>
      *
      * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -24218,8 +24179,7 @@ com.google.protobuf.ByteString defaultValue) {
           replaydb.Replaydb.ErrorDetail, replaydb.Replaydb.ErrorDetail.Builder, replaydb.Replaydb.ErrorDetailOrBuilder> detailBuilder_;
       /**
        * <pre>
-       * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-       * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+       * Maschinell auswertbarer Grund als ErrorDetail.
        * </pre>
        *
        * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -24230,8 +24190,7 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-       * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+       * Maschinell auswertbarer Grund als ErrorDetail.
        * </pre>
        *
        * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -24246,8 +24205,7 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-       * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+       * Maschinell auswertbarer Grund als ErrorDetail.
        * </pre>
        *
        * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -24265,8 +24223,7 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-       * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+       * Maschinell auswertbarer Grund als ErrorDetail.
        * </pre>
        *
        * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -24278,8 +24235,7 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-       * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+       * Maschinell auswertbarer Grund als ErrorDetail.
        * </pre>
        *
        * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -24304,8 +24260,7 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-       * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+       * Maschinell auswertbarer Grund als ErrorDetail.
        * </pre>
        *
        * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -24322,8 +24277,7 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-       * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+       * Maschinell auswertbarer Grund als ErrorDetail.
        * </pre>
        *
        * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -24335,8 +24289,7 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-       * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+       * Maschinell auswertbarer Grund als ErrorDetail.
        * </pre>
        *
        * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -24351,8 +24304,7 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Maschinell auswertbarer Grund, z. B. PositionExpired: Checkpoint vor
-       * frühester verfügbarer Position (Retention) — keine stillen Datenlücken.
+       * Maschinell auswertbarer Grund als ErrorDetail.
        * </pre>
        *
        * <code>.replaydb.ErrorDetail detail = 2;</code>
@@ -27320,479 +27272,6 @@ com.google.protobuf.ByteString defaultValue) {
 
     @java.lang.Override
     public replaydb.Replaydb.WrongExpectedVersionDetail getDefaultInstanceForType() {
-      return DEFAULT_INSTANCE;
-    }
-
-  }
-
-  public interface PositionExpiredDetailOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:replaydb.PositionExpiredDetail)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <pre>
-     * Früheste noch verfügbare global_seq.
-     * </pre>
-     *
-     * <code>uint64 earliest_available = 1;</code>
-     * @return The earliestAvailable.
-     */
-    long getEarliestAvailable();
-  }
-  /**
-   * <pre>
-   * Rich-Error-Detail zu POSITION_EXPIRED (Statuscode OutOfRange): die
-   * angefragte Position liegt vor der frühesten verfügbaren Position —
-   * Retention hat den Log-Kopf abgeschnitten.
-   * </pre>
-   *
-   * Protobuf type {@code replaydb.PositionExpiredDetail}
-   */
-  public static final class PositionExpiredDetail extends
-      com.google.protobuf.GeneratedMessage implements
-      // @@protoc_insertion_point(message_implements:replaydb.PositionExpiredDetail)
-      PositionExpiredDetailOrBuilder {
-  private static final long serialVersionUID = 0L;
-    static {
-      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
-        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
-        /* major= */ 4,
-        /* minor= */ 37,
-        /* patch= */ 0,
-        /* suffix= */ "",
-        "PositionExpiredDetail");
-    }
-    // Use PositionExpiredDetail.newBuilder() to construct.
-    private PositionExpiredDetail(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
-      super(builder);
-    }
-    private PositionExpiredDetail() {
-    }
-
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return replaydb.Replaydb.internal_static_replaydb_PositionExpiredDetail_descriptor;
-    }
-
-    @java.lang.Override
-    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
-      return replaydb.Replaydb.internal_static_replaydb_PositionExpiredDetail_descriptor;
-    }
-
-    @java.lang.Override
-    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return replaydb.Replaydb.internal_static_replaydb_PositionExpiredDetail_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              replaydb.Replaydb.PositionExpiredDetail.class, replaydb.Replaydb.PositionExpiredDetail.Builder.class);
-    }
-
-    private int bitField0_;
-    public static final int EARLIEST_AVAILABLE_FIELD_NUMBER = 1;
-    private long earliestAvailable_ = 0L;
-    /**
-     * <pre>
-     * Früheste noch verfügbare global_seq.
-     * </pre>
-     *
-     * <code>uint64 earliest_available = 1;</code>
-     * @return The earliestAvailable.
-     */
-    @java.lang.Override
-    public long getEarliestAvailable() {
-      return earliestAvailable_;
-    }
-
-    private byte memoizedIsInitialized = -1;
-    @java.lang.Override
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    @java.lang.Override
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      if (earliestAvailable_ != 0L) {
-        output.writeUInt64(1, earliestAvailable_);
-      }
-      getUnknownFields().writeTo(output);
-    }
-    private int computeSerializedSize_0() {
-      int size = 0;
-      if (earliestAvailable_ != 0L) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt64Size(1, earliestAvailable_);
-      }
-      return size;
-    }
-    @java.lang.Override
-    public int getSerializedSize() {
-      int size = memoizedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      size += computeSerializedSize_0();
-      size += getUnknownFields().getSerializedSize();
-      memoizedSize = size;
-      return size;
-    }
-
-    @java.lang.Override
-    public boolean equals(final java.lang.Object obj) {
-      if (obj == this) {
-       return true;
-      }
-      if (!(obj instanceof replaydb.Replaydb.PositionExpiredDetail)) {
-        return super.equals(obj);
-      }
-      replaydb.Replaydb.PositionExpiredDetail other = (replaydb.Replaydb.PositionExpiredDetail) obj;
-
-      if (getEarliestAvailable()
-          != other.getEarliestAvailable()) return false;
-      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
-      return true;
-    }
-
-    @java.lang.Override
-    public int hashCode() {
-      if (memoizedHashCode != 0) {
-        return memoizedHashCode;
-      }
-      int hash = 41;
-      hash = (19 * hash) + getDescriptor().hashCode();
-      hash = (37 * hash) + EARLIEST_AVAILABLE_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-          getEarliestAvailable());
-      hash = (29 * hash) + getUnknownFields().hashCode();
-      memoizedHashCode = hash;
-      return hash;
-    }
-
-    public static replaydb.Replaydb.PositionExpiredDetail parseFrom(
-        java.nio.ByteBuffer data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static replaydb.Replaydb.PositionExpiredDetail parseFrom(
-        java.nio.ByteBuffer data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static replaydb.Replaydb.PositionExpiredDetail parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static replaydb.Replaydb.PositionExpiredDetail parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static replaydb.Replaydb.PositionExpiredDetail parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static replaydb.Replaydb.PositionExpiredDetail parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static replaydb.Replaydb.PositionExpiredDetail parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessage
-          .parseWithIOException(PARSER, input);
-    }
-    public static replaydb.Replaydb.PositionExpiredDetail parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessage
-          .parseWithIOException(PARSER, input, extensionRegistry);
-    }
-
-    public static replaydb.Replaydb.PositionExpiredDetail parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessage
-          .parseDelimitedWithIOException(PARSER, input);
-    }
-
-    public static replaydb.Replaydb.PositionExpiredDetail parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessage
-          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
-    }
-    public static replaydb.Replaydb.PositionExpiredDetail parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessage
-          .parseWithIOException(PARSER, input);
-    }
-    public static replaydb.Replaydb.PositionExpiredDetail parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessage
-          .parseWithIOException(PARSER, input, extensionRegistry);
-    }
-
-    @java.lang.Override
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder() {
-      return DEFAULT_INSTANCE.toBuilder();
-    }
-    public static Builder newBuilder(replaydb.Replaydb.PositionExpiredDetail prototype) {
-      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
-    }
-    @java.lang.Override
-    public Builder toBuilder() {
-      return this == DEFAULT_INSTANCE
-          ? new Builder() : new Builder().mergeFrom(this);
-    }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * <pre>
-     * Rich-Error-Detail zu POSITION_EXPIRED (Statuscode OutOfRange): die
-     * angefragte Position liegt vor der frühesten verfügbaren Position —
-     * Retention hat den Log-Kopf abgeschnitten.
-     * </pre>
-     *
-     * Protobuf type {@code replaydb.PositionExpiredDetail}
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:replaydb.PositionExpiredDetail)
-        replaydb.Replaydb.PositionExpiredDetailOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return replaydb.Replaydb.internal_static_replaydb_PositionExpiredDetail_descriptor;
-      }
-
-      @java.lang.Override
-      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return replaydb.Replaydb.internal_static_replaydb_PositionExpiredDetail_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                replaydb.Replaydb.PositionExpiredDetail.class, replaydb.Replaydb.PositionExpiredDetail.Builder.class);
-      }
-
-      // Construct using replaydb.Replaydb.PositionExpiredDetail.newBuilder()
-      private Builder() {
-
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
-        super(parent);
-
-      }
-      @java.lang.Override
-      public Builder clear() {
-        super.clear();
-        bitField0_ = 0;
-        earliestAvailable_ = 0L;
-        return this;
-      }
-
-      @java.lang.Override
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return replaydb.Replaydb.internal_static_replaydb_PositionExpiredDetail_descriptor;
-      }
-
-      @java.lang.Override
-      public replaydb.Replaydb.PositionExpiredDetail getDefaultInstanceForType() {
-        return replaydb.Replaydb.PositionExpiredDetail.getDefaultInstance();
-      }
-
-      @java.lang.Override
-      public replaydb.Replaydb.PositionExpiredDetail build() {
-        replaydb.Replaydb.PositionExpiredDetail result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      @java.lang.Override
-      public replaydb.Replaydb.PositionExpiredDetail buildPartial() {
-        replaydb.Replaydb.PositionExpiredDetail result = new replaydb.Replaydb.PositionExpiredDetail(this);
-        if (bitField0_ != 0) { buildPartial_autosplit_0(result); }
-        onBuilt();
-        return result;
-      }
-
-      private void buildPartial_autosplit_0(replaydb.Replaydb.PositionExpiredDetail result) {
-        int from_bitField0_ = bitField0_;
-        int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.earliestAvailable_ = earliestAvailable_;
-          
-        }
-        result.bitField0_ |= to_bitField0_;
-      }
-
-      @java.lang.Override
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof replaydb.Replaydb.PositionExpiredDetail) {
-          return mergeFrom((replaydb.Replaydb.PositionExpiredDetail)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(replaydb.Replaydb.PositionExpiredDetail other) {
-        if (other == replaydb.Replaydb.PositionExpiredDetail.getDefaultInstance()) return this;
-        if (other.getEarliestAvailable() != 0L) {
-          setEarliestAvailable(other.getEarliestAvailable());
-        }
-        this.mergeUnknownFields(other.getUnknownFields());
-        onChanged();
-        return this;
-      }
-
-      @java.lang.Override
-      public final boolean isInitialized() {
-        return true;
-      }
-
-      @java.lang.Override
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        java.util.Objects.requireNonNull(extensionRegistry);
-        try {
-          boolean done = false;
-          while (!done) {
-            int tag = input.readTag();
-            switch (tag) {
-              case 0:
-                done = true;
-                break;
-              case 8: {
-                earliestAvailable_ = input.readUInt64();
-                bitField0_ |= 0x00000001;
-                break;
-              } // case 8
-              default: {
-                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
-                  done = true; // was an endgroup tag
-                }
-                break;
-              } // default:
-            } // switch (tag)
-          } // while (!done)
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          throw e.unwrapIOException();
-        } finally {
-          onChanged();
-        } // finally
-        return this;
-      }
-      private int bitField0_;
-
-      private long earliestAvailable_ ;
-      /**
-       * <pre>
-       * Früheste noch verfügbare global_seq.
-       * </pre>
-       *
-       * <code>uint64 earliest_available = 1;</code>
-       * @return The earliestAvailable.
-       */
-      @java.lang.Override
-      public long getEarliestAvailable() {
-        return earliestAvailable_;
-      }
-      /**
-       * <pre>
-       * Früheste noch verfügbare global_seq.
-       * </pre>
-       *
-       * <code>uint64 earliest_available = 1;</code>
-       * @param value The earliestAvailable to set.
-       * @return This builder for chaining.
-       */
-      public Builder setEarliestAvailable(long value) {
-
-        earliestAvailable_ = value;
-        bitField0_ |= 0x00000001;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Früheste noch verfügbare global_seq.
-       * </pre>
-       *
-       * <code>uint64 earliest_available = 1;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearEarliestAvailable() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        earliestAvailable_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      // @@protoc_insertion_point(builder_scope:replaydb.PositionExpiredDetail)
-    }
-
-    // @@protoc_insertion_point(class_scope:replaydb.PositionExpiredDetail)
-    private static final replaydb.Replaydb.PositionExpiredDetail DEFAULT_INSTANCE;
-    static {
-      DEFAULT_INSTANCE = new replaydb.Replaydb.PositionExpiredDetail();
-    }
-
-    public static replaydb.Replaydb.PositionExpiredDetail getDefaultInstance() {
-      return DEFAULT_INSTANCE;
-    }
-
-    private static final com.google.protobuf.Parser<PositionExpiredDetail>
-        PARSER = new com.google.protobuf.AbstractParser<PositionExpiredDetail>() {
-      @java.lang.Override
-      public PositionExpiredDetail parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        Builder builder = newBuilder();
-        try {
-          builder.mergeFrom(input, extensionRegistry);
-        } catch (java.lang.Exception e) {
-          wrapAndThrowParseException(e, builder);
-        }
-        return builder.buildPartial();
-      }
-    };
-
-    public static com.google.protobuf.Parser<PositionExpiredDetail> parser() {
-      return PARSER;
-    }
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<PositionExpiredDetail> getParserForType() {
-      return PARSER;
-    }
-
-    @java.lang.Override
-    public replaydb.Replaydb.PositionExpiredDetail getDefaultInstanceForType() {
       return DEFAULT_INSTANCE;
     }
 
@@ -31030,21 +30509,6 @@ com.google.protobuf.ByteString defaultValue) {
     replaydb.Replaydb.WrongExpectedVersionDetailOrBuilder getWrongExpectedVersionOrBuilder();
 
     /**
-     * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-     * @return Whether the positionExpired field is set.
-     */
-    boolean hasPositionExpired();
-    /**
-     * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-     * @return The positionExpired.
-     */
-    replaydb.Replaydb.PositionExpiredDetail getPositionExpired();
-    /**
-     * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-     */
-    replaydb.Replaydb.PositionExpiredDetailOrBuilder getPositionExpiredOrBuilder();
-
-    /**
      * <code>.replaydb.UniqueViolationDetail unique_violation = 3;</code>
      * @return Whether the uniqueViolation field is set.
      */
@@ -31163,7 +30627,6 @@ com.google.protobuf.ByteString defaultValue) {
         implements com.google.protobuf.Internal.EnumLite,
             com.google.protobuf.AbstractMessage.InternalOneOfEnum {
       WRONG_EXPECTED_VERSION(1),
-      POSITION_EXPIRED(2),
       UNIQUE_VIOLATION(3),
       PROJECTION_STATUS(4),
       AUTH_ERROR(5),
@@ -31186,7 +30649,6 @@ com.google.protobuf.ByteString defaultValue) {
       public static DetailCase forNumber(int value) {
         switch (value) {
           case 1: return WRONG_EXPECTED_VERSION;
-          case 2: return POSITION_EXPIRED;
           case 3: return UNIQUE_VIOLATION;
           case 4: return PROJECTION_STATUS;
           case 5: return AUTH_ERROR;
@@ -31241,45 +30703,6 @@ com.google.protobuf.ByteString defaultValue) {
         throws java.io.IOException {
       replaydb.Replaydb.WrongExpectedVersionDetail tmp = (replaydb.Replaydb.WrongExpectedVersionDetail) detail_;
       output.writeUInt32NoTag(10);
-      output.writeUInt32NoTag(tmp.getSerializedSize());
-      tmp.writeTo(output);
-    }
-
-    public static final int POSITION_EXPIRED_FIELD_NUMBER = 2;
-    /**
-     * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-     * @return Whether the positionExpired field is set.
-     */
-    @java.lang.Override
-    public boolean hasPositionExpired() {
-      return detailCase_ == 2;
-    }
-    /**
-     * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-     * @return The positionExpired.
-     */
-    @java.lang.Override
-    public replaydb.Replaydb.PositionExpiredDetail getPositionExpired() {
-      if (detailCase_ == 2) {
-         return (replaydb.Replaydb.PositionExpiredDetail) detail_;
-      }
-      return replaydb.Replaydb.PositionExpiredDetail.getDefaultInstance();
-    }
-    /**
-     * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-     */
-    @java.lang.Override
-    public replaydb.Replaydb.PositionExpiredDetailOrBuilder getPositionExpiredOrBuilder() {
-      if (detailCase_ == 2) {
-         return (replaydb.Replaydb.PositionExpiredDetail) detail_;
-      }
-      return replaydb.Replaydb.PositionExpiredDetail.getDefaultInstance();
-    }
-    private void writePositionExpiredField(
-        com.google.protobuf.CodedOutputStream output)
-        throws java.io.IOException {
-      replaydb.Replaydb.PositionExpiredDetail tmp = (replaydb.Replaydb.PositionExpiredDetail) detail_;
-      output.writeUInt32NoTag(18);
       output.writeUInt32NoTag(tmp.getSerializedSize());
       tmp.writeTo(output);
     }
@@ -31457,9 +30880,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (detailCase_ == 1) {
         writeWrongExpectedVersionField(output);
       }
-      if (detailCase_ == 2) {
-        writePositionExpiredField(output);
-      }
       if (detailCase_ == 3) {
         writeUniqueViolationField(output);
       }
@@ -31479,10 +30899,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (detailCase_ == 1) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1, (replaydb.Replaydb.WrongExpectedVersionDetail) detail_);
-      }
-      if (detailCase_ == 2) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(2, (replaydb.Replaydb.PositionExpiredDetail) detail_);
       }
       if (detailCase_ == 3) {
         size += com.google.protobuf.CodedOutputStream
@@ -31530,10 +30946,6 @@ com.google.protobuf.ByteString defaultValue) {
           if (!getWrongExpectedVersion()
               .equals(other.getWrongExpectedVersion())) return false;
           break;
-        case 2:
-          if (!getPositionExpired()
-              .equals(other.getPositionExpired())) return false;
-          break;
         case 3:
           if (!getUniqueViolation()
               .equals(other.getUniqueViolation())) return false;
@@ -31568,10 +30980,6 @@ com.google.protobuf.ByteString defaultValue) {
         case 1:
           hash = (37 * hash) + WRONG_EXPECTED_VERSION_FIELD_NUMBER;
           hash = (53 * hash) + getWrongExpectedVersion().hashCode();
-          break;
-        case 2:
-          hash = (37 * hash) + POSITION_EXPIRED_FIELD_NUMBER;
-          hash = (53 * hash) + getPositionExpired().hashCode();
           break;
         case 3:
           hash = (37 * hash) + UNIQUE_VIOLATION_FIELD_NUMBER;
@@ -31733,9 +31141,6 @@ com.google.protobuf.ByteString defaultValue) {
         if (wrongExpectedVersionBuilder_ != null) {
           wrongExpectedVersionBuilder_.clear();
         }
-        if (positionExpiredBuilder_ != null) {
-          positionExpiredBuilder_.clear();
-        }
         if (uniqueViolationBuilder_ != null) {
           uniqueViolationBuilder_.clear();
         }
@@ -31750,7 +31155,7 @@ com.google.protobuf.ByteString defaultValue) {
         }
         detailCase_ = 0;
         detail_ = null;
-        bitField0_ = (bitField0_ & ~0x0000003f);
+        bitField0_ = (bitField0_ & ~0x0000001f);
         return this;
       }
 
@@ -31793,34 +31198,27 @@ com.google.protobuf.ByteString defaultValue) {
           ;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.detail_ = positionExpiredBuilder_ == null
-              ? detail_
-              : positionExpiredBuilder_.build();
-          result.detailCase_ = 2;
-          ;
-        }
-        if (((from_bitField0_ & 0x00000004) != 0)) {
           result.detail_ = uniqueViolationBuilder_ == null
               ? detail_
               : uniqueViolationBuilder_.build();
           result.detailCase_ = 3;
           ;
         }
-        if (((from_bitField0_ & 0x00000008) != 0)) {
+        if (((from_bitField0_ & 0x00000004) != 0)) {
           result.detail_ = projectionStatusBuilder_ == null
               ? detail_
               : projectionStatusBuilder_.build();
           result.detailCase_ = 4;
           ;
         }
-        if (((from_bitField0_ & 0x00000010) != 0)) {
+        if (((from_bitField0_ & 0x00000008) != 0)) {
           result.detail_ = authErrorBuilder_ == null
               ? detail_
               : authErrorBuilder_.build();
           result.detailCase_ = 5;
           ;
         }
-        if (((from_bitField0_ & 0x00000020) != 0)) {
+        if (((from_bitField0_ & 0x00000010) != 0)) {
           result.detail_ = backupErrorBuilder_ == null
               ? detail_
               : backupErrorBuilder_.build();
@@ -31845,10 +31243,6 @@ com.google.protobuf.ByteString defaultValue) {
         switch (other.getDetailCase()) {
           case WRONG_EXPECTED_VERSION: {
             mergeWrongExpectedVersion(other.getWrongExpectedVersion());
-            break;
-          }
-          case POSITION_EXPIRED: {
-            mergePositionExpired(other.getPositionExpired());
             break;
           }
           case UNIQUE_VIOLATION: {
@@ -31899,10 +31293,6 @@ com.google.protobuf.ByteString defaultValue) {
                 parseWrongExpectedVersion(input, extensionRegistry);
                 break;
               } // case 10
-              case 18: {
-                parsePositionExpired(input, extensionRegistry);
-                break;
-              } // case 18
               case 26: {
                 parseUniqueViolation(input, extensionRegistry);
                 break;
@@ -31943,7 +31333,7 @@ com.google.protobuf.ByteString defaultValue) {
       }
 
       public Builder clearDetail() {
-        bitField0_ = (bitField0_ & ~0x0000003f);
+        bitField0_ = (bitField0_ & ~0x0000001f);
         detailCase_ = 0;
         detail_ = null;
         onChanged();
@@ -31952,7 +31342,7 @@ com.google.protobuf.ByteString defaultValue) {
 
 
       private void clearDetailHasBits() {
-        bitField0_ = (bitField0_ & ~0x0000003f);
+        bitField0_ = (bitField0_ & ~0x0000001f);
       }
 
       private int bitField0_;
@@ -32135,183 +31525,6 @@ com.google.protobuf.ByteString defaultValue) {
       }
 
       private com.google.protobuf.SingleFieldBuilder<
-          replaydb.Replaydb.PositionExpiredDetail, replaydb.Replaydb.PositionExpiredDetail.Builder, replaydb.Replaydb.PositionExpiredDetailOrBuilder> positionExpiredBuilder_;
-      /**
-       * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-       * @return Whether the positionExpired field is set.
-       */
-      @java.lang.Override
-      public boolean hasPositionExpired() {
-        return detailCase_ == 2;
-      }
-      /**
-       * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-       * @return The positionExpired.
-       */
-      @java.lang.Override
-      public replaydb.Replaydb.PositionExpiredDetail getPositionExpired() {
-        if (positionExpiredBuilder_ == null) {
-          if (detailCase_ == 2) {
-            return (replaydb.Replaydb.PositionExpiredDetail) detail_;
-          }
-          return replaydb.Replaydb.PositionExpiredDetail.getDefaultInstance();
-        } else {
-          if (detailCase_ == 2) {
-            return positionExpiredBuilder_.getMessage();
-          }
-          return replaydb.Replaydb.PositionExpiredDetail.getDefaultInstance();
-        }
-      }
-      /**
-       * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-       */
-      public Builder setPositionExpired(replaydb.Replaydb.PositionExpiredDetail value) {
-        if (positionExpiredBuilder_ == null) {
-          java.util.Objects.requireNonNull(value);
-          detail_ = value;
-          onChanged();
-        } else {
-          positionExpiredBuilder_.setMessage(value);
-        }
-        switch (detailCase_) {
-        default:
-          clearDetailHasBits(); // fallthrough
-        case 0:
-          detailCase_ = 2;
-          bitField0_ |= 0x00000002; // fallthrough
-        case 2:
-          break;
-        }
-        return this;
-      }
-      /**
-       * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-       */
-      public Builder setPositionExpired(
-          replaydb.Replaydb.PositionExpiredDetail.Builder builderForValue) {
-        java.util.Objects.requireNonNull(builderForValue);
-        return setPositionExpired(builderForValue.build());
-      }
-      /**
-       * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-       */
-      public Builder mergePositionExpired(replaydb.Replaydb.PositionExpiredDetail value) {
-        if (positionExpiredBuilder_ == null) {
-          if (detailCase_ == 2 &&
-              detail_ != replaydb.Replaydb.PositionExpiredDetail.getDefaultInstance()) {
-            detail_ = replaydb.Replaydb.PositionExpiredDetail.newBuilder((replaydb.Replaydb.PositionExpiredDetail) detail_)
-                .mergeFrom(value).buildPartial();
-          } else {
-            detail_ = value;
-          }
-          onChanged();
-        } else {
-          if (detailCase_ == 2) {
-            positionExpiredBuilder_.mergeFrom(value);
-          } else {
-            positionExpiredBuilder_.setMessage(value);
-          }
-        }
-        switch (detailCase_) {
-        default:
-          clearDetailHasBits(); // fallthrough
-        case 0:
-          detailCase_ = 2;
-          bitField0_ |= 0x00000002; // fallthrough
-        case 2:
-          break;
-        }
-        return this;
-      }
-      /**
-       * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-       */
-      public Builder clearPositionExpired() {
-        if (positionExpiredBuilder_ == null) {
-          if (detailCase_ == 2) {
-            detailCase_ = 0;
-            bitField0_ = (bitField0_ & ~0x00000002);
-            detail_ = null;
-            onChanged();
-          }
-        } else {
-          if (detailCase_ == 2) {
-            detailCase_ = 0;
-            bitField0_ = (bitField0_ & ~0x00000002);
-            detail_ = null;
-          }
-          positionExpiredBuilder_.clear();
-        }
-        return this;
-      }
-      /**
-       * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-       */
-      public replaydb.Replaydb.PositionExpiredDetail.Builder getPositionExpiredBuilder() {
-        return internalGetPositionExpiredFieldBuilder().getBuilder();
-      }
-      /**
-       * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-       */
-      @java.lang.Override
-      public replaydb.Replaydb.PositionExpiredDetailOrBuilder getPositionExpiredOrBuilder() {
-        if ((detailCase_ == 2) && (positionExpiredBuilder_ != null)) {
-          return positionExpiredBuilder_.getMessageOrBuilder();
-        } else {
-          if (detailCase_ == 2) {
-            return (replaydb.Replaydb.PositionExpiredDetail) detail_;
-          }
-          return replaydb.Replaydb.PositionExpiredDetail.getDefaultInstance();
-        }
-      }
-      /**
-       * <code>.replaydb.PositionExpiredDetail position_expired = 2;</code>
-       */
-      private com.google.protobuf.SingleFieldBuilder<
-          replaydb.Replaydb.PositionExpiredDetail, replaydb.Replaydb.PositionExpiredDetail.Builder, replaydb.Replaydb.PositionExpiredDetailOrBuilder> 
-          internalGetPositionExpiredFieldBuilder() {
-        if (positionExpiredBuilder_ == null) {
-          if (!(detailCase_ == 2)) {
-            detail_ = replaydb.Replaydb.PositionExpiredDetail.getDefaultInstance();
-          }
-          positionExpiredBuilder_ = new com.google.protobuf.SingleFieldBuilder<
-              replaydb.Replaydb.PositionExpiredDetail, replaydb.Replaydb.PositionExpiredDetail.Builder, replaydb.Replaydb.PositionExpiredDetailOrBuilder>(
-                  (replaydb.Replaydb.PositionExpiredDetail) detail_,
-                  getParentForChildren(),
-                  isClean());
-          detail_ = null;
-        }
-        switch (detailCase_) {
-        default:
-          clearDetailHasBits(); // fallthrough
-        case 0:
-          detailCase_ = 2;
-          bitField0_ |= 0x00000002; // fallthrough
-        case 2:
-          break;
-        }
-        onChanged();
-        return positionExpiredBuilder_;
-      }
-      private void parsePositionExpired(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        input.readMessage(
-            internalGetPositionExpiredFieldBuilder().getBuilder(),
-            extensionRegistry);
-        switch (detailCase_) {
-        default:
-          clearDetailHasBits(); // fallthrough
-        case 0:
-          detailCase_ = 2;
-          bitField0_ |= 0x00000002; // fallthrough
-        case 2:
-          break;
-        }
-      }
-
-      private com.google.protobuf.SingleFieldBuilder<
           replaydb.Replaydb.UniqueViolationDetail, replaydb.Replaydb.UniqueViolationDetail.Builder, replaydb.Replaydb.UniqueViolationDetailOrBuilder> uniqueViolationBuilder_;
       /**
        * <code>.replaydb.UniqueViolationDetail unique_violation = 3;</code>
@@ -32355,7 +31568,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 3;
-          bitField0_ |= 0x00000004; // fallthrough
+          bitField0_ |= 0x00000002; // fallthrough
         case 3:
           break;
         }
@@ -32394,7 +31607,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 3;
-          bitField0_ |= 0x00000004; // fallthrough
+          bitField0_ |= 0x00000002; // fallthrough
         case 3:
           break;
         }
@@ -32407,14 +31620,14 @@ com.google.protobuf.ByteString defaultValue) {
         if (uniqueViolationBuilder_ == null) {
           if (detailCase_ == 3) {
             detailCase_ = 0;
-            bitField0_ = (bitField0_ & ~0x00000004);
+            bitField0_ = (bitField0_ & ~0x00000002);
             detail_ = null;
             onChanged();
           }
         } else {
           if (detailCase_ == 3) {
             detailCase_ = 0;
-            bitField0_ = (bitField0_ & ~0x00000004);
+            bitField0_ = (bitField0_ & ~0x00000002);
             detail_ = null;
           }
           uniqueViolationBuilder_.clear();
@@ -32463,7 +31676,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 3;
-          bitField0_ |= 0x00000004; // fallthrough
+          bitField0_ |= 0x00000002; // fallthrough
         case 3:
           break;
         }
@@ -32482,7 +31695,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 3;
-          bitField0_ |= 0x00000004; // fallthrough
+          bitField0_ |= 0x00000002; // fallthrough
         case 3:
           break;
         }
@@ -32532,7 +31745,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 4;
-          bitField0_ |= 0x00000008; // fallthrough
+          bitField0_ |= 0x00000004; // fallthrough
         case 4:
           break;
         }
@@ -32571,7 +31784,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 4;
-          bitField0_ |= 0x00000008; // fallthrough
+          bitField0_ |= 0x00000004; // fallthrough
         case 4:
           break;
         }
@@ -32584,14 +31797,14 @@ com.google.protobuf.ByteString defaultValue) {
         if (projectionStatusBuilder_ == null) {
           if (detailCase_ == 4) {
             detailCase_ = 0;
-            bitField0_ = (bitField0_ & ~0x00000008);
+            bitField0_ = (bitField0_ & ~0x00000004);
             detail_ = null;
             onChanged();
           }
         } else {
           if (detailCase_ == 4) {
             detailCase_ = 0;
-            bitField0_ = (bitField0_ & ~0x00000008);
+            bitField0_ = (bitField0_ & ~0x00000004);
             detail_ = null;
           }
           projectionStatusBuilder_.clear();
@@ -32640,7 +31853,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 4;
-          bitField0_ |= 0x00000008; // fallthrough
+          bitField0_ |= 0x00000004; // fallthrough
         case 4:
           break;
         }
@@ -32659,7 +31872,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 4;
-          bitField0_ |= 0x00000008; // fallthrough
+          bitField0_ |= 0x00000004; // fallthrough
         case 4:
           break;
         }
@@ -32709,7 +31922,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 5;
-          bitField0_ |= 0x00000010; // fallthrough
+          bitField0_ |= 0x00000008; // fallthrough
         case 5:
           break;
         }
@@ -32748,7 +31961,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 5;
-          bitField0_ |= 0x00000010; // fallthrough
+          bitField0_ |= 0x00000008; // fallthrough
         case 5:
           break;
         }
@@ -32761,14 +31974,14 @@ com.google.protobuf.ByteString defaultValue) {
         if (authErrorBuilder_ == null) {
           if (detailCase_ == 5) {
             detailCase_ = 0;
-            bitField0_ = (bitField0_ & ~0x00000010);
+            bitField0_ = (bitField0_ & ~0x00000008);
             detail_ = null;
             onChanged();
           }
         } else {
           if (detailCase_ == 5) {
             detailCase_ = 0;
-            bitField0_ = (bitField0_ & ~0x00000010);
+            bitField0_ = (bitField0_ & ~0x00000008);
             detail_ = null;
           }
           authErrorBuilder_.clear();
@@ -32817,7 +32030,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 5;
-          bitField0_ |= 0x00000010; // fallthrough
+          bitField0_ |= 0x00000008; // fallthrough
         case 5:
           break;
         }
@@ -32836,7 +32049,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 5;
-          bitField0_ |= 0x00000010; // fallthrough
+          bitField0_ |= 0x00000008; // fallthrough
         case 5:
           break;
         }
@@ -32886,7 +32099,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 6;
-          bitField0_ |= 0x00000020; // fallthrough
+          bitField0_ |= 0x00000010; // fallthrough
         case 6:
           break;
         }
@@ -32925,7 +32138,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 6;
-          bitField0_ |= 0x00000020; // fallthrough
+          bitField0_ |= 0x00000010; // fallthrough
         case 6:
           break;
         }
@@ -32938,14 +32151,14 @@ com.google.protobuf.ByteString defaultValue) {
         if (backupErrorBuilder_ == null) {
           if (detailCase_ == 6) {
             detailCase_ = 0;
-            bitField0_ = (bitField0_ & ~0x00000020);
+            bitField0_ = (bitField0_ & ~0x00000010);
             detail_ = null;
             onChanged();
           }
         } else {
           if (detailCase_ == 6) {
             detailCase_ = 0;
-            bitField0_ = (bitField0_ & ~0x00000020);
+            bitField0_ = (bitField0_ & ~0x00000010);
             detail_ = null;
           }
           backupErrorBuilder_.clear();
@@ -32994,7 +32207,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 6;
-          bitField0_ |= 0x00000020; // fallthrough
+          bitField0_ |= 0x00000010; // fallthrough
         case 6:
           break;
         }
@@ -33013,7 +32226,7 @@ com.google.protobuf.ByteString defaultValue) {
           clearDetailHasBits(); // fallthrough
         case 0:
           detailCase_ = 6;
-          bitField0_ |= 0x00000020; // fallthrough
+          bitField0_ |= 0x00000010; // fallthrough
         case 6:
           break;
         }
@@ -33623,8 +32836,11 @@ com.google.protobuf.ByteString defaultValue) {
 
     /**
      * <pre>
-     * Durability-Level des Streams (DESIGN.md 3); ALWAYS (=0) ist der
-     * proto3-Default.
+     * Durability-Level des Streams (DESIGN.md 3): zwingend ALWAYS — der
+     * Server fsync't die Daten vor JEDEM Manifest-Update und vor dem Ack;
+     * das Log-Manifest (Format v2) ist die Commit-Grenze. ALWAYS (=0) ist
+     * der proto3-Default; Legacy-Werte (1/2, siehe Reservierungen am
+     * FsyncLevel) lehnt die serverseitige Konversion mit InvalidArgument ab.
      * </pre>
      *
      * <code>.replaydb.FsyncLevel fsync = 1;</code>
@@ -33633,25 +32849,17 @@ com.google.protobuf.ByteString defaultValue) {
     int getFsyncValue();
     /**
      * <pre>
-     * Durability-Level des Streams (DESIGN.md 3); ALWAYS (=0) ist der
-     * proto3-Default.
+     * Durability-Level des Streams (DESIGN.md 3): zwingend ALWAYS — der
+     * Server fsync't die Daten vor JEDEM Manifest-Update und vor dem Ack;
+     * das Log-Manifest (Format v2) ist die Commit-Grenze. ALWAYS (=0) ist
+     * der proto3-Default; Legacy-Werte (1/2, siehe Reservierungen am
+     * FsyncLevel) lehnt die serverseitige Konversion mit InvalidArgument ab.
      * </pre>
      *
      * <code>.replaydb.FsyncLevel fsync = 1;</code>
      * @return The fsync.
      */
     replaydb.Replaydb.FsyncLevel getFsync();
-
-    /**
-     * <pre>
-     * Nur für fsync = PERIODIC: fsync-Intervall in Millisekunden; niemals
-     * Teile eines Batches.
-     * </pre>
-     *
-     * <code>uint64 fsync_periodic_ms = 2;</code>
-     * @return The fsyncPeriodicMs.
-     */
-    long getFsyncPeriodicMs();
 
     /**
      * <pre>
@@ -33663,73 +32871,6 @@ com.google.protobuf.ByteString defaultValue) {
      * @return The ceStrict.
      */
     boolean getCeStrict();
-
-    /**
-     * <pre>
-     * Retention: max. Anzahl Events pro Stream (Wirken ab M2, Format ab jetzt).
-     * </pre>
-     *
-     * <code>optional uint64 max_count = 4;</code>
-     * @return Whether the maxCount field is set.
-     */
-    boolean hasMaxCount();
-    /**
-     * <pre>
-     * Retention: max. Anzahl Events pro Stream (Wirken ab M2, Format ab jetzt).
-     * </pre>
-     *
-     * <code>optional uint64 max_count = 4;</code>
-     * @return The maxCount.
-     */
-    long getMaxCount();
-
-    /**
-     * <pre>
-     * Retention: max. Alter der Events in Millisekunden.
-     * </pre>
-     *
-     * <code>optional uint64 max_age_ms = 5;</code>
-     * @return Whether the maxAgeMs field is set.
-     */
-    boolean hasMaxAgeMs();
-    /**
-     * <pre>
-     * Retention: max. Alter der Events in Millisekunden.
-     * </pre>
-     *
-     * <code>optional uint64 max_age_ms = 5;</code>
-     * @return The maxAgeMs.
-     */
-    long getMaxAgeMs();
-
-    /**
-     * <pre>
-     * Truncation-Wasserzeichen (T6.9): alle stream_versionen &lt; truncate_before
-     * gelten als trunciert — Reads clampen auf die früheste verfügbare
-     * Version (leer, wenn alles trunciert). Ungesetzt/0 = keine Truncation.
-     * Versionen werden nie neu vergeben: Head-Map und Expected-Version sind
-     * unberührt. max_count/max_age materialisiert der Scavenging-Lauf (T6.10)
-     * hierher.
-     * </pre>
-     *
-     * <code>optional uint64 truncate_before = 6;</code>
-     * @return Whether the truncateBefore field is set.
-     */
-    boolean hasTruncateBefore();
-    /**
-     * <pre>
-     * Truncation-Wasserzeichen (T6.9): alle stream_versionen &lt; truncate_before
-     * gelten als trunciert — Reads clampen auf die früheste verfügbare
-     * Version (leer, wenn alles trunciert). Ungesetzt/0 = keine Truncation.
-     * Versionen werden nie neu vergeben: Head-Map und Expected-Version sind
-     * unberührt. max_count/max_age materialisiert der Scavenging-Lauf (T6.10)
-     * hierher.
-     * </pre>
-     *
-     * <code>optional uint64 truncate_before = 6;</code>
-     * @return The truncateBefore.
-     */
-    long getTruncateBefore();
 
     /**
      * <pre>
@@ -33803,8 +32944,8 @@ com.google.protobuf.ByteString defaultValue) {
   /**
    * <pre>
    * Per-Stream-Metadaten (Persistenz via LSM-Familie `meta-`, DESIGN.md 7.4).
-   * Ungesetzte optionale Felder (proto3-Feldpräsenz) = keine Vorgabe; der
-   * Server löst gegen die globalen Defaults auf.
+   * Streams sind strikt append-only; Metadaten steuern ausschließlich
+   * Durability, CloudEvents-Validierung und Unique-Constraints.
    * </pre>
    *
    * Protobuf type {@code replaydb.StreamMetadata}
@@ -33856,8 +32997,11 @@ com.google.protobuf.ByteString defaultValue) {
     private int fsync_ = 0;
     /**
      * <pre>
-     * Durability-Level des Streams (DESIGN.md 3); ALWAYS (=0) ist der
-     * proto3-Default.
+     * Durability-Level des Streams (DESIGN.md 3): zwingend ALWAYS — der
+     * Server fsync't die Daten vor JEDEM Manifest-Update und vor dem Ack;
+     * das Log-Manifest (Format v2) ist die Commit-Grenze. ALWAYS (=0) ist
+     * der proto3-Default; Legacy-Werte (1/2, siehe Reservierungen am
+     * FsyncLevel) lehnt die serverseitige Konversion mit InvalidArgument ab.
      * </pre>
      *
      * <code>.replaydb.FsyncLevel fsync = 1;</code>
@@ -33868,8 +33012,11 @@ com.google.protobuf.ByteString defaultValue) {
     }
     /**
      * <pre>
-     * Durability-Level des Streams (DESIGN.md 3); ALWAYS (=0) ist der
-     * proto3-Default.
+     * Durability-Level des Streams (DESIGN.md 3): zwingend ALWAYS — der
+     * Server fsync't die Daten vor JEDEM Manifest-Update und vor dem Ack;
+     * das Log-Manifest (Format v2) ist die Commit-Grenze. ALWAYS (=0) ist
+     * der proto3-Default; Legacy-Werte (1/2, siehe Reservierungen am
+     * FsyncLevel) lehnt die serverseitige Konversion mit InvalidArgument ab.
      * </pre>
      *
      * <code>.replaydb.FsyncLevel fsync = 1;</code>
@@ -33878,22 +33025,6 @@ com.google.protobuf.ByteString defaultValue) {
     @java.lang.Override public replaydb.Replaydb.FsyncLevel getFsync() {
       replaydb.Replaydb.FsyncLevel result = replaydb.Replaydb.FsyncLevel.forNumber(fsync_);
       return result == null ? replaydb.Replaydb.FsyncLevel.UNRECOGNIZED : result;
-    }
-
-    public static final int FSYNC_PERIODIC_MS_FIELD_NUMBER = 2;
-    private long fsyncPeriodicMs_ = 0L;
-    /**
-     * <pre>
-     * Nur für fsync = PERIODIC: fsync-Intervall in Millisekunden; niemals
-     * Teile eines Batches.
-     * </pre>
-     *
-     * <code>uint64 fsync_periodic_ms = 2;</code>
-     * @return The fsyncPeriodicMs.
-     */
-    @java.lang.Override
-    public long getFsyncPeriodicMs() {
-      return fsyncPeriodicMs_;
     }
 
     public static final int CE_STRICT_FIELD_NUMBER = 3;
@@ -33910,97 +33041,6 @@ com.google.protobuf.ByteString defaultValue) {
     @java.lang.Override
     public boolean getCeStrict() {
       return ceStrict_;
-    }
-
-    public static final int MAX_COUNT_FIELD_NUMBER = 4;
-    private long maxCount_ = 0L;
-    /**
-     * <pre>
-     * Retention: max. Anzahl Events pro Stream (Wirken ab M2, Format ab jetzt).
-     * </pre>
-     *
-     * <code>optional uint64 max_count = 4;</code>
-     * @return Whether the maxCount field is set.
-     */
-    @java.lang.Override
-    public boolean hasMaxCount() {
-      return ((bitField0_ & 0x00000001) != 0);
-    }
-    /**
-     * <pre>
-     * Retention: max. Anzahl Events pro Stream (Wirken ab M2, Format ab jetzt).
-     * </pre>
-     *
-     * <code>optional uint64 max_count = 4;</code>
-     * @return The maxCount.
-     */
-    @java.lang.Override
-    public long getMaxCount() {
-      return maxCount_;
-    }
-
-    public static final int MAX_AGE_MS_FIELD_NUMBER = 5;
-    private long maxAgeMs_ = 0L;
-    /**
-     * <pre>
-     * Retention: max. Alter der Events in Millisekunden.
-     * </pre>
-     *
-     * <code>optional uint64 max_age_ms = 5;</code>
-     * @return Whether the maxAgeMs field is set.
-     */
-    @java.lang.Override
-    public boolean hasMaxAgeMs() {
-      return ((bitField0_ & 0x00000002) != 0);
-    }
-    /**
-     * <pre>
-     * Retention: max. Alter der Events in Millisekunden.
-     * </pre>
-     *
-     * <code>optional uint64 max_age_ms = 5;</code>
-     * @return The maxAgeMs.
-     */
-    @java.lang.Override
-    public long getMaxAgeMs() {
-      return maxAgeMs_;
-    }
-
-    public static final int TRUNCATE_BEFORE_FIELD_NUMBER = 6;
-    private long truncateBefore_ = 0L;
-    /**
-     * <pre>
-     * Truncation-Wasserzeichen (T6.9): alle stream_versionen &lt; truncate_before
-     * gelten als trunciert — Reads clampen auf die früheste verfügbare
-     * Version (leer, wenn alles trunciert). Ungesetzt/0 = keine Truncation.
-     * Versionen werden nie neu vergeben: Head-Map und Expected-Version sind
-     * unberührt. max_count/max_age materialisiert der Scavenging-Lauf (T6.10)
-     * hierher.
-     * </pre>
-     *
-     * <code>optional uint64 truncate_before = 6;</code>
-     * @return Whether the truncateBefore field is set.
-     */
-    @java.lang.Override
-    public boolean hasTruncateBefore() {
-      return ((bitField0_ & 0x00000004) != 0);
-    }
-    /**
-     * <pre>
-     * Truncation-Wasserzeichen (T6.9): alle stream_versionen &lt; truncate_before
-     * gelten als trunciert — Reads clampen auf die früheste verfügbare
-     * Version (leer, wenn alles trunciert). Ungesetzt/0 = keine Truncation.
-     * Versionen werden nie neu vergeben: Head-Map und Expected-Version sind
-     * unberührt. max_count/max_age materialisiert der Scavenging-Lauf (T6.10)
-     * hierher.
-     * </pre>
-     *
-     * <code>optional uint64 truncate_before = 6;</code>
-     * @return The truncateBefore.
-     */
-    @java.lang.Override
-    public long getTruncateBefore() {
-      return truncateBefore_;
     }
 
     public static final int UNIQUE_FIELDS_FIELD_NUMBER = 7;
@@ -34101,20 +33141,8 @@ com.google.protobuf.ByteString defaultValue) {
       if (fsync_ != replaydb.Replaydb.FsyncLevel.ALWAYS.getNumber()) {
         output.writeEnum(1, fsync_);
       }
-      if (fsyncPeriodicMs_ != 0L) {
-        output.writeUInt64(2, fsyncPeriodicMs_);
-      }
       if (ceStrict_ != false) {
         output.writeBool(3, ceStrict_);
-      }
-      if (((bitField0_ & 0x00000001) != 0)) {
-        output.writeUInt64(4, maxCount_);
-      }
-      if (((bitField0_ & 0x00000002) != 0)) {
-        output.writeUInt64(5, maxAgeMs_);
-      }
-      if (((bitField0_ & 0x00000004) != 0)) {
-        output.writeUInt64(6, truncateBefore_);
       }
       for (int i = 0; i < uniqueFields_.size(); i++) {
         com.google.protobuf.GeneratedMessage.writeString(output, 7, uniqueFields_.getRaw(i));
@@ -34127,25 +33155,9 @@ com.google.protobuf.ByteString defaultValue) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(1, fsync_);
       }
-      if (fsyncPeriodicMs_ != 0L) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt64Size(2, fsyncPeriodicMs_);
-      }
       if (ceStrict_ != false) {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(3, ceStrict_);
-      }
-      if (((bitField0_ & 0x00000001) != 0)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt64Size(4, maxCount_);
-      }
-      if (((bitField0_ & 0x00000002) != 0)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt64Size(5, maxAgeMs_);
-      }
-      if (((bitField0_ & 0x00000004) != 0)) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt64Size(6, truncateBefore_);
       }
       {
         int dataSize = 0;
@@ -34180,25 +33192,8 @@ com.google.protobuf.ByteString defaultValue) {
       replaydb.Replaydb.StreamMetadata other = (replaydb.Replaydb.StreamMetadata) obj;
 
       if (fsync_ != other.fsync_) return false;
-      if (getFsyncPeriodicMs()
-          != other.getFsyncPeriodicMs()) return false;
       if (getCeStrict()
           != other.getCeStrict()) return false;
-      if (hasMaxCount() != other.hasMaxCount()) return false;
-      if (hasMaxCount()) {
-        if (getMaxCount()
-            != other.getMaxCount()) return false;
-      }
-      if (hasMaxAgeMs() != other.hasMaxAgeMs()) return false;
-      if (hasMaxAgeMs()) {
-        if (getMaxAgeMs()
-            != other.getMaxAgeMs()) return false;
-      }
-      if (hasTruncateBefore() != other.hasTruncateBefore()) return false;
-      if (hasTruncateBefore()) {
-        if (getTruncateBefore()
-            != other.getTruncateBefore()) return false;
-      }
       if (!getUniqueFieldsList()
           .equals(other.getUniqueFieldsList())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
@@ -34214,27 +33209,9 @@ com.google.protobuf.ByteString defaultValue) {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + FSYNC_FIELD_NUMBER;
       hash = (53 * hash) + fsync_;
-      hash = (37 * hash) + FSYNC_PERIODIC_MS_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-          getFsyncPeriodicMs());
       hash = (37 * hash) + CE_STRICT_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getCeStrict());
-      if (hasMaxCount()) {
-        hash = (37 * hash) + MAX_COUNT_FIELD_NUMBER;
-        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-            getMaxCount());
-      }
-      if (hasMaxAgeMs()) {
-        hash = (37 * hash) + MAX_AGE_MS_FIELD_NUMBER;
-        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-            getMaxAgeMs());
-      }
-      if (hasTruncateBefore()) {
-        hash = (37 * hash) + TRUNCATE_BEFORE_FIELD_NUMBER;
-        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-            getTruncateBefore());
-      }
       if (getUniqueFieldsCount() > 0) {
         hash = (37 * hash) + UNIQUE_FIELDS_FIELD_NUMBER;
         hash = (53 * hash) + getUniqueFieldsList().hashCode();
@@ -34339,8 +33316,8 @@ com.google.protobuf.ByteString defaultValue) {
     /**
      * <pre>
      * Per-Stream-Metadaten (Persistenz via LSM-Familie `meta-`, DESIGN.md 7.4).
-     * Ungesetzte optionale Felder (proto3-Feldpräsenz) = keine Vorgabe; der
-     * Server löst gegen die globalen Defaults auf.
+     * Streams sind strikt append-only; Metadaten steuern ausschließlich
+     * Durability, CloudEvents-Validierung und Unique-Constraints.
      * </pre>
      *
      * Protobuf type {@code replaydb.StreamMetadata}
@@ -34377,11 +33354,7 @@ com.google.protobuf.ByteString defaultValue) {
         super.clear();
         bitField0_ = 0;
         fsync_ = 0;
-        fsyncPeriodicMs_ = 0L;
         ceStrict_ = false;
-        maxCount_ = 0L;
-        maxAgeMs_ = 0L;
-        truncateBefore_ = 0L;
         uniqueFields_ =
             com.google.protobuf.LazyStringArrayList.emptyList();
         return this;
@@ -34419,30 +33392,14 @@ com.google.protobuf.ByteString defaultValue) {
         int from_bitField0_ = bitField0_;
         int to_bitField0_ = 0;
         if (((from_bitField0_ & 0x00000001) != 0)) {
-          result.maxCount_ = maxCount_;
-          to_bitField0_ |= 0x00000001;
-        }
-        if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.maxAgeMs_ = maxAgeMs_;
-          to_bitField0_ |= 0x00000002;
-        }
-        if (((from_bitField0_ & 0x00000004) != 0)) {
-          result.truncateBefore_ = truncateBefore_;
-          to_bitField0_ |= 0x00000004;
-        }
-        if (((from_bitField0_ & 0x00000008) != 0)) {
           result.fsync_ = fsync_;
           ;
         }
-        if (((from_bitField0_ & 0x00000010) != 0)) {
-          result.fsyncPeriodicMs_ = fsyncPeriodicMs_;
-          
-        }
-        if (((from_bitField0_ & 0x00000020) != 0)) {
+        if (((from_bitField0_ & 0x00000002) != 0)) {
           result.ceStrict_ = ceStrict_;
           
         }
-        if (((from_bitField0_ & 0x00000040) != 0)) {
+        if (((from_bitField0_ & 0x00000004) != 0)) {
           uniqueFields_.makeImmutable();
           result.uniqueFields_ = uniqueFields_;
         }
@@ -34464,25 +33421,13 @@ com.google.protobuf.ByteString defaultValue) {
         if (other.fsync_ != 0) {
           setFsyncValue(other.getFsyncValue());
         }
-        if (other.getFsyncPeriodicMs() != 0L) {
-          setFsyncPeriodicMs(other.getFsyncPeriodicMs());
-        }
         if (other.getCeStrict() != false) {
           setCeStrict(other.getCeStrict());
-        }
-        if (other.hasMaxCount()) {
-          setMaxCount(other.getMaxCount());
-        }
-        if (other.hasMaxAgeMs()) {
-          setMaxAgeMs(other.getMaxAgeMs());
-        }
-        if (other.hasTruncateBefore()) {
-          setTruncateBefore(other.getTruncateBefore());
         }
         if (!other.uniqueFields_.isEmpty()) {
           if (uniqueFields_.isEmpty()) {
             uniqueFields_ = other.uniqueFields_;
-            bitField0_ |= 0x00000040;
+            bitField0_ |= 0x00000004;
           } else {
             ensureUniqueFieldsIsMutable();
             uniqueFields_.addAll(other.uniqueFields_);
@@ -34515,34 +33460,14 @@ com.google.protobuf.ByteString defaultValue) {
                 break;
               case 8: {
                 fsync_ = input.readEnum();
-                bitField0_ |= 0x00000008;
-                break;
-              } // case 8
-              case 16: {
-                fsyncPeriodicMs_ = input.readUInt64();
-                bitField0_ |= 0x00000010;
-                break;
-              } // case 16
-              case 24: {
-                ceStrict_ = input.readBool();
-                bitField0_ |= 0x00000020;
-                break;
-              } // case 24
-              case 32: {
-                maxCount_ = input.readUInt64();
                 bitField0_ |= 0x00000001;
                 break;
-              } // case 32
-              case 40: {
-                maxAgeMs_ = input.readUInt64();
+              } // case 8
+              case 24: {
+                ceStrict_ = input.readBool();
                 bitField0_ |= 0x00000002;
                 break;
-              } // case 40
-              case 48: {
-                truncateBefore_ = input.readUInt64();
-                bitField0_ |= 0x00000004;
-                break;
-              } // case 48
+              } // case 24
               case 58: {
                 ensureUniqueFieldsIsMutable();
                 uniqueFields_.add(input.readStringRequireUtf8());
@@ -34568,8 +33493,11 @@ com.google.protobuf.ByteString defaultValue) {
       private int fsync_ = 0;
       /**
        * <pre>
-       * Durability-Level des Streams (DESIGN.md 3); ALWAYS (=0) ist der
-       * proto3-Default.
+       * Durability-Level des Streams (DESIGN.md 3): zwingend ALWAYS — der
+       * Server fsync't die Daten vor JEDEM Manifest-Update und vor dem Ack;
+       * das Log-Manifest (Format v2) ist die Commit-Grenze. ALWAYS (=0) ist
+       * der proto3-Default; Legacy-Werte (1/2, siehe Reservierungen am
+       * FsyncLevel) lehnt die serverseitige Konversion mit InvalidArgument ab.
        * </pre>
        *
        * <code>.replaydb.FsyncLevel fsync = 1;</code>
@@ -34580,8 +33508,11 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Durability-Level des Streams (DESIGN.md 3); ALWAYS (=0) ist der
-       * proto3-Default.
+       * Durability-Level des Streams (DESIGN.md 3): zwingend ALWAYS — der
+       * Server fsync't die Daten vor JEDEM Manifest-Update und vor dem Ack;
+       * das Log-Manifest (Format v2) ist die Commit-Grenze. ALWAYS (=0) ist
+       * der proto3-Default; Legacy-Werte (1/2, siehe Reservierungen am
+       * FsyncLevel) lehnt die serverseitige Konversion mit InvalidArgument ab.
        * </pre>
        *
        * <code>.replaydb.FsyncLevel fsync = 1;</code>
@@ -34590,14 +33521,17 @@ com.google.protobuf.ByteString defaultValue) {
        */
       public Builder setFsyncValue(int value) {
         fsync_ = value;
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000001;
         onChanged();
         return this;
       }
       /**
        * <pre>
-       * Durability-Level des Streams (DESIGN.md 3); ALWAYS (=0) ist der
-       * proto3-Default.
+       * Durability-Level des Streams (DESIGN.md 3): zwingend ALWAYS — der
+       * Server fsync't die Daten vor JEDEM Manifest-Update und vor dem Ack;
+       * das Log-Manifest (Format v2) ist die Commit-Grenze. ALWAYS (=0) ist
+       * der proto3-Default; Legacy-Werte (1/2, siehe Reservierungen am
+       * FsyncLevel) lehnt die serverseitige Konversion mit InvalidArgument ab.
        * </pre>
        *
        * <code>.replaydb.FsyncLevel fsync = 1;</code>
@@ -34610,8 +33544,11 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Durability-Level des Streams (DESIGN.md 3); ALWAYS (=0) ist der
-       * proto3-Default.
+       * Durability-Level des Streams (DESIGN.md 3): zwingend ALWAYS — der
+       * Server fsync't die Daten vor JEDEM Manifest-Update und vor dem Ack;
+       * das Log-Manifest (Format v2) ist die Commit-Grenze. ALWAYS (=0) ist
+       * der proto3-Default; Legacy-Werte (1/2, siehe Reservierungen am
+       * FsyncLevel) lehnt die serverseitige Konversion mit InvalidArgument ab.
        * </pre>
        *
        * <code>.replaydb.FsyncLevel fsync = 1;</code>
@@ -34621,70 +33558,26 @@ com.google.protobuf.ByteString defaultValue) {
        */
       public Builder setFsync(replaydb.Replaydb.FsyncLevel value) {
         java.util.Objects.requireNonNull(value);
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000001;
         fsync_ = value.getNumber();
         onChanged();
         return this;
       }
       /**
        * <pre>
-       * Durability-Level des Streams (DESIGN.md 3); ALWAYS (=0) ist der
-       * proto3-Default.
+       * Durability-Level des Streams (DESIGN.md 3): zwingend ALWAYS — der
+       * Server fsync't die Daten vor JEDEM Manifest-Update und vor dem Ack;
+       * das Log-Manifest (Format v2) ist die Commit-Grenze. ALWAYS (=0) ist
+       * der proto3-Default; Legacy-Werte (1/2, siehe Reservierungen am
+       * FsyncLevel) lehnt die serverseitige Konversion mit InvalidArgument ab.
        * </pre>
        *
        * <code>.replaydb.FsyncLevel fsync = 1;</code>
        * @return This builder for chaining.
        */
       public Builder clearFsync() {
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000001);
         fsync_ = 0;
-        onChanged();
-        return this;
-      }
-
-      private long fsyncPeriodicMs_ ;
-      /**
-       * <pre>
-       * Nur für fsync = PERIODIC: fsync-Intervall in Millisekunden; niemals
-       * Teile eines Batches.
-       * </pre>
-       *
-       * <code>uint64 fsync_periodic_ms = 2;</code>
-       * @return The fsyncPeriodicMs.
-       */
-      @java.lang.Override
-      public long getFsyncPeriodicMs() {
-        return fsyncPeriodicMs_;
-      }
-      /**
-       * <pre>
-       * Nur für fsync = PERIODIC: fsync-Intervall in Millisekunden; niemals
-       * Teile eines Batches.
-       * </pre>
-       *
-       * <code>uint64 fsync_periodic_ms = 2;</code>
-       * @param value The fsyncPeriodicMs to set.
-       * @return This builder for chaining.
-       */
-      public Builder setFsyncPeriodicMs(long value) {
-
-        fsyncPeriodicMs_ = value;
-        bitField0_ |= 0x00000010;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Nur für fsync = PERIODIC: fsync-Intervall in Millisekunden; niemals
-       * Teile eines Batches.
-       * </pre>
-       *
-       * <code>uint64 fsync_periodic_ms = 2;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearFsyncPeriodicMs() {
-        bitField0_ = (bitField0_ & ~0x00000010);
-        fsyncPeriodicMs_ = 0L;
         onChanged();
         return this;
       }
@@ -34716,7 +33609,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setCeStrict(boolean value) {
 
         ceStrict_ = value;
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -34730,196 +33623,8 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearCeStrict() {
-        bitField0_ = (bitField0_ & ~0x00000020);
-        ceStrict_ = false;
-        onChanged();
-        return this;
-      }
-
-      private long maxCount_ ;
-      /**
-       * <pre>
-       * Retention: max. Anzahl Events pro Stream (Wirken ab M2, Format ab jetzt).
-       * </pre>
-       *
-       * <code>optional uint64 max_count = 4;</code>
-       * @return Whether the maxCount field is set.
-       */
-      @java.lang.Override
-      public boolean hasMaxCount() {
-        return ((bitField0_ & 0x00000001) != 0);
-      }
-      /**
-       * <pre>
-       * Retention: max. Anzahl Events pro Stream (Wirken ab M2, Format ab jetzt).
-       * </pre>
-       *
-       * <code>optional uint64 max_count = 4;</code>
-       * @return The maxCount.
-       */
-      @java.lang.Override
-      public long getMaxCount() {
-        return maxCount_;
-      }
-      /**
-       * <pre>
-       * Retention: max. Anzahl Events pro Stream (Wirken ab M2, Format ab jetzt).
-       * </pre>
-       *
-       * <code>optional uint64 max_count = 4;</code>
-       * @param value The maxCount to set.
-       * @return This builder for chaining.
-       */
-      public Builder setMaxCount(long value) {
-
-        maxCount_ = value;
-        bitField0_ |= 0x00000001;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Retention: max. Anzahl Events pro Stream (Wirken ab M2, Format ab jetzt).
-       * </pre>
-       *
-       * <code>optional uint64 max_count = 4;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearMaxCount() {
-        bitField0_ = (bitField0_ & ~0x00000001);
-        maxCount_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private long maxAgeMs_ ;
-      /**
-       * <pre>
-       * Retention: max. Alter der Events in Millisekunden.
-       * </pre>
-       *
-       * <code>optional uint64 max_age_ms = 5;</code>
-       * @return Whether the maxAgeMs field is set.
-       */
-      @java.lang.Override
-      public boolean hasMaxAgeMs() {
-        return ((bitField0_ & 0x00000002) != 0);
-      }
-      /**
-       * <pre>
-       * Retention: max. Alter der Events in Millisekunden.
-       * </pre>
-       *
-       * <code>optional uint64 max_age_ms = 5;</code>
-       * @return The maxAgeMs.
-       */
-      @java.lang.Override
-      public long getMaxAgeMs() {
-        return maxAgeMs_;
-      }
-      /**
-       * <pre>
-       * Retention: max. Alter der Events in Millisekunden.
-       * </pre>
-       *
-       * <code>optional uint64 max_age_ms = 5;</code>
-       * @param value The maxAgeMs to set.
-       * @return This builder for chaining.
-       */
-      public Builder setMaxAgeMs(long value) {
-
-        maxAgeMs_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Retention: max. Alter der Events in Millisekunden.
-       * </pre>
-       *
-       * <code>optional uint64 max_age_ms = 5;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearMaxAgeMs() {
         bitField0_ = (bitField0_ & ~0x00000002);
-        maxAgeMs_ = 0L;
-        onChanged();
-        return this;
-      }
-
-      private long truncateBefore_ ;
-      /**
-       * <pre>
-       * Truncation-Wasserzeichen (T6.9): alle stream_versionen &lt; truncate_before
-       * gelten als trunciert — Reads clampen auf die früheste verfügbare
-       * Version (leer, wenn alles trunciert). Ungesetzt/0 = keine Truncation.
-       * Versionen werden nie neu vergeben: Head-Map und Expected-Version sind
-       * unberührt. max_count/max_age materialisiert der Scavenging-Lauf (T6.10)
-       * hierher.
-       * </pre>
-       *
-       * <code>optional uint64 truncate_before = 6;</code>
-       * @return Whether the truncateBefore field is set.
-       */
-      @java.lang.Override
-      public boolean hasTruncateBefore() {
-        return ((bitField0_ & 0x00000004) != 0);
-      }
-      /**
-       * <pre>
-       * Truncation-Wasserzeichen (T6.9): alle stream_versionen &lt; truncate_before
-       * gelten als trunciert — Reads clampen auf die früheste verfügbare
-       * Version (leer, wenn alles trunciert). Ungesetzt/0 = keine Truncation.
-       * Versionen werden nie neu vergeben: Head-Map und Expected-Version sind
-       * unberührt. max_count/max_age materialisiert der Scavenging-Lauf (T6.10)
-       * hierher.
-       * </pre>
-       *
-       * <code>optional uint64 truncate_before = 6;</code>
-       * @return The truncateBefore.
-       */
-      @java.lang.Override
-      public long getTruncateBefore() {
-        return truncateBefore_;
-      }
-      /**
-       * <pre>
-       * Truncation-Wasserzeichen (T6.9): alle stream_versionen &lt; truncate_before
-       * gelten als trunciert — Reads clampen auf die früheste verfügbare
-       * Version (leer, wenn alles trunciert). Ungesetzt/0 = keine Truncation.
-       * Versionen werden nie neu vergeben: Head-Map und Expected-Version sind
-       * unberührt. max_count/max_age materialisiert der Scavenging-Lauf (T6.10)
-       * hierher.
-       * </pre>
-       *
-       * <code>optional uint64 truncate_before = 6;</code>
-       * @param value The truncateBefore to set.
-       * @return This builder for chaining.
-       */
-      public Builder setTruncateBefore(long value) {
-
-        truncateBefore_ = value;
-        bitField0_ |= 0x00000004;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Truncation-Wasserzeichen (T6.9): alle stream_versionen &lt; truncate_before
-       * gelten als trunciert — Reads clampen auf die früheste verfügbare
-       * Version (leer, wenn alles trunciert). Ungesetzt/0 = keine Truncation.
-       * Versionen werden nie neu vergeben: Head-Map und Expected-Version sind
-       * unberührt. max_count/max_age materialisiert der Scavenging-Lauf (T6.10)
-       * hierher.
-       * </pre>
-       *
-       * <code>optional uint64 truncate_before = 6;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearTruncateBefore() {
-        bitField0_ = (bitField0_ & ~0x00000004);
-        truncateBefore_ = 0L;
+        ceStrict_ = false;
         onChanged();
         return this;
       }
@@ -34930,7 +33635,7 @@ com.google.protobuf.ByteString defaultValue) {
         if (!uniqueFields_.isModifiable()) {
           uniqueFields_ = new com.google.protobuf.LazyStringArrayList(uniqueFields_);
         }
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000004;
       }
       /**
        * <pre>
@@ -35031,7 +33736,7 @@ com.google.protobuf.ByteString defaultValue) {
         java.util.Objects.requireNonNull(value);
         ensureUniqueFieldsIsMutable();
         uniqueFields_.set(index, value);
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -35056,7 +33761,7 @@ com.google.protobuf.ByteString defaultValue) {
         java.util.Objects.requireNonNull(value);
         ensureUniqueFieldsIsMutable();
         uniqueFields_.add(value);
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -35081,7 +33786,7 @@ com.google.protobuf.ByteString defaultValue) {
         ensureUniqueFieldsIsMutable();
         com.google.protobuf.AbstractMessageLite.Builder.addAll(
             values, uniqueFields_);
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -35103,7 +33808,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder clearUniqueFields() {
         uniqueFields_ =
           com.google.protobuf.LazyStringArrayList.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000040);;
+        bitField0_ = (bitField0_ & ~0x00000004);;
         onChanged();
         return this;
       }
@@ -35129,7 +33834,7 @@ com.google.protobuf.ByteString defaultValue) {
         checkByteStringIsUtf8(value);
         ensureUniqueFieldsIsMutable();
         uniqueFields_.add(value);
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -35260,18 +33965,6 @@ com.google.protobuf.ByteString defaultValue) {
      * <code>.replaydb.StreamMetadata metadata = 5;</code>
      */
     replaydb.Replaydb.StreamMetadataOrBuilder getMetadataOrBuilder();
-
-    /**
-     * <pre>
-     * Früheste VERFÜGBARE Version (T6.9): 0 = Stream existiert nicht; sonst
-     * die früheste nicht-truncierte Version (mind. 1; kann &gt; last_version
-     * sein, wenn alles trunciert ist — dann liefern Reads leer).
-     * </pre>
-     *
-     * <code>uint64 first_available_version = 6;</code>
-     * @return The firstAvailableVersion.
-     */
-    long getFirstAvailableVersion();
   }
   /**
    * <pre>
@@ -35459,23 +34152,6 @@ com.google.protobuf.ByteString defaultValue) {
       tmp.writeTo(output);
     }
 
-    public static final int FIRST_AVAILABLE_VERSION_FIELD_NUMBER = 6;
-    private long firstAvailableVersion_ = 0L;
-    /**
-     * <pre>
-     * Früheste VERFÜGBARE Version (T6.9): 0 = Stream existiert nicht; sonst
-     * die früheste nicht-truncierte Version (mind. 1; kann &gt; last_version
-     * sein, wenn alles trunciert ist — dann liefern Reads leer).
-     * </pre>
-     *
-     * <code>uint64 first_available_version = 6;</code>
-     * @return The firstAvailableVersion.
-     */
-    @java.lang.Override
-    public long getFirstAvailableVersion() {
-      return firstAvailableVersion_;
-    }
-
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -35505,9 +34181,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (((bitField0_ & 0x00000001) != 0)) {
         writeMetadataField(output);
       }
-      if (firstAvailableVersion_ != 0L) {
-        output.writeUInt64(6, firstAvailableVersion_);
-      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
@@ -35530,10 +34203,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(5, getMetadata());
-      }
-      if (firstAvailableVersion_ != 0L) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt64Size(6, firstAvailableVersion_);
       }
       return size;
     }
@@ -35572,8 +34241,6 @@ com.google.protobuf.ByteString defaultValue) {
         if (!getMetadata()
             .equals(other.getMetadata())) return false;
       }
-      if (getFirstAvailableVersion()
-          != other.getFirstAvailableVersion()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -35600,9 +34267,6 @@ com.google.protobuf.ByteString defaultValue) {
         hash = (37 * hash) + METADATA_FIELD_NUMBER;
         hash = (53 * hash) + getMetadata().hashCode();
       }
-      hash = (37 * hash) + FIRST_AVAILABLE_VERSION_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-          getFirstAvailableVersion());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -35753,7 +34417,6 @@ com.google.protobuf.ByteString defaultValue) {
           metadataBuilder_.dispose();
           metadataBuilder_ = null;
         }
-        firstAvailableVersion_ = 0L;
         return this;
       }
 
@@ -35810,10 +34473,6 @@ com.google.protobuf.ByteString defaultValue) {
           result.lastGlobalSeq_ = lastGlobalSeq_;
           
         }
-        if (((from_bitField0_ & 0x00000020) != 0)) {
-          result.firstAvailableVersion_ = firstAvailableVersion_;
-          
-        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -35845,9 +34504,6 @@ com.google.protobuf.ByteString defaultValue) {
         }
         if (other.hasMetadata()) {
           mergeMetadata(other.getMetadata());
-        }
-        if (other.getFirstAvailableVersion() != 0L) {
-          setFirstAvailableVersion(other.getFirstAvailableVersion());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -35897,11 +34553,6 @@ com.google.protobuf.ByteString defaultValue) {
                 parseMetadataField(input, extensionRegistry);
                 break;
               } // case 42
-              case 48: {
-                firstAvailableVersion_ = input.readUInt64();
-                bitField0_ |= 0x00000020;
-                break;
-              } // case 48
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -36305,56 +34956,6 @@ com.google.protobuf.ByteString defaultValue) {
         }
         input.popLimitAfterMessage(oldLimit);
         bitField0_ |= 0x00000001;
-      }
-
-      private long firstAvailableVersion_ ;
-      /**
-       * <pre>
-       * Früheste VERFÜGBARE Version (T6.9): 0 = Stream existiert nicht; sonst
-       * die früheste nicht-truncierte Version (mind. 1; kann &gt; last_version
-       * sein, wenn alles trunciert ist — dann liefern Reads leer).
-       * </pre>
-       *
-       * <code>uint64 first_available_version = 6;</code>
-       * @return The firstAvailableVersion.
-       */
-      @java.lang.Override
-      public long getFirstAvailableVersion() {
-        return firstAvailableVersion_;
-      }
-      /**
-       * <pre>
-       * Früheste VERFÜGBARE Version (T6.9): 0 = Stream existiert nicht; sonst
-       * die früheste nicht-truncierte Version (mind. 1; kann &gt; last_version
-       * sein, wenn alles trunciert ist — dann liefern Reads leer).
-       * </pre>
-       *
-       * <code>uint64 first_available_version = 6;</code>
-       * @param value The firstAvailableVersion to set.
-       * @return This builder for chaining.
-       */
-      public Builder setFirstAvailableVersion(long value) {
-
-        firstAvailableVersion_ = value;
-        bitField0_ |= 0x00000020;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Früheste VERFÜGBARE Version (T6.9): 0 = Stream existiert nicht; sonst
-       * die früheste nicht-truncierte Version (mind. 1; kann &gt; last_version
-       * sein, wenn alles trunciert ist — dann liefern Reads leer).
-       * </pre>
-       *
-       * <code>uint64 first_available_version = 6;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearFirstAvailableVersion() {
-        bitField0_ = (bitField0_ & ~0x00000020);
-        firstAvailableVersion_ = 0L;
-        onChanged();
-        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:replaydb.StreamInfo)
@@ -40492,17 +39093,6 @@ com.google.protobuf.ByteString defaultValue) {
      */
     com.google.protobuf.ByteString
         getNameBytes();
-
-    /**
-     * <pre>
-     * true: die Dead-Letter-Queue ($dead-&lt;name&gt;) ebenfalls löschen
-     * (per Truncation-Wasserzeichen, T6.9 — physikalisch räumt Scavenging).
-     * </pre>
-     *
-     * <code>bool delete_dlq = 2;</code>
-     * @return The deleteDlq.
-     */
-    boolean getDeleteDlq();
   }
   /**
    * Protobuf type {@code replaydb.DeleteSubscriptionRequest}
@@ -40587,22 +39177,6 @@ com.google.protobuf.ByteString defaultValue) {
       }
     }
 
-    public static final int DELETE_DLQ_FIELD_NUMBER = 2;
-    private boolean deleteDlq_ = false;
-    /**
-     * <pre>
-     * true: die Dead-Letter-Queue ($dead-&lt;name&gt;) ebenfalls löschen
-     * (per Truncation-Wasserzeichen, T6.9 — physikalisch räumt Scavenging).
-     * </pre>
-     *
-     * <code>bool delete_dlq = 2;</code>
-     * @return The deleteDlq.
-     */
-    @java.lang.Override
-    public boolean getDeleteDlq() {
-      return deleteDlq_;
-    }
-
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -40620,19 +39194,12 @@ com.google.protobuf.ByteString defaultValue) {
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 1, name_);
       }
-      if (deleteDlq_ != false) {
-        output.writeBool(2, deleteDlq_);
-      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
       int size = 0;
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(1, name_);
-      }
-      if (deleteDlq_ != false) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(2, deleteDlq_);
       }
       return size;
     }
@@ -40660,8 +39227,6 @@ com.google.protobuf.ByteString defaultValue) {
 
       if (!getName()
           .equals(other.getName())) return false;
-      if (getDeleteDlq()
-          != other.getDeleteDlq()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -40675,9 +39240,6 @@ com.google.protobuf.ByteString defaultValue) {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + NAME_FIELD_NUMBER;
       hash = (53 * hash) + getName().hashCode();
-      hash = (37 * hash) + DELETE_DLQ_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-          getDeleteDlq());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -40810,7 +39372,6 @@ com.google.protobuf.ByteString defaultValue) {
         super.clear();
         bitField0_ = 0;
         name_ = "";
-        deleteDlq_ = false;
         return this;
       }
 
@@ -40849,10 +39410,6 @@ com.google.protobuf.ByteString defaultValue) {
           result.name_ = name_;
           ;
         }
-        if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.deleteDlq_ = deleteDlq_;
-          
-        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -40872,9 +39429,6 @@ com.google.protobuf.ByteString defaultValue) {
           name_ = other.name_;
           bitField0_ |= 0x00000001;
           onChanged();
-        }
-        if (other.getDeleteDlq() != false) {
-          setDeleteDlq(other.getDeleteDlq());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -40905,11 +39459,6 @@ com.google.protobuf.ByteString defaultValue) {
                 bitField0_ |= 0x00000001;
                 break;
               } // case 10
-              case 16: {
-                deleteDlq_ = input.readBool();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 16
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -40999,53 +39548,6 @@ com.google.protobuf.ByteString defaultValue) {
         return this;
       }
 
-      private boolean deleteDlq_ ;
-      /**
-       * <pre>
-       * true: die Dead-Letter-Queue ($dead-&lt;name&gt;) ebenfalls löschen
-       * (per Truncation-Wasserzeichen, T6.9 — physikalisch räumt Scavenging).
-       * </pre>
-       *
-       * <code>bool delete_dlq = 2;</code>
-       * @return The deleteDlq.
-       */
-      @java.lang.Override
-      public boolean getDeleteDlq() {
-        return deleteDlq_;
-      }
-      /**
-       * <pre>
-       * true: die Dead-Letter-Queue ($dead-&lt;name&gt;) ebenfalls löschen
-       * (per Truncation-Wasserzeichen, T6.9 — physikalisch räumt Scavenging).
-       * </pre>
-       *
-       * <code>bool delete_dlq = 2;</code>
-       * @param value The deleteDlq to set.
-       * @return This builder for chaining.
-       */
-      public Builder setDeleteDlq(boolean value) {
-
-        deleteDlq_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * true: die Dead-Letter-Queue ($dead-&lt;name&gt;) ebenfalls löschen
-       * (per Truncation-Wasserzeichen, T6.9 — physikalisch räumt Scavenging).
-       * </pre>
-       *
-       * <code>bool delete_dlq = 2;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearDeleteDlq() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        deleteDlq_ = false;
-        onChanged();
-        return this;
-      }
-
       // @@protoc_insertion_point(builder_scope:replaydb.DeleteSubscriptionRequest)
     }
 
@@ -41099,23 +39601,13 @@ com.google.protobuf.ByteString defaultValue) {
     /**
      * <pre>
      * Subscription-State gelöscht (false, wenn es sie nicht gab — kein
-     * Fehler, idempotent).
+     * Fehler, idempotent). DLQ-Streams bleiben unverändert append-only.
      * </pre>
      *
      * <code>bool deleted = 1;</code>
      * @return The deleted.
      */
     boolean getDeleted();
-
-    /**
-     * <pre>
-     * true, wenn delete_dlq gesetzt war und eine DLQ existierte.
-     * </pre>
-     *
-     * <code>bool dlq_deleted = 2;</code>
-     * @return The dlqDeleted.
-     */
-    boolean getDlqDeleted();
   }
   /**
    * Protobuf type {@code replaydb.DeleteSubscriptionResponse}
@@ -41165,7 +39657,7 @@ com.google.protobuf.ByteString defaultValue) {
     /**
      * <pre>
      * Subscription-State gelöscht (false, wenn es sie nicht gab — kein
-     * Fehler, idempotent).
+     * Fehler, idempotent). DLQ-Streams bleiben unverändert append-only.
      * </pre>
      *
      * <code>bool deleted = 1;</code>
@@ -41174,21 +39666,6 @@ com.google.protobuf.ByteString defaultValue) {
     @java.lang.Override
     public boolean getDeleted() {
       return deleted_;
-    }
-
-    public static final int DLQ_DELETED_FIELD_NUMBER = 2;
-    private boolean dlqDeleted_ = false;
-    /**
-     * <pre>
-     * true, wenn delete_dlq gesetzt war und eine DLQ existierte.
-     * </pre>
-     *
-     * <code>bool dlq_deleted = 2;</code>
-     * @return The dlqDeleted.
-     */
-    @java.lang.Override
-    public boolean getDlqDeleted() {
-      return dlqDeleted_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -41208,9 +39685,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (deleted_ != false) {
         output.writeBool(1, deleted_);
       }
-      if (dlqDeleted_ != false) {
-        output.writeBool(2, dlqDeleted_);
-      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
@@ -41218,10 +39692,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (deleted_ != false) {
         size += com.google.protobuf.CodedOutputStream
           .computeBoolSize(1, deleted_);
-      }
-      if (dlqDeleted_ != false) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeBoolSize(2, dlqDeleted_);
       }
       return size;
     }
@@ -41249,8 +39719,6 @@ com.google.protobuf.ByteString defaultValue) {
 
       if (getDeleted()
           != other.getDeleted()) return false;
-      if (getDlqDeleted()
-          != other.getDlqDeleted()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -41265,9 +39733,6 @@ com.google.protobuf.ByteString defaultValue) {
       hash = (37 * hash) + DELETED_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
           getDeleted());
-      hash = (37 * hash) + DLQ_DELETED_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
-          getDlqDeleted());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -41400,7 +39865,6 @@ com.google.protobuf.ByteString defaultValue) {
         super.clear();
         bitField0_ = 0;
         deleted_ = false;
-        dlqDeleted_ = false;
         return this;
       }
 
@@ -41439,10 +39903,6 @@ com.google.protobuf.ByteString defaultValue) {
           result.deleted_ = deleted_;
           
         }
-        if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.dlqDeleted_ = dlqDeleted_;
-          
-        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -41460,9 +39920,6 @@ com.google.protobuf.ByteString defaultValue) {
         if (other == replaydb.Replaydb.DeleteSubscriptionResponse.getDefaultInstance()) return this;
         if (other.getDeleted() != false) {
           setDeleted(other.getDeleted());
-        }
-        if (other.getDlqDeleted() != false) {
-          setDlqDeleted(other.getDlqDeleted());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -41493,11 +39950,6 @@ com.google.protobuf.ByteString defaultValue) {
                 bitField0_ |= 0x00000001;
                 break;
               } // case 8
-              case 16: {
-                dlqDeleted_ = input.readBool();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 16
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -41519,7 +39971,7 @@ com.google.protobuf.ByteString defaultValue) {
       /**
        * <pre>
        * Subscription-State gelöscht (false, wenn es sie nicht gab — kein
-       * Fehler, idempotent).
+       * Fehler, idempotent). DLQ-Streams bleiben unverändert append-only.
        * </pre>
        *
        * <code>bool deleted = 1;</code>
@@ -41532,7 +39984,7 @@ com.google.protobuf.ByteString defaultValue) {
       /**
        * <pre>
        * Subscription-State gelöscht (false, wenn es sie nicht gab — kein
-       * Fehler, idempotent).
+       * Fehler, idempotent). DLQ-Streams bleiben unverändert append-only.
        * </pre>
        *
        * <code>bool deleted = 1;</code>
@@ -41549,7 +40001,7 @@ com.google.protobuf.ByteString defaultValue) {
       /**
        * <pre>
        * Subscription-State gelöscht (false, wenn es sie nicht gab — kein
-       * Fehler, idempotent).
+       * Fehler, idempotent). DLQ-Streams bleiben unverändert append-only.
        * </pre>
        *
        * <code>bool deleted = 1;</code>
@@ -41558,50 +40010,6 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder clearDeleted() {
         bitField0_ = (bitField0_ & ~0x00000001);
         deleted_ = false;
-        onChanged();
-        return this;
-      }
-
-      private boolean dlqDeleted_ ;
-      /**
-       * <pre>
-       * true, wenn delete_dlq gesetzt war und eine DLQ existierte.
-       * </pre>
-       *
-       * <code>bool dlq_deleted = 2;</code>
-       * @return The dlqDeleted.
-       */
-      @java.lang.Override
-      public boolean getDlqDeleted() {
-        return dlqDeleted_;
-      }
-      /**
-       * <pre>
-       * true, wenn delete_dlq gesetzt war und eine DLQ existierte.
-       * </pre>
-       *
-       * <code>bool dlq_deleted = 2;</code>
-       * @param value The dlqDeleted to set.
-       * @return This builder for chaining.
-       */
-      public Builder setDlqDeleted(boolean value) {
-
-        dlqDeleted_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * true, wenn delete_dlq gesetzt war und eine DLQ existierte.
-       * </pre>
-       *
-       * <code>bool dlq_deleted = 2;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearDlqDeleted() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        dlqDeleted_ = false;
         onChanged();
         return this;
       }
@@ -47457,10 +45865,9 @@ com.google.protobuf.ByteString defaultValue) {
 
     /**
      * <pre>
-     * Startposition: 0 = ab earliest_global_seq; sonst Catch-up ab
-     * global_seq &gt;= start_seq. Liegt die Startposition unter der frühesten
-     * verfügbaren Position (Retention) → FAILED mit PositionExpiredDetail
-     * (M3.6.6).
+     * Startposition: 0 = ab Position 1; sonst Catch-up ab
+     * global_seq &gt;= start_seq. Das strikt append-only Log bleibt ab Position 1
+     * vollständig lesbar.
      * </pre>
      *
      * <code>uint64 start_seq = 4;</code>
@@ -47676,10 +46083,9 @@ com.google.protobuf.ByteString defaultValue) {
     private long startSeq_ = 0L;
     /**
      * <pre>
-     * Startposition: 0 = ab earliest_global_seq; sonst Catch-up ab
-     * global_seq &gt;= start_seq. Liegt die Startposition unter der frühesten
-     * verfügbaren Position (Retention) → FAILED mit PositionExpiredDetail
-     * (M3.6.6).
+     * Startposition: 0 = ab Position 1; sonst Catch-up ab
+     * global_seq &gt;= start_seq. Das strikt append-only Log bleibt ab Position 1
+     * vollständig lesbar.
      * </pre>
      *
      * <code>uint64 start_seq = 4;</code>
@@ -48518,10 +46924,9 @@ com.google.protobuf.ByteString defaultValue) {
       private long startSeq_ ;
       /**
        * <pre>
-       * Startposition: 0 = ab earliest_global_seq; sonst Catch-up ab
-       * global_seq &gt;= start_seq. Liegt die Startposition unter der frühesten
-       * verfügbaren Position (Retention) → FAILED mit PositionExpiredDetail
-       * (M3.6.6).
+       * Startposition: 0 = ab Position 1; sonst Catch-up ab
+       * global_seq &gt;= start_seq. Das strikt append-only Log bleibt ab Position 1
+       * vollständig lesbar.
        * </pre>
        *
        * <code>uint64 start_seq = 4;</code>
@@ -48533,10 +46938,9 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Startposition: 0 = ab earliest_global_seq; sonst Catch-up ab
-       * global_seq &gt;= start_seq. Liegt die Startposition unter der frühesten
-       * verfügbaren Position (Retention) → FAILED mit PositionExpiredDetail
-       * (M3.6.6).
+       * Startposition: 0 = ab Position 1; sonst Catch-up ab
+       * global_seq &gt;= start_seq. Das strikt append-only Log bleibt ab Position 1
+       * vollständig lesbar.
        * </pre>
        *
        * <code>uint64 start_seq = 4;</code>
@@ -48552,10 +46956,9 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Startposition: 0 = ab earliest_global_seq; sonst Catch-up ab
-       * global_seq &gt;= start_seq. Liegt die Startposition unter der frühesten
-       * verfügbaren Position (Retention) → FAILED mit PositionExpiredDetail
-       * (M3.6.6).
+       * Startposition: 0 = ab Position 1; sonst Catch-up ab
+       * global_seq &gt;= start_seq. Das strikt append-only Log bleibt ab Position 1
+       * vollständig lesbar.
        * </pre>
        *
        * <code>uint64 start_seq = 4;</code>
@@ -52186,9 +50589,7 @@ com.google.protobuf.ByteString defaultValue) {
     /**
      * <pre>
      * Neuer Checkpoint (auch frühere Position): alle Events &lt;= to_seq
-     * gelten als angewendet. 0 = voller Rebuild (Resume ab Position 1 —
-     * liegt diese unter der frühesten verfügbaren Position → FAILED mit
-     * PositionExpiredDetail).
+     * gelten als angewendet. 0 = voller Rebuild ab Position 1.
      * </pre>
      *
      * <code>uint64 to_seq = 2;</code>
@@ -52300,9 +50701,7 @@ com.google.protobuf.ByteString defaultValue) {
     /**
      * <pre>
      * Neuer Checkpoint (auch frühere Position): alle Events &lt;= to_seq
-     * gelten als angewendet. 0 = voller Rebuild (Resume ab Position 1 —
-     * liegt diese unter der frühesten verfügbaren Position → FAILED mit
-     * PositionExpiredDetail).
+     * gelten als angewendet. 0 = voller Rebuild ab Position 1.
      * </pre>
      *
      * <code>uint64 to_seq = 2;</code>
@@ -52741,9 +51140,7 @@ com.google.protobuf.ByteString defaultValue) {
       /**
        * <pre>
        * Neuer Checkpoint (auch frühere Position): alle Events &lt;= to_seq
-       * gelten als angewendet. 0 = voller Rebuild (Resume ab Position 1 —
-       * liegt diese unter der frühesten verfügbaren Position → FAILED mit
-       * PositionExpiredDetail).
+       * gelten als angewendet. 0 = voller Rebuild ab Position 1.
        * </pre>
        *
        * <code>uint64 to_seq = 2;</code>
@@ -52756,9 +51153,7 @@ com.google.protobuf.ByteString defaultValue) {
       /**
        * <pre>
        * Neuer Checkpoint (auch frühere Position): alle Events &lt;= to_seq
-       * gelten als angewendet. 0 = voller Rebuild (Resume ab Position 1 —
-       * liegt diese unter der frühesten verfügbaren Position → FAILED mit
-       * PositionExpiredDetail).
+       * gelten als angewendet. 0 = voller Rebuild ab Position 1.
        * </pre>
        *
        * <code>uint64 to_seq = 2;</code>
@@ -52775,9 +51170,7 @@ com.google.protobuf.ByteString defaultValue) {
       /**
        * <pre>
        * Neuer Checkpoint (auch frühere Position): alle Events &lt;= to_seq
-       * gelten als angewendet. 0 = voller Rebuild (Resume ab Position 1 —
-       * liegt diese unter der frühesten verfügbaren Position → FAILED mit
-       * PositionExpiredDetail).
+       * gelten als angewendet. 0 = voller Rebuild ab Position 1.
        * </pre>
        *
        * <code>uint64 to_seq = 2;</code>
@@ -60745,8 +59138,9 @@ com.google.protobuf.ByteString defaultValue) {
    * <pre>
    * Setzt den einzigen Snapshot eines Streams (überschreibt einen
    * bestehenden). Client-supplied, opake Bytes (A8) — die DB kennt keine
-   * Aggregat-Schemas. DURABLE bei Ack: synchroner Flush + fsync (M3.6.3,
-   * bewusst anders als Subscription-Checkpoints).
+   * Aggregat-Schemas. DURABLE bei Ack: synchroner LSM-Flush + fsync
+   * (M3.6.3, bewusst anders als Subscription-Checkpoints) — Snapshots
+   * sind System-State in der LSM und laufen nicht über das Log-Manifest.
    * </pre>
    *
    * Protobuf type {@code replaydb.SetSnapshotRequest}
@@ -61060,8 +59454,9 @@ com.google.protobuf.ByteString defaultValue) {
      * <pre>
      * Setzt den einzigen Snapshot eines Streams (überschreibt einen
      * bestehenden). Client-supplied, opake Bytes (A8) — die DB kennt keine
-     * Aggregat-Schemas. DURABLE bei Ack: synchroner Flush + fsync (M3.6.3,
-     * bewusst anders als Subscription-Checkpoints).
+     * Aggregat-Schemas. DURABLE bei Ack: synchroner LSM-Flush + fsync
+     * (M3.6.3, bewusst anders als Subscription-Checkpoints) — Snapshots
+     * sind System-State in der LSM und laufen nicht über das Log-Manifest.
      * </pre>
      *
      * Protobuf type {@code replaydb.SetSnapshotRequest}
@@ -62722,25 +61117,12 @@ com.google.protobuf.ByteString defaultValue) {
      * @return The payload.
      */
     com.google.protobuf.ByteString getPayload();
-
-    /**
-     * <pre>
-     * Früheste VERFÜGBARE stream_version (Truncation/Retention, T6.9 —
-     * gleiche Semantik wie StreamInfo.first_available_version; 0 = Stream
-     * existiert nicht).
-     * </pre>
-     *
-     * <code>uint64 first_available_version = 5;</code>
-     * @return The firstAvailableVersion.
-     */
-    long getFirstAvailableVersion();
   }
   /**
    * <pre>
    * Snapshot eines Streams; found = false, wenn keiner existiert (kein
    * Fehler). Basis des SDK-Replay-Helfers: Snapshot laden + ReadStream ab
-   * version + 1; Lücke erkannt (first_available_version &gt; version + 1) →
-   * Snapshot unbrauchbar → Replay von vorn (M3.6.3).
+   * version + 1. Streams sind strikt append-only und bleiben lückenlos lesbar.
    * </pre>
    *
    * Protobuf type {@code replaydb.SnapshotInfo}
@@ -62879,23 +61261,6 @@ com.google.protobuf.ByteString defaultValue) {
       return payload_;
     }
 
-    public static final int FIRST_AVAILABLE_VERSION_FIELD_NUMBER = 5;
-    private long firstAvailableVersion_ = 0L;
-    /**
-     * <pre>
-     * Früheste VERFÜGBARE stream_version (Truncation/Retention, T6.9 —
-     * gleiche Semantik wie StreamInfo.first_available_version; 0 = Stream
-     * existiert nicht).
-     * </pre>
-     *
-     * <code>uint64 first_available_version = 5;</code>
-     * @return The firstAvailableVersion.
-     */
-    @java.lang.Override
-    public long getFirstAvailableVersion() {
-      return firstAvailableVersion_;
-    }
-
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -62922,9 +61287,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (!payload_.isEmpty()) {
         output.writeBytes(4, payload_);
       }
-      if (firstAvailableVersion_ != 0L) {
-        output.writeUInt64(5, firstAvailableVersion_);
-      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
@@ -62943,10 +61305,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (!payload_.isEmpty()) {
         size += com.google.protobuf.CodedOutputStream
           .computeBytesSize(4, payload_);
-      }
-      if (firstAvailableVersion_ != 0L) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt64Size(5, firstAvailableVersion_);
       }
       return size;
     }
@@ -62980,8 +61338,6 @@ com.google.protobuf.ByteString defaultValue) {
           != other.getVersion()) return false;
       if (!getPayload()
           .equals(other.getPayload())) return false;
-      if (getFirstAvailableVersion()
-          != other.getFirstAvailableVersion()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -63003,9 +61359,6 @@ com.google.protobuf.ByteString defaultValue) {
           getVersion());
       hash = (37 * hash) + PAYLOAD_FIELD_NUMBER;
       hash = (53 * hash) + getPayload().hashCode();
-      hash = (37 * hash) + FIRST_AVAILABLE_VERSION_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-          getFirstAvailableVersion());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -63107,8 +61460,7 @@ com.google.protobuf.ByteString defaultValue) {
      * <pre>
      * Snapshot eines Streams; found = false, wenn keiner existiert (kein
      * Fehler). Basis des SDK-Replay-Helfers: Snapshot laden + ReadStream ab
-     * version + 1; Lücke erkannt (first_available_version &gt; version + 1) →
-     * Snapshot unbrauchbar → Replay von vorn (M3.6.3).
+     * version + 1. Streams sind strikt append-only und bleiben lückenlos lesbar.
      * </pre>
      *
      * Protobuf type {@code replaydb.SnapshotInfo}
@@ -63148,7 +61500,6 @@ com.google.protobuf.ByteString defaultValue) {
         found_ = false;
         version_ = 0L;
         payload_ = com.google.protobuf.ByteString.EMPTY;
-        firstAvailableVersion_ = 0L;
         return this;
       }
 
@@ -63199,10 +61550,6 @@ com.google.protobuf.ByteString defaultValue) {
           result.payload_ = payload_;
           
         }
-        if (((from_bitField0_ & 0x00000010) != 0)) {
-          result.firstAvailableVersion_ = firstAvailableVersion_;
-          
-        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -63231,9 +61578,6 @@ com.google.protobuf.ByteString defaultValue) {
         }
         if (!other.getPayload().isEmpty()) {
           setPayload(other.getPayload());
-        }
-        if (other.getFirstAvailableVersion() != 0L) {
-          setFirstAvailableVersion(other.getFirstAvailableVersion());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -63279,11 +61623,6 @@ com.google.protobuf.ByteString defaultValue) {
                 bitField0_ |= 0x00000008;
                 break;
               } // case 34
-              case 40: {
-                firstAvailableVersion_ = input.readUInt64();
-                bitField0_ |= 0x00000010;
-                break;
-              } // case 40
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -63521,56 +61860,6 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder clearPayload() {
         bitField0_ = (bitField0_ & ~0x00000008);
         payload_ = getDefaultInstance().getPayload();
-        onChanged();
-        return this;
-      }
-
-      private long firstAvailableVersion_ ;
-      /**
-       * <pre>
-       * Früheste VERFÜGBARE stream_version (Truncation/Retention, T6.9 —
-       * gleiche Semantik wie StreamInfo.first_available_version; 0 = Stream
-       * existiert nicht).
-       * </pre>
-       *
-       * <code>uint64 first_available_version = 5;</code>
-       * @return The firstAvailableVersion.
-       */
-      @java.lang.Override
-      public long getFirstAvailableVersion() {
-        return firstAvailableVersion_;
-      }
-      /**
-       * <pre>
-       * Früheste VERFÜGBARE stream_version (Truncation/Retention, T6.9 —
-       * gleiche Semantik wie StreamInfo.first_available_version; 0 = Stream
-       * existiert nicht).
-       * </pre>
-       *
-       * <code>uint64 first_available_version = 5;</code>
-       * @param value The firstAvailableVersion to set.
-       * @return This builder for chaining.
-       */
-      public Builder setFirstAvailableVersion(long value) {
-
-        firstAvailableVersion_ = value;
-        bitField0_ |= 0x00000010;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Früheste VERFÜGBARE stream_version (Truncation/Retention, T6.9 —
-       * gleiche Semantik wie StreamInfo.first_available_version; 0 = Stream
-       * existiert nicht).
-       * </pre>
-       *
-       * <code>uint64 first_available_version = 5;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearFirstAvailableVersion() {
-        bitField0_ = (bitField0_ & ~0x00000010);
-        firstAvailableVersion_ = 0L;
         onChanged();
         return this;
       }
@@ -65012,16 +63301,6 @@ com.google.protobuf.ByteString defaultValue) {
 
     /**
      * <pre>
-     * Früheste VERFÜGBARE global_seq (Retention/Scavenging, T6.8/T6.10).
-     * </pre>
-     *
-     * <code>uint64 earliest_global_seq = 2;</code>
-     * @return The earliestGlobalSeq.
-     */
-    long getEarliestGlobalSeq();
-
-    /**
-     * <pre>
      * Index-High-Water: letzte vom Indexer verarbeitete Position
      * (LSM-MANIFEST, T3.3).
      * </pre>
@@ -65197,21 +63476,6 @@ com.google.protobuf.ByteString defaultValue) {
     @java.lang.Override
     public long getLastGlobalSeq() {
       return lastGlobalSeq_;
-    }
-
-    public static final int EARLIEST_GLOBAL_SEQ_FIELD_NUMBER = 2;
-    private long earliestGlobalSeq_ = 0L;
-    /**
-     * <pre>
-     * Früheste VERFÜGBARE global_seq (Retention/Scavenging, T6.8/T6.10).
-     * </pre>
-     *
-     * <code>uint64 earliest_global_seq = 2;</code>
-     * @return The earliestGlobalSeq.
-     */
-    @java.lang.Override
-    public long getEarliestGlobalSeq() {
-      return earliestGlobalSeq_;
     }
 
     public static final int INDEX_HIGH_WATER_FIELD_NUMBER = 3;
@@ -65399,9 +63663,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (lastGlobalSeq_ != 0L) {
         output.writeUInt64(1, lastGlobalSeq_);
       }
-      if (earliestGlobalSeq_ != 0L) {
-        output.writeUInt64(2, earliestGlobalSeq_);
-      }
       if (indexHighWater_ != 0L) {
         output.writeUInt64(3, indexHighWater_);
       }
@@ -65442,10 +63703,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (lastGlobalSeq_ != 0L) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(1, lastGlobalSeq_);
-      }
-      if (earliestGlobalSeq_ != 0L) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt64Size(2, earliestGlobalSeq_);
       }
       if (indexHighWater_ != 0L) {
         size += com.google.protobuf.CodedOutputStream
@@ -65517,8 +63774,6 @@ com.google.protobuf.ByteString defaultValue) {
 
       if (getLastGlobalSeq()
           != other.getLastGlobalSeq()) return false;
-      if (getEarliestGlobalSeq()
-          != other.getEarliestGlobalSeq()) return false;
       if (getIndexHighWater()
           != other.getIndexHighWater()) return false;
       if (getIndexLag()
@@ -65555,9 +63810,6 @@ com.google.protobuf.ByteString defaultValue) {
       hash = (37 * hash) + LAST_GLOBAL_SEQ_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getLastGlobalSeq());
-      hash = (37 * hash) + EARLIEST_GLOBAL_SEQ_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-          getEarliestGlobalSeq());
       hash = (37 * hash) + INDEX_HIGH_WATER_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getIndexHighWater());
@@ -65731,7 +63983,6 @@ com.google.protobuf.ByteString defaultValue) {
         super.clear();
         bitField0_ = 0;
         lastGlobalSeq_ = 0L;
-        earliestGlobalSeq_ = 0L;
         indexHighWater_ = 0L;
         indexLag_ = 0L;
         memtableBytes_ = 0L;
@@ -65782,50 +64033,46 @@ com.google.protobuf.ByteString defaultValue) {
           
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.earliestGlobalSeq_ = earliestGlobalSeq_;
-          
-        }
-        if (((from_bitField0_ & 0x00000004) != 0)) {
           result.indexHighWater_ = indexHighWater_;
           
         }
-        if (((from_bitField0_ & 0x00000008) != 0)) {
+        if (((from_bitField0_ & 0x00000004) != 0)) {
           result.indexLag_ = indexLag_;
           
         }
-        if (((from_bitField0_ & 0x00000010) != 0)) {
+        if (((from_bitField0_ & 0x00000008) != 0)) {
           result.memtableBytes_ = memtableBytes_;
           
         }
-        if (((from_bitField0_ & 0x00000020) != 0)) {
+        if (((from_bitField0_ & 0x00000010) != 0)) {
           result.tailEvents_ = tailEvents_;
           
         }
-        if (((from_bitField0_ & 0x00000040) != 0)) {
+        if (((from_bitField0_ & 0x00000020) != 0)) {
           result.logBytes_ = logBytes_;
           
         }
-        if (((from_bitField0_ & 0x00000080) != 0)) {
+        if (((from_bitField0_ & 0x00000040) != 0)) {
           result.logSegments_ = logSegments_;
           
         }
-        if (((from_bitField0_ & 0x00000100) != 0)) {
+        if (((from_bitField0_ & 0x00000080) != 0)) {
           result.indexRuns_ = indexRuns_;
           
         }
-        if (((from_bitField0_ & 0x00000200) != 0)) {
+        if (((from_bitField0_ & 0x00000100) != 0)) {
           result.indexBytes_ = indexBytes_;
           
         }
-        if (((from_bitField0_ & 0x00000400) != 0)) {
+        if (((from_bitField0_ & 0x00000200) != 0)) {
           result.subscriptionsActive_ = subscriptionsActive_;
           
         }
-        if (((from_bitField0_ & 0x00000800) != 0)) {
+        if (((from_bitField0_ & 0x00000400) != 0)) {
           result.projectionsActive_ = projectionsActive_;
           
         }
-        if (((from_bitField0_ & 0x00001000) != 0)) {
+        if (((from_bitField0_ & 0x00000800) != 0)) {
           result.uptimeSeconds_ = uptimeSeconds_;
           
         }
@@ -65846,9 +64093,6 @@ com.google.protobuf.ByteString defaultValue) {
         if (other == replaydb.Replaydb.ServerStatsResponse.getDefaultInstance()) return this;
         if (other.getLastGlobalSeq() != 0L) {
           setLastGlobalSeq(other.getLastGlobalSeq());
-        }
-        if (other.getEarliestGlobalSeq() != 0L) {
-          setEarliestGlobalSeq(other.getEarliestGlobalSeq());
         }
         if (other.getIndexHighWater() != 0L) {
           setIndexHighWater(other.getIndexHighWater());
@@ -65912,64 +64156,59 @@ com.google.protobuf.ByteString defaultValue) {
                 bitField0_ |= 0x00000001;
                 break;
               } // case 8
-              case 16: {
-                earliestGlobalSeq_ = input.readUInt64();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 16
               case 24: {
                 indexHighWater_ = input.readUInt64();
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000002;
                 break;
               } // case 24
               case 32: {
                 indexLag_ = input.readUInt64();
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 32
               case 40: {
                 memtableBytes_ = input.readUInt64();
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000008;
                 break;
               } // case 40
               case 48: {
                 tailEvents_ = input.readUInt64();
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000010;
                 break;
               } // case 48
               case 56: {
                 logBytes_ = input.readUInt64();
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000020;
                 break;
               } // case 56
               case 64: {
                 logSegments_ = input.readUInt64();
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000040;
                 break;
               } // case 64
               case 72: {
                 indexRuns_ = input.readUInt64();
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000080;
                 break;
               } // case 72
               case 80: {
                 indexBytes_ = input.readUInt64();
-                bitField0_ |= 0x00000200;
+                bitField0_ |= 0x00000100;
                 break;
               } // case 80
               case 88: {
                 subscriptionsActive_ = input.readUInt64();
-                bitField0_ |= 0x00000400;
+                bitField0_ |= 0x00000200;
                 break;
               } // case 88
               case 96: {
                 projectionsActive_ = input.readUInt64();
-                bitField0_ |= 0x00000800;
+                bitField0_ |= 0x00000400;
                 break;
               } // case 96
               case 104: {
                 uptimeSeconds_ = input.readUInt64();
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00000800;
                 break;
               } // case 104
               default: {
@@ -66033,50 +64272,6 @@ com.google.protobuf.ByteString defaultValue) {
         return this;
       }
 
-      private long earliestGlobalSeq_ ;
-      /**
-       * <pre>
-       * Früheste VERFÜGBARE global_seq (Retention/Scavenging, T6.8/T6.10).
-       * </pre>
-       *
-       * <code>uint64 earliest_global_seq = 2;</code>
-       * @return The earliestGlobalSeq.
-       */
-      @java.lang.Override
-      public long getEarliestGlobalSeq() {
-        return earliestGlobalSeq_;
-      }
-      /**
-       * <pre>
-       * Früheste VERFÜGBARE global_seq (Retention/Scavenging, T6.8/T6.10).
-       * </pre>
-       *
-       * <code>uint64 earliest_global_seq = 2;</code>
-       * @param value The earliestGlobalSeq to set.
-       * @return This builder for chaining.
-       */
-      public Builder setEarliestGlobalSeq(long value) {
-
-        earliestGlobalSeq_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Früheste VERFÜGBARE global_seq (Retention/Scavenging, T6.8/T6.10).
-       * </pre>
-       *
-       * <code>uint64 earliest_global_seq = 2;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearEarliestGlobalSeq() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        earliestGlobalSeq_ = 0L;
-        onChanged();
-        return this;
-      }
-
       private long indexHighWater_ ;
       /**
        * <pre>
@@ -66104,7 +64299,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setIndexHighWater(long value) {
 
         indexHighWater_ = value;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -66118,7 +64313,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearIndexHighWater() {
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000002);
         indexHighWater_ = 0L;
         onChanged();
         return this;
@@ -66151,7 +64346,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setIndexLag(long value) {
 
         indexLag_ = value;
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -66165,7 +64360,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearIndexLag() {
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000004);
         indexLag_ = 0L;
         onChanged();
         return this;
@@ -66196,7 +64391,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setMemtableBytes(long value) {
 
         memtableBytes_ = value;
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -66209,7 +64404,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearMemtableBytes() {
-        bitField0_ = (bitField0_ & ~0x00000010);
+        bitField0_ = (bitField0_ & ~0x00000008);
         memtableBytes_ = 0L;
         onChanged();
         return this;
@@ -66240,7 +64435,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setTailEvents(long value) {
 
         tailEvents_ = value;
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
@@ -66253,7 +64448,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearTailEvents() {
-        bitField0_ = (bitField0_ & ~0x00000020);
+        bitField0_ = (bitField0_ & ~0x00000010);
         tailEvents_ = 0L;
         onChanged();
         return this;
@@ -66284,7 +64479,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setLogBytes(long value) {
 
         logBytes_ = value;
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
@@ -66297,7 +64492,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearLogBytes() {
-        bitField0_ = (bitField0_ & ~0x00000040);
+        bitField0_ = (bitField0_ & ~0x00000020);
         logBytes_ = 0L;
         onChanged();
         return this;
@@ -66328,7 +64523,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setLogSegments(long value) {
 
         logSegments_ = value;
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
@@ -66341,7 +64536,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearLogSegments() {
-        bitField0_ = (bitField0_ & ~0x00000080);
+        bitField0_ = (bitField0_ & ~0x00000040);
         logSegments_ = 0L;
         onChanged();
         return this;
@@ -66372,7 +64567,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setIndexRuns(long value) {
 
         indexRuns_ = value;
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000080;
         onChanged();
         return this;
       }
@@ -66385,7 +64580,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearIndexRuns() {
-        bitField0_ = (bitField0_ & ~0x00000100);
+        bitField0_ = (bitField0_ & ~0x00000080);
         indexRuns_ = 0L;
         onChanged();
         return this;
@@ -66416,7 +64611,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setIndexBytes(long value) {
 
         indexBytes_ = value;
-        bitField0_ |= 0x00000200;
+        bitField0_ |= 0x00000100;
         onChanged();
         return this;
       }
@@ -66429,7 +64624,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearIndexBytes() {
-        bitField0_ = (bitField0_ & ~0x00000200);
+        bitField0_ = (bitField0_ & ~0x00000100);
         indexBytes_ = 0L;
         onChanged();
         return this;
@@ -66462,7 +64657,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setSubscriptionsActive(long value) {
 
         subscriptionsActive_ = value;
-        bitField0_ |= 0x00000400;
+        bitField0_ |= 0x00000200;
         onChanged();
         return this;
       }
@@ -66476,7 +64671,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearSubscriptionsActive() {
-        bitField0_ = (bitField0_ & ~0x00000400);
+        bitField0_ = (bitField0_ & ~0x00000200);
         subscriptionsActive_ = 0L;
         onChanged();
         return this;
@@ -66507,7 +64702,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setProjectionsActive(long value) {
 
         projectionsActive_ = value;
-        bitField0_ |= 0x00000800;
+        bitField0_ |= 0x00000400;
         onChanged();
         return this;
       }
@@ -66520,7 +64715,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearProjectionsActive() {
-        bitField0_ = (bitField0_ & ~0x00000800);
+        bitField0_ = (bitField0_ & ~0x00000400);
         projectionsActive_ = 0L;
         onChanged();
         return this;
@@ -66551,7 +64746,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setUptimeSeconds(long value) {
 
         uptimeSeconds_ = value;
-        bitField0_ |= 0x00001000;
+        bitField0_ |= 0x00000800;
         onChanged();
         return this;
       }
@@ -66564,7 +64759,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearUptimeSeconds() {
-        bitField0_ = (bitField0_ & ~0x00001000);
+        bitField0_ = (bitField0_ & ~0x00000800);
         uptimeSeconds_ = 0L;
         onChanged();
         return this;
@@ -69762,7 +67957,7 @@ com.google.protobuf.ByteString defaultValue) {
 
     /**
      * <pre>
-     * Format-Version des Backup-Stroms; aktuell 1. Erweiterungspunkt für
+     * Format-Version des Backup-Stroms; aktuell 3. Erweiterungspunkt für
      * inkrementelle Backups/Kompression (M4.8) — Restore lehnt fremde
      * Versionen ab (backup_error).
      * </pre>
@@ -69803,17 +67998,6 @@ com.google.protobuf.ByteString defaultValue) {
      * @return The nextGlobalSeq.
      */
     long getNextGlobalSeq();
-
-    /**
-     * <pre>
-     * Früheste VERFÜGBARE global_seq des Standes (Retention-Lage im
-     * Moment der Grenzfixierung).
-     * </pre>
-     *
-     * <code>uint64 earliest_global_seq = 4;</code>
-     * @return The earliestGlobalSeq.
-     */
-    long getEarliestGlobalSeq();
 
     /**
      * <pre>
@@ -69930,7 +68114,7 @@ com.google.protobuf.ByteString defaultValue) {
     private int formatVersion_ = 0;
     /**
      * <pre>
-     * Format-Version des Backup-Stroms; aktuell 1. Erweiterungspunkt für
+     * Format-Version des Backup-Stroms; aktuell 3. Erweiterungspunkt für
      * inkrementelle Backups/Kompression (M4.8) — Restore lehnt fremde
      * Versionen ab (backup_error).
      * </pre>
@@ -70005,22 +68189,6 @@ com.google.protobuf.ByteString defaultValue) {
     @java.lang.Override
     public long getNextGlobalSeq() {
       return nextGlobalSeq_;
-    }
-
-    public static final int EARLIEST_GLOBAL_SEQ_FIELD_NUMBER = 4;
-    private long earliestGlobalSeq_ = 0L;
-    /**
-     * <pre>
-     * Früheste VERFÜGBARE global_seq des Standes (Retention-Lage im
-     * Moment der Grenzfixierung).
-     * </pre>
-     *
-     * <code>uint64 earliest_global_seq = 4;</code>
-     * @return The earliestGlobalSeq.
-     */
-    @java.lang.Override
-    public long getEarliestGlobalSeq() {
-      return earliestGlobalSeq_;
     }
 
     public static final int LAST_INDEXED_SEQ_FIELD_NUMBER = 5;
@@ -70137,9 +68305,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (nextGlobalSeq_ != 0L) {
         output.writeUInt64(3, nextGlobalSeq_);
       }
-      if (earliestGlobalSeq_ != 0L) {
-        output.writeUInt64(4, earliestGlobalSeq_);
-      }
       if (lastIndexedSeq_ != 0L) {
         output.writeUInt64(5, lastIndexedSeq_);
       }
@@ -70158,10 +68323,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (nextGlobalSeq_ != 0L) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(3, nextGlobalSeq_);
-      }
-      if (earliestGlobalSeq_ != 0L) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt64Size(4, earliestGlobalSeq_);
       }
       if (lastIndexedSeq_ != 0L) {
         size += com.google.protobuf.CodedOutputStream
@@ -70206,8 +68367,6 @@ com.google.protobuf.ByteString defaultValue) {
           .equals(other.getEngineVersion())) return false;
       if (getNextGlobalSeq()
           != other.getNextGlobalSeq()) return false;
-      if (getEarliestGlobalSeq()
-          != other.getEarliestGlobalSeq()) return false;
       if (getLastIndexedSeq()
           != other.getLastIndexedSeq()) return false;
       if (!getFilesList()
@@ -70230,9 +68389,6 @@ com.google.protobuf.ByteString defaultValue) {
       hash = (37 * hash) + NEXT_GLOBAL_SEQ_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getNextGlobalSeq());
-      hash = (37 * hash) + EARLIEST_GLOBAL_SEQ_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-          getEarliestGlobalSeq());
       hash = (37 * hash) + LAST_INDEXED_SEQ_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getLastIndexedSeq());
@@ -70381,7 +68537,6 @@ com.google.protobuf.ByteString defaultValue) {
         formatVersion_ = 0;
         engineVersion_ = "";
         nextGlobalSeq_ = 0L;
-        earliestGlobalSeq_ = 0L;
         lastIndexedSeq_ = 0L;
         if (filesBuilder_ == null) {
           files_ = emptyList(replaydb.Replaydb.BackupFile.class);
@@ -70389,7 +68544,7 @@ com.google.protobuf.ByteString defaultValue) {
           files_ = null;
           filesBuilder_.clear();
         }
-        bitField0_ = (bitField0_ & ~0x00000020);;
+        bitField0_ = (bitField0_ & ~0x00000010);;
         return this;
       }
 
@@ -70437,14 +68592,10 @@ com.google.protobuf.ByteString defaultValue) {
           
         }
         if (((from_bitField0_ & 0x00000008) != 0)) {
-          result.earliestGlobalSeq_ = earliestGlobalSeq_;
-          
-        }
-        if (((from_bitField0_ & 0x00000010) != 0)) {
           result.lastIndexedSeq_ = lastIndexedSeq_;
           
         }
-        if (((from_bitField0_ & 0x00000020) != 0)) {
+        if (((from_bitField0_ & 0x00000010) != 0)) {
         if (filesBuilder_ == null) {
           files_.makeImmutable();
           result.files_ = files_;
@@ -70478,9 +68629,6 @@ com.google.protobuf.ByteString defaultValue) {
         if (other.getNextGlobalSeq() != 0L) {
           setNextGlobalSeq(other.getNextGlobalSeq());
         }
-        if (other.getEarliestGlobalSeq() != 0L) {
-          setEarliestGlobalSeq(other.getEarliestGlobalSeq());
-        }
         if (other.getLastIndexedSeq() != 0L) {
           setLastIndexedSeq(other.getLastIndexedSeq());
         }
@@ -70488,7 +68636,7 @@ com.google.protobuf.ByteString defaultValue) {
           if (!other.files_.isEmpty()) {
             if (files_.isEmpty()) {
               files_ = other.files_;
-              bitField0_ |= 0x00000020;
+              bitField0_ |= 0x00000010;
             } else {
               ensureFilesIsMutable();
               files_.addAll(other.files_);
@@ -70501,13 +68649,13 @@ com.google.protobuf.ByteString defaultValue) {
               filesBuilder_.dispose();
               filesBuilder_ = null;
               files_ = other.files_;
-              bitField0_ |= 0x00000020;
+              bitField0_ |= 0x00000010;
               filesBuilder_ = 
                 com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
                    internalGetFilesFieldBuilder() : null;
             } else {
               filesBuilder_.addAllMessages(other.files_);
-              bitField0_ |= 0x00000020;
+              bitField0_ |= 0x00000010;
             }
             onChanged();
           }
@@ -70551,14 +68699,9 @@ com.google.protobuf.ByteString defaultValue) {
                 bitField0_ |= 0x00000004;
                 break;
               } // case 24
-              case 32: {
-                earliestGlobalSeq_ = input.readUInt64();
-                bitField0_ |= 0x00000008;
-                break;
-              } // case 32
               case 40: {
                 lastIndexedSeq_ = input.readUInt64();
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000008;
                 break;
               } // case 40
               case 50: {
@@ -70570,7 +68713,7 @@ com.google.protobuf.ByteString defaultValue) {
                   files_.add(m);
                 } else {
                   filesBuilder_.addMessage(m);
-                  bitField0_ |= 0x00000020;
+                  bitField0_ |= 0x00000010;
                   onChanged();
                 }
                 break;
@@ -70595,7 +68738,7 @@ com.google.protobuf.ByteString defaultValue) {
       private int formatVersion_ ;
       /**
        * <pre>
-       * Format-Version des Backup-Stroms; aktuell 1. Erweiterungspunkt für
+       * Format-Version des Backup-Stroms; aktuell 3. Erweiterungspunkt für
        * inkrementelle Backups/Kompression (M4.8) — Restore lehnt fremde
        * Versionen ab (backup_error).
        * </pre>
@@ -70609,7 +68752,7 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Format-Version des Backup-Stroms; aktuell 1. Erweiterungspunkt für
+       * Format-Version des Backup-Stroms; aktuell 3. Erweiterungspunkt für
        * inkrementelle Backups/Kompression (M4.8) — Restore lehnt fremde
        * Versionen ab (backup_error).
        * </pre>
@@ -70627,7 +68770,7 @@ com.google.protobuf.ByteString defaultValue) {
       }
       /**
        * <pre>
-       * Format-Version des Backup-Stroms; aktuell 1. Erweiterungspunkt für
+       * Format-Version des Backup-Stroms; aktuell 3. Erweiterungspunkt für
        * inkrementelle Backups/Kompression (M4.8) — Restore lehnt fremde
        * Versionen ab (backup_error).
        * </pre>
@@ -70783,53 +68926,6 @@ com.google.protobuf.ByteString defaultValue) {
         return this;
       }
 
-      private long earliestGlobalSeq_ ;
-      /**
-       * <pre>
-       * Früheste VERFÜGBARE global_seq des Standes (Retention-Lage im
-       * Moment der Grenzfixierung).
-       * </pre>
-       *
-       * <code>uint64 earliest_global_seq = 4;</code>
-       * @return The earliestGlobalSeq.
-       */
-      @java.lang.Override
-      public long getEarliestGlobalSeq() {
-        return earliestGlobalSeq_;
-      }
-      /**
-       * <pre>
-       * Früheste VERFÜGBARE global_seq des Standes (Retention-Lage im
-       * Moment der Grenzfixierung).
-       * </pre>
-       *
-       * <code>uint64 earliest_global_seq = 4;</code>
-       * @param value The earliestGlobalSeq to set.
-       * @return This builder for chaining.
-       */
-      public Builder setEarliestGlobalSeq(long value) {
-
-        earliestGlobalSeq_ = value;
-        bitField0_ |= 0x00000008;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Früheste VERFÜGBARE global_seq des Standes (Retention-Lage im
-       * Moment der Grenzfixierung).
-       * </pre>
-       *
-       * <code>uint64 earliest_global_seq = 4;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearEarliestGlobalSeq() {
-        bitField0_ = (bitField0_ & ~0x00000008);
-        earliestGlobalSeq_ = 0L;
-        onChanged();
-        return this;
-      }
-
       private long lastIndexedSeq_ ;
       /**
        * <pre>
@@ -70855,7 +68951,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setLastIndexedSeq(long value) {
 
         lastIndexedSeq_ = value;
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -70868,7 +68964,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearLastIndexedSeq() {
-        bitField0_ = (bitField0_ & ~0x00000010);
+        bitField0_ = (bitField0_ & ~0x00000008);
         lastIndexedSeq_ = 0L;
         onChanged();
         return this;
@@ -70880,7 +68976,7 @@ com.google.protobuf.ByteString defaultValue) {
         if (!files_.isModifiable()) {
           files_ = makeMutableCopy(files_);
         }
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000010;
       }
       private com.google.protobuf.RepeatedFieldBuilder<
           replaydb.Replaydb.BackupFile, replaydb.Replaydb.BackupFile.Builder, replaydb.Replaydb.BackupFileOrBuilder> filesBuilder_;
@@ -70948,7 +69044,7 @@ com.google.protobuf.ByteString defaultValue) {
           onChanged();
         } else {
           filesBuilder_.setMessage(index, value);
-          bitField0_ |= 0x00000020;
+          bitField0_ |= 0x00000010;
           onChanged();
         }
         return this;
@@ -70982,7 +69078,7 @@ com.google.protobuf.ByteString defaultValue) {
           onChanged();
         } else {
           filesBuilder_.addMessage(value);
-          bitField0_ |= 0x00000020;
+          bitField0_ |= 0x00000010;
           onChanged();
         }
         return this;
@@ -71004,7 +69100,7 @@ com.google.protobuf.ByteString defaultValue) {
           onChanged();
         } else {
           filesBuilder_.addMessage(index, value);
-          bitField0_ |= 0x00000020;
+          bitField0_ |= 0x00000010;
           onChanged();
         }
         return this;
@@ -71052,7 +69148,7 @@ com.google.protobuf.ByteString defaultValue) {
           filesBuilder_.addAllMessages(values);
         }
         if (getFilesCount() > 0) {
-          bitField0_ |= 0x00000020;;
+          bitField0_ |= 0x00000010;;
         }
         onChanged();
         return this;
@@ -71071,7 +69167,7 @@ com.google.protobuf.ByteString defaultValue) {
         } else {
           filesBuilder_.clear();
         }
-        bitField0_ = (bitField0_ & ~0x00000020);
+        bitField0_ = (bitField0_ & ~0x00000010);
         onChanged();
         return this;
       }
@@ -71091,7 +69187,7 @@ com.google.protobuf.ByteString defaultValue) {
           filesBuilder_.remove(index);
         }
         if (getFilesCount() == 0) {
-          bitField0_ = (bitField0_ & ~0x00000020);;
+          bitField0_ = (bitField0_ & ~0x00000010);;
         }
         onChanged();
         return this;
@@ -71149,7 +69245,7 @@ com.google.protobuf.ByteString defaultValue) {
        * <code>repeated .replaydb.BackupFile files = 6;</code>
        */
       public replaydb.Replaydb.BackupFile.Builder addFilesBuilder() {
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000010;
         onChanged();
         return internalGetFilesFieldBuilder().addBuilder(
             replaydb.Replaydb.BackupFile.getDefaultInstance());
@@ -71164,7 +69260,7 @@ com.google.protobuf.ByteString defaultValue) {
        */
       public replaydb.Replaydb.BackupFile.Builder addFilesBuilder(
           int index) {
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000010;
         onChanged();
         return internalGetFilesFieldBuilder().addBuilder(
             index, replaydb.Replaydb.BackupFile.getDefaultInstance());
@@ -71193,7 +69289,7 @@ com.google.protobuf.ByteString defaultValue) {
                   isClean());
           files_ = null;
         }
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000010;
         onChanged();
         return filesBuilder_;
       }
@@ -74685,16 +72781,6 @@ com.google.protobuf.ByteString defaultValue) {
 
     /**
      * <pre>
-     * Früheste verfügbare global_seq des wiederhergestellten Standes.
-     * </pre>
-     *
-     * <code>uint64 earliest_global_seq = 2;</code>
-     * @return The earliestGlobalSeq.
-     */
-    long getEarliestGlobalSeq();
-
-    /**
-     * <pre>
      * Letzte indizierte Position des wiederhergestellten Standes.
      * </pre>
      *
@@ -74783,21 +72869,6 @@ com.google.protobuf.ByteString defaultValue) {
       return nextGlobalSeq_;
     }
 
-    public static final int EARLIEST_GLOBAL_SEQ_FIELD_NUMBER = 2;
-    private long earliestGlobalSeq_ = 0L;
-    /**
-     * <pre>
-     * Früheste verfügbare global_seq des wiederhergestellten Standes.
-     * </pre>
-     *
-     * <code>uint64 earliest_global_seq = 2;</code>
-     * @return The earliestGlobalSeq.
-     */
-    @java.lang.Override
-    public long getEarliestGlobalSeq() {
-      return earliestGlobalSeq_;
-    }
-
     public static final int LAST_INDEXED_SEQ_FIELD_NUMBER = 3;
     private long lastIndexedSeq_ = 0L;
     /**
@@ -74847,9 +72918,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (nextGlobalSeq_ != 0L) {
         output.writeUInt64(1, nextGlobalSeq_);
       }
-      if (earliestGlobalSeq_ != 0L) {
-        output.writeUInt64(2, earliestGlobalSeq_);
-      }
       if (lastIndexedSeq_ != 0L) {
         output.writeUInt64(3, lastIndexedSeq_);
       }
@@ -74863,10 +72931,6 @@ com.google.protobuf.ByteString defaultValue) {
       if (nextGlobalSeq_ != 0L) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(1, nextGlobalSeq_);
-      }
-      if (earliestGlobalSeq_ != 0L) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt64Size(2, earliestGlobalSeq_);
       }
       if (lastIndexedSeq_ != 0L) {
         size += com.google.protobuf.CodedOutputStream
@@ -74902,8 +72966,6 @@ com.google.protobuf.ByteString defaultValue) {
 
       if (getNextGlobalSeq()
           != other.getNextGlobalSeq()) return false;
-      if (getEarliestGlobalSeq()
-          != other.getEarliestGlobalSeq()) return false;
       if (getLastIndexedSeq()
           != other.getLastIndexedSeq()) return false;
       if (getOk()
@@ -74922,9 +72984,6 @@ com.google.protobuf.ByteString defaultValue) {
       hash = (37 * hash) + NEXT_GLOBAL_SEQ_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getNextGlobalSeq());
-      hash = (37 * hash) + EARLIEST_GLOBAL_SEQ_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
-          getEarliestGlobalSeq());
       hash = (37 * hash) + LAST_INDEXED_SEQ_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getLastIndexedSeq());
@@ -75072,7 +73131,6 @@ com.google.protobuf.ByteString defaultValue) {
         super.clear();
         bitField0_ = 0;
         nextGlobalSeq_ = 0L;
-        earliestGlobalSeq_ = 0L;
         lastIndexedSeq_ = 0L;
         ok_ = false;
         return this;
@@ -75114,14 +73172,10 @@ com.google.protobuf.ByteString defaultValue) {
           
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.earliestGlobalSeq_ = earliestGlobalSeq_;
-          
-        }
-        if (((from_bitField0_ & 0x00000004) != 0)) {
           result.lastIndexedSeq_ = lastIndexedSeq_;
           
         }
-        if (((from_bitField0_ & 0x00000008) != 0)) {
+        if (((from_bitField0_ & 0x00000004) != 0)) {
           result.ok_ = ok_;
           
         }
@@ -75142,9 +73196,6 @@ com.google.protobuf.ByteString defaultValue) {
         if (other == replaydb.Replaydb.RestoreResponse.getDefaultInstance()) return this;
         if (other.getNextGlobalSeq() != 0L) {
           setNextGlobalSeq(other.getNextGlobalSeq());
-        }
-        if (other.getEarliestGlobalSeq() != 0L) {
-          setEarliestGlobalSeq(other.getEarliestGlobalSeq());
         }
         if (other.getLastIndexedSeq() != 0L) {
           setLastIndexedSeq(other.getLastIndexedSeq());
@@ -75181,19 +73232,14 @@ com.google.protobuf.ByteString defaultValue) {
                 bitField0_ |= 0x00000001;
                 break;
               } // case 8
-              case 16: {
-                earliestGlobalSeq_ = input.readUInt64();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 16
               case 24: {
                 lastIndexedSeq_ = input.readUInt64();
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000002;
                 break;
               } // case 24
               case 32: {
                 ok_ = input.readBool();
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 32
               default: {
@@ -75260,50 +73306,6 @@ com.google.protobuf.ByteString defaultValue) {
         return this;
       }
 
-      private long earliestGlobalSeq_ ;
-      /**
-       * <pre>
-       * Früheste verfügbare global_seq des wiederhergestellten Standes.
-       * </pre>
-       *
-       * <code>uint64 earliest_global_seq = 2;</code>
-       * @return The earliestGlobalSeq.
-       */
-      @java.lang.Override
-      public long getEarliestGlobalSeq() {
-        return earliestGlobalSeq_;
-      }
-      /**
-       * <pre>
-       * Früheste verfügbare global_seq des wiederhergestellten Standes.
-       * </pre>
-       *
-       * <code>uint64 earliest_global_seq = 2;</code>
-       * @param value The earliestGlobalSeq to set.
-       * @return This builder for chaining.
-       */
-      public Builder setEarliestGlobalSeq(long value) {
-
-        earliestGlobalSeq_ = value;
-        bitField0_ |= 0x00000002;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Früheste verfügbare global_seq des wiederhergestellten Standes.
-       * </pre>
-       *
-       * <code>uint64 earliest_global_seq = 2;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearEarliestGlobalSeq() {
-        bitField0_ = (bitField0_ & ~0x00000002);
-        earliestGlobalSeq_ = 0L;
-        onChanged();
-        return this;
-      }
-
       private long lastIndexedSeq_ ;
       /**
        * <pre>
@@ -75329,7 +73331,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setLastIndexedSeq(long value) {
 
         lastIndexedSeq_ = value;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000002;
         onChanged();
         return this;
       }
@@ -75342,7 +73344,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearLastIndexedSeq() {
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000002);
         lastIndexedSeq_ = 0L;
         onChanged();
         return this;
@@ -75377,7 +73379,7 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder setOk(boolean value) {
 
         ok_ = value;
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -75392,7 +73394,7 @@ com.google.protobuf.ByteString defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearOk() {
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000004);
         ok_ = false;
         onChanged();
         return this;
@@ -75574,11 +73576,6 @@ com.google.protobuf.ByteString defaultValue) {
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_replaydb_WrongExpectedVersionDetail_fieldAccessorTable;
-  private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_replaydb_PositionExpiredDetail_descriptor;
-  private static final 
-    com.google.protobuf.GeneratedMessage.FieldAccessorTable
-      internal_static_replaydb_PositionExpiredDetail_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_replaydb_UniqueViolationDetail_descriptor;
   private static final 
@@ -75942,217 +73939,212 @@ com.google.protobuf.ByteString defaultValue) {
         "tream\030\001 \001(\t\0224\n\rexpected_kind\030\002 \001(\0162\035.rep" +
         "laydb.ExpectedVersionKind\022\030\n\020expected_ve" +
         "rsion\030\003 \001(\004\022\025\n\rstream_exists\030\004 \001(\010\022\026\n\016ac" +
-        "tual_version\030\005 \001(\004\"3\n\025PositionExpiredDet" +
-        "ail\022\032\n\022earliest_available\030\001 \001(\004\"^\n\025Uniqu" +
-        "eViolationDetail\022\r\n\005field\030\001 \001(\t\022\r\n\005value" +
-        "\030\002 \001(\t\022\024\n\014owner_stream\030\003 \001(\t\022\021\n\towner_se" +
-        "q\030\004 \001(\004\"u\n\026ProjectionStatusDetail\022\014\n\004nam" +
-        "e\030\001 \001(\t\022\022\n\ncheckpoint\030\002 \001(\004\022*\n\006status\030\003 " +
-        "\001(\0162\032.replaydb.ProjectionStatus\022\r\n\005error" +
-        "\030\004 \001(\t\"!\n\017AuthErrorDetail\022\016\n\006reason\030\001 \001(" +
-        "\t\"#\n\021BackupErrorDetail\022\016\n\006reason\030\001 \001(\t\"\376" +
-        "\002\n\013ErrorDetail\022F\n\026wrong_expected_version" +
-        "\030\001 \001(\0132$.replaydb.WrongExpectedVersionDe" +
-        "tailH\000\022;\n\020position_expired\030\002 \001(\0132\037.repla" +
-        "ydb.PositionExpiredDetailH\000\022;\n\020unique_vi" +
-        "olation\030\003 \001(\0132\037.replaydb.UniqueViolation" +
-        "DetailH\000\022=\n\021projection_status\030\004 \001(\0132 .re" +
-        "playdb.ProjectionStatusDetailH\000\022/\n\nauth_" +
-        "error\030\005 \001(\0132\031.replaydb.AuthErrorDetailH\000" +
-        "\0223\n\014backup_error\030\006 \001(\0132\033.replaydb.Backup" +
-        "ErrorDetailH\000B\010\n\006detail\"&\n\024GetStreamInfo" +
-        "Request\022\016\n\006stream\030\001 \001(\t\"\372\001\n\016StreamMetada" +
-        "ta\022#\n\005fsync\030\001 \001(\0162\024.replaydb.FsyncLevel\022" +
-        "\031\n\021fsync_periodic_ms\030\002 \001(\004\022\021\n\tce_strict\030" +
-        "\003 \001(\010\022\026\n\tmax_count\030\004 \001(\004H\000\210\001\001\022\027\n\nmax_age" +
-        "_ms\030\005 \001(\004H\001\210\001\001\022\034\n\017truncate_before\030\006 \001(\004H" +
-        "\002\210\001\001\022\025\n\runique_fields\030\007 \003(\tB\014\n\n_max_coun" +
-        "tB\r\n\013_max_age_msB\022\n\020_truncate_before\"\250\001\n" +
-        "\nStreamInfo\022\016\n\006stream\030\001 \001(\t\022\016\n\006exists\030\002 " +
-        "\001(\010\022\024\n\014last_version\030\003 \001(\004\022\027\n\017last_global" +
-        "_seq\030\004 \001(\004\022*\n\010metadata\030\005 \001(\0132\030.replaydb." +
-        "StreamMetadata\022\037\n\027first_available_versio" +
-        "n\030\006 \001(\004\"V\n\030SetStreamMetadataRequest\022\016\n\006s" +
-        "tream\030\001 \001(\t\022*\n\010metadata\030\002 \001(\0132\030.replaydb" +
-        ".StreamMetadata\"\347\001\n\022SubscriptionConfig\022\014" +
-        "\n\004name\030\001 \001(\t\022\021\n\tstart_seq\030\002 \001(\004\022#\n\010ack_m" +
-        "ode\030\003 \001(\0162\021.replaydb.AckMode\022,\n\006filter\030\004" +
-        " \001(\0132\034.replaydb.SubscriptionFilter\022)\n\005gr" +
-        "oup\030\005 \001(\0132\025.replaydb.GroupConfigH\000\210\001\001\022(\n" +
-        "\010delivery\030\006 \001(\0162\026.replaydb.DeliveryModeB" +
-        "\010\n\006_group\"I\n\031CreateSubscriptionRequest\022," +
-        "\n\006config\030\001 \001(\0132\034.replaydb.SubscriptionCo" +
-        "nfig\"\333\001\n\031UpdateSubscriptionRequest\022\014\n\004na" +
-        "me\030\001 \001(\t\022#\n\010ack_mode\030\002 \001(\0162\021.replaydb.Ac" +
-        "kMode\022,\n\006filter\030\003 \001(\0132\034.replaydb.Subscri" +
-        "ptionFilter\022)\n\005group\030\004 \001(\0132\025.replaydb.Gr" +
-        "oupConfigH\000\210\001\001\022(\n\010delivery\030\005 \001(\0162\026.repla" +
-        "ydb.DeliveryModeB\010\n\006_group\"=\n\031DeleteSubs" +
-        "criptionRequest\022\014\n\004name\030\001 \001(\t\022\022\n\ndelete_" +
-        "dlq\030\002 \001(\010\"B\n\032DeleteSubscriptionResponse\022" +
-        "\017\n\007deleted\030\001 \001(\010\022\023\n\013dlq_deleted\030\002 \001(\010\"*\n" +
-        "\032GetSubscriptionInfoRequest\022\014\n\004name\030\001 \001(" +
-        "\t\"\255\002\n\020SubscriptionInfo\022\014\n\004name\030\001 \001(\t\022\022\n\n" +
-        "checkpoint\030\002 \001(\004\022\021\n\tstart_seq\030\003 \001(\004\022#\n\010a" +
-        "ck_mode\030\004 \001(\0162\021.replaydb.AckMode\022,\n\006filt" +
-        "er\030\005 \001(\0132\034.replaydb.SubscriptionFilter\022)" +
-        "\n\005group\030\006 \001(\0132\025.replaydb.GroupConfigH\000\210\001" +
-        "\001\022(\n\010delivery\030\007 \001(\0162\026.replaydb.DeliveryM" +
-        "ode\022\016\n\006active\030\010 \001(\010\022\017\n\007members\030\t \001(\r\022\021\n\t" +
-        "dlq_count\030\n \001(\004B\010\n\006_group\":\n\030ResetSubscr" +
-        "iptionRequest\022\014\n\004name\030\001 \001(\t\022\020\n\010position\030" +
-        "\002 \001(\004\"6\n\030ReplayDeadLettersRequest\022\014\n\004nam" +
-        "e\030\001 \001(\t\022\014\n\004seqs\030\002 \003(\004\"7\n\031ResolveDeadLett" +
-        "ersRequest\022\014\n\004name\030\001 \001(\t\022\014\n\004seqs\030\002 \003(\004\"8" +
-        "\n\024DeadLetterOpResponse\022\r\n\005count\030\001 \001(\004\022\021\n" +
-        "\tremaining\030\002 \001(\004\"\207\001\n\020ProjectionLimits\022\024\n" +
-        "\014memory_bytes\030\001 \001(\004\022\023\n\013epoch_ticks\030\002 \001(\004" +
-        "\022\030\n\020writes_per_event\030\003 \001(\004\022\025\n\rmax_key_by" +
-        "tes\030\004 \001(\004\022\027\n\017max_value_bytes\030\005 \001(\004\"\250\001\n\027C" +
-        "reateProjectionRequest\022\014\n\004name\030\001 \001(\t\022\022\n\n" +
-        "wasm_bytes\030\002 \001(\014\022,\n\006filter\030\003 \001(\0132\034.repla" +
-        "ydb.SubscriptionFilter\022\021\n\tstart_seq\030\004 \001(" +
-        "\004\022*\n\006limits\030\005 \001(\0132\032.replaydb.ProjectionL" +
-        "imits\"\311\001\n\027UpdateProjectionRequest\022\014\n\004nam" +
-        "e\030\001 \001(\t\022\027\n\nwasm_bytes\030\002 \001(\014H\000\210\001\001\0221\n\006filt" +
-        "er\030\003 \001(\0132\034.replaydb.SubscriptionFilterH\001" +
-        "\210\001\001\022/\n\006limits\030\004 \001(\0132\032.replaydb.Projectio" +
-        "nLimitsH\002\210\001\001B\r\n\013_wasm_bytesB\t\n\007_filterB\t" +
-        "\n\007_limits\"\'\n\027DeleteProjectionRequest\022\014\n\004" +
-        "name\030\001 \001(\t\"+\n\030DeleteProjectionResponse\022\017" +
-        "\n\007deleted\030\001 \001(\010\"&\n\026StartProjectionReques" +
-        "t\022\014\n\004name\030\001 \001(\t\"%\n\025StopProjectionRequest" +
-        "\022\014\n\004name\030\001 \001(\t\"6\n\026ResetProjectionRequest" +
-        "\022\014\n\004name\030\001 \001(\t\022\016\n\006to_seq\030\002 \001(\004\"(\n\030GetPro" +
-        "jectionInfoRequest\022\014\n\004name\030\001 \001(\t\"\255\002\n\016Pro" +
-        "jectionInfo\022\014\n\004name\030\001 \001(\t\022*\n\006status\030\002 \001(" +
-        "\0162\032.replaydb.ProjectionStatus\022\022\n\ncheckpo" +
-        "int\030\003 \001(\004\022\013\n\003lag\030\004 \001(\004\022\023\n\013wasm_sha256\030\005 " +
-        "\001(\t\022,\n\006filter\030\006 \001(\0132\034.replaydb.Subscript" +
-        "ionFilter\022*\n\006limits\030\007 \001(\0132\032.replaydb.Pro" +
-        "jectionLimits\022\r\n\005error\030\010 \001(\t\022\030\n\020events_p" +
-        "rocessed\030\t \001(\004\022\025\n\revents_failed\030\n \001(\004\022\021\n" +
-        "\tstart_seq\030\013 \001(\004\"2\n\017GetModelRequest\022\022\n\np" +
-        "rojection\030\001 \001(\t\022\013\n\003key\030\002 \001(\t\"0\n\020GetModel" +
-        "Response\022\r\n\005found\030\001 \001(\010\022\r\n\005value\030\002 \001(\014\"H" +
-        "\n\021ScanModelsRequest\022\022\n\nprojection\030\001 \001(\t\022" +
-        "\020\n\010from_key\030\002 \001(\t\022\r\n\005limit\030\003 \001(\r\"(\n\nMode" +
-        "lEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\014\"d\n\021In" +
-        "dexQueryRequest\022\022\n\nprojection\030\001 \001(\t\022\r\n\005i" +
-        "ndex\030\002 \001(\t\022\r\n\005value\030\003 \001(\t\022\016\n\006prefix\030\004 \001(" +
-        "\010\022\r\n\005limit\030\005 \001(\r\"I\n\030WaitForProjectionReq" +
-        "uest\022\014\n\004name\030\001 \001(\t\022\013\n\003seq\030\002 \001(\004\022\022\n\ntimeo" +
-        "ut_ms\030\003 \001(\004\"/\n\031WaitForProjectionResponse" +
-        "\022\022\n\ncheckpoint\030\001 \001(\004\"F\n\022SetSnapshotReque" +
-        "st\022\016\n\006stream\030\001 \001(\t\022\017\n\007version\030\002 \001(\004\022\017\n\007p" +
-        "ayload\030\003 \001(\014\"6\n\023SetSnapshotResponse\022\016\n\006s" +
-        "tream\030\001 \001(\t\022\017\n\007version\030\002 \001(\004\"$\n\022GetSnaps" +
-        "hotRequest\022\016\n\006stream\030\001 \001(\t\"p\n\014SnapshotIn" +
-        "fo\022\016\n\006stream\030\001 \001(\t\022\r\n\005found\030\002 \001(\010\022\017\n\007ver" +
-        "sion\030\003 \001(\004\022\017\n\007payload\030\004 \001(\014\022\037\n\027first_ava" +
-        "ilable_version\030\005 \001(\004\"\'\n\025DeleteSnapshotRe" +
-        "quest\022\016\n\006stream\030\001 \001(\t\")\n\026DeleteSnapshotR" +
-        "esponse\022\017\n\007deleted\030\001 \001(\010\"\024\n\022ServerStatsR" +
-        "equest\"\311\002\n\023ServerStatsResponse\022\027\n\017last_g" +
-        "lobal_seq\030\001 \001(\004\022\033\n\023earliest_global_seq\030\002" +
-        " \001(\004\022\030\n\020index_high_water\030\003 \001(\004\022\021\n\tindex_" +
-        "lag\030\004 \001(\004\022\026\n\016memtable_bytes\030\005 \001(\004\022\023\n\013tai" +
-        "l_events\030\006 \001(\004\022\021\n\tlog_bytes\030\007 \001(\004\022\024\n\014log" +
-        "_segments\030\010 \001(\004\022\022\n\nindex_runs\030\t \001(\004\022\023\n\013i" +
-        "ndex_bytes\030\n \001(\004\022\034\n\024subscriptions_active" +
-        "\030\013 \001(\004\022\032\n\022projections_active\030\014 \001(\004\022\026\n\016up" +
-        "time_seconds\030\r \001(\004\"@\n\022ListStreamsRequest" +
-        "\022\016\n\006prefix\030\001 \001(\t\022\r\n\005after\030\002 \001(\t\022\013\n\003max\030\003" +
-        " \001(\r\"<\n\023ListStreamsResponse\022%\n\007streams\030\001" +
-        " \003(\0132\024.replaydb.StreamInfo\"\017\n\rBackupRequ" +
-        "est\"i\n\rBackupMessage\022(\n\006header\030\001 \001(\0132\026.r" +
-        "eplaydb.BackupHeaderH\000\022&\n\005chunk\030\002 \001(\0132\025." +
-        "replaydb.BackupChunkH\000B\006\n\004kind\"\263\001\n\014Backu" +
-        "pHeader\022\026\n\016format_version\030\001 \001(\r\022\026\n\016engin" +
-        "e_version\030\002 \001(\t\022\027\n\017next_global_seq\030\003 \001(\004" +
-        "\022\033\n\023earliest_global_seq\030\004 \001(\004\022\030\n\020last_in" +
-        "dexed_seq\030\005 \001(\004\022#\n\005files\030\006 \003(\0132\024.replayd" +
-        "b.BackupFile\"8\n\nBackupFile\022\014\n\004path\030\001 \001(\t" +
-        "\022\014\n\004size\030\002 \001(\004\022\016\n\006sha256\030\003 \001(\014\")\n\013Backup" +
-        "Chunk\022\014\n\004path\030\001 \001(\t\022\014\n\004data\030\002 \001(\014\"i\n\016Res" +
-        "toreMessage\022\'\n\005start\030\001 \001(\0132\026.replaydb.Re" +
-        "storeStartH\000\022&\n\005chunk\030\002 \001(\0132\025.replaydb.B" +
-        "ackupChunkH\000B\006\n\004kind\"J\n\014RestoreStart\022\022\n\n" +
-        "target_dir\030\001 \001(\t\022&\n\006header\030\002 \001(\0132\026.repla" +
-        "ydb.BackupHeader\"m\n\017RestoreResponse\022\027\n\017n" +
-        "ext_global_seq\030\001 \001(\004\022\033\n\023earliest_global_" +
-        "seq\030\002 \001(\004\022\030\n\020last_indexed_seq\030\003 \001(\004\022\n\n\002o" +
-        "k\030\004 \001(\010*8\n\023ExpectedVersionKind\022\007\n\003ANY\020\000\022" +
-        "\r\n\tNO_STREAM\020\001\022\t\n\005EXACT\020\002*,\n\rReadDirecti" +
-        "on\022\014\n\010FORWARDS\020\000\022\r\n\tBACKWARDS\020\001*!\n\007AckMo" +
-        "de\022\010\n\004AUTO\020\000\022\014\n\010EXPLICIT\020\001*!\n\nNackAction" +
-        "\022\t\n\005RETRY\020\000\022\010\n\004PARK\020\001*2\n\020DispatchStrateg" +
-        "y\022\r\n\tBY_STREAM\020\000\022\017\n\013ROUND_ROBIN\020\001*2\n\014Del" +
-        "iveryMode\022\007\n\003RAW\020\000\022\013\n\007CE_JSON\020\001\022\014\n\010CE_PR" +
-        "OTO\020\002*1\n\nFsyncLevel\022\n\n\006ALWAYS\020\000\022\014\n\010PERIO" +
-        "DIC\020\001\022\t\n\005NEVER\020\002*8\n\020ProjectionStatus\022\013\n\007" +
-        "RUNNING\020\000\022\013\n\007STOPPED\020\001\022\n\n\006FAILED\020\0022\361\022\n\010R" +
-        "eplayDB\022;\n\006Append\022\027.replaydb.AppendReque" +
-        "st\032\030.replaydb.AppendResponse\022A\n\nReadStre" +
-        "am\022\033.replaydb.ReadStreamRequest\032\024.replay" +
-        "db.ReadResult0\001\022;\n\007ReadAll\022\030.replaydb.Re" +
-        "adAllRequest\032\024.replaydb.ReadResult0\001\022A\n\t" +
-        "Subscribe\022\032.replaydb.SubscribeRequest\032\024." +
-        "replaydb.SubMessage(\0010\001\022E\n\rGetStreamInfo" +
-        "\022\036.replaydb.GetStreamInfoRequest\032\024.repla" +
-        "ydb.StreamInfo\022M\n\021SetStreamMetadata\022\".re" +
-        "playdb.SetStreamMetadataRequest\032\024.replay" +
-        "db.StreamInfo\022U\n\022CreateSubscription\022#.re" +
-        "playdb.CreateSubscriptionRequest\032\032.repla" +
-        "ydb.SubscriptionInfo\022U\n\022UpdateSubscripti" +
-        "on\022#.replaydb.UpdateSubscriptionRequest\032" +
-        "\032.replaydb.SubscriptionInfo\022_\n\022DeleteSub" +
-        "scription\022#.replaydb.DeleteSubscriptionR" +
-        "equest\032$.replaydb.DeleteSubscriptionResp" +
-        "onse\022W\n\023GetSubscriptionInfo\022$.replaydb.G" +
-        "etSubscriptionInfoRequest\032\032.replaydb.Sub" +
-        "scriptionInfo\022S\n\021ResetSubscription\022\".rep" +
-        "laydb.ResetSubscriptionRequest\032\032.replayd" +
-        "b.SubscriptionInfo\022W\n\021ReplayDeadLetters\022" +
-        "\".replaydb.ReplayDeadLettersRequest\032\036.re" +
-        "playdb.DeadLetterOpResponse\022Y\n\022ResolveDe" +
-        "adLetters\022#.replaydb.ResolveDeadLettersR" +
-        "equest\032\036.replaydb.DeadLetterOpResponse\022O" +
-        "\n\020CreateProjection\022!.replaydb.CreateProj" +
-        "ectionRequest\032\030.replaydb.ProjectionInfo\022" +
-        "O\n\020UpdateProjection\022!.replaydb.UpdatePro" +
-        "jectionRequest\032\030.replaydb.ProjectionInfo" +
-        "\022Y\n\020DeleteProjection\022!.replaydb.DeletePr" +
-        "ojectionRequest\032\".replaydb.DeleteProject" +
-        "ionResponse\022M\n\017StartProjection\022 .replayd" +
-        "b.StartProjectionRequest\032\030.replaydb.Proj" +
-        "ectionInfo\022K\n\016StopProjection\022\037.replaydb." +
-        "StopProjectionRequest\032\030.replaydb.Project" +
-        "ionInfo\022M\n\017ResetProjection\022 .replaydb.Re" +
-        "setProjectionRequest\032\030.replaydb.Projecti" +
-        "onInfo\022Q\n\021GetProjectionInfo\022\".replaydb.G" +
-        "etProjectionInfoRequest\032\030.replaydb.Proje" +
-        "ctionInfo\022A\n\010GetModel\022\031.replaydb.GetMode" +
-        "lRequest\032\032.replaydb.GetModelResponse\022A\n\n" +
-        "ScanModels\022\033.replaydb.ScanModelsRequest\032" +
-        "\024.replaydb.ModelEntry0\001\022A\n\nIndexQuery\022\033." +
-        "replaydb.IndexQueryRequest\032\024.replaydb.Mo" +
-        "delEntry0\001\022\\\n\021WaitForProjection\022\".replay" +
-        "db.WaitForProjectionRequest\032#.replaydb.W" +
-        "aitForProjectionResponse\022J\n\013SetSnapshot\022" +
-        "\034.replaydb.SetSnapshotRequest\032\035.replaydb" +
-        ".SetSnapshotResponse\022C\n\013GetSnapshot\022\034.re" +
-        "playdb.GetSnapshotRequest\032\026.replaydb.Sna" +
-        "pshotInfo\022S\n\016DeleteSnapshot\022\037.replaydb.D" +
-        "eleteSnapshotRequest\032 .replaydb.DeleteSn" +
-        "apshotResponse\022J\n\013ServerStats\022\034.replaydb" +
-        ".ServerStatsRequest\032\035.replaydb.ServerSta" +
-        "tsResponse\022J\n\013ListStreams\022\034.replaydb.Lis" +
-        "tStreamsRequest\032\035.replaydb.ListStreamsRe" +
-        "sponse\022<\n\006Backup\022\027.replaydb.BackupReques" +
-        "t\032\027.replaydb.BackupMessage0\001\022@\n\007Restore\022" +
-        "\030.replaydb.RestoreMessage\032\031.replaydb.Res" +
-        "toreResponse(\001b\006proto3"
+        "tual_version\030\005 \001(\004\"^\n\025UniqueViolationDet" +
+        "ail\022\r\n\005field\030\001 \001(\t\022\r\n\005value\030\002 \001(\t\022\024\n\014own" +
+        "er_stream\030\003 \001(\t\022\021\n\towner_seq\030\004 \001(\004\"u\n\026Pr" +
+        "ojectionStatusDetail\022\014\n\004name\030\001 \001(\t\022\022\n\nch" +
+        "eckpoint\030\002 \001(\004\022*\n\006status\030\003 \001(\0162\032.replayd" +
+        "b.ProjectionStatus\022\r\n\005error\030\004 \001(\t\"!\n\017Aut" +
+        "hErrorDetail\022\016\n\006reason\030\001 \001(\t\"#\n\021BackupEr" +
+        "rorDetail\022\016\n\006reason\030\001 \001(\t\"\331\002\n\013ErrorDetai" +
+        "l\022F\n\026wrong_expected_version\030\001 \001(\0132$.repl" +
+        "aydb.WrongExpectedVersionDetailH\000\022;\n\020uni" +
+        "que_violation\030\003 \001(\0132\037.replaydb.UniqueVio" +
+        "lationDetailH\000\022=\n\021projection_status\030\004 \001(" +
+        "\0132 .replaydb.ProjectionStatusDetailH\000\022/\n" +
+        "\nauth_error\030\005 \001(\0132\031.replaydb.AuthErrorDe" +
+        "tailH\000\0223\n\014backup_error\030\006 \001(\0132\033.replaydb." +
+        "BackupErrorDetailH\000B\010\n\006detailJ\004\010\002\020\003R\020pos" +
+        "ition_expired\"&\n\024GetStreamInfoRequest\022\016\n" +
+        "\006stream\030\001 \001(\t\"\246\001\n\016StreamMetadata\022#\n\005fsyn" +
+        "c\030\001 \001(\0162\024.replaydb.FsyncLevel\022\021\n\tce_stri" +
+        "ct\030\003 \001(\010\022\025\n\runique_fields\030\007 \003(\tJ\004\010\002\020\003J\004\010" +
+        "\004\020\007R\021fsync_periodic_msR\tmax_countR\nmax_a" +
+        "ge_msR\017truncate_before\"\246\001\n\nStreamInfo\022\016\n" +
+        "\006stream\030\001 \001(\t\022\016\n\006exists\030\002 \001(\010\022\024\n\014last_ve" +
+        "rsion\030\003 \001(\004\022\027\n\017last_global_seq\030\004 \001(\004\022*\n\010" +
+        "metadata\030\005 \001(\0132\030.replaydb.StreamMetadata" +
+        "J\004\010\006\020\007R\027first_available_version\"V\n\030SetSt" +
+        "reamMetadataRequest\022\016\n\006stream\030\001 \001(\t\022*\n\010m" +
+        "etadata\030\002 \001(\0132\030.replaydb.StreamMetadata\"" +
+        "\347\001\n\022SubscriptionConfig\022\014\n\004name\030\001 \001(\t\022\021\n\t" +
+        "start_seq\030\002 \001(\004\022#\n\010ack_mode\030\003 \001(\0162\021.repl" +
+        "aydb.AckMode\022,\n\006filter\030\004 \001(\0132\034.replaydb." +
+        "SubscriptionFilter\022)\n\005group\030\005 \001(\0132\025.repl" +
+        "aydb.GroupConfigH\000\210\001\001\022(\n\010delivery\030\006 \001(\0162" +
+        "\026.replaydb.DeliveryModeB\010\n\006_group\"I\n\031Cre" +
+        "ateSubscriptionRequest\022,\n\006config\030\001 \001(\0132\034" +
+        ".replaydb.SubscriptionConfig\"\333\001\n\031UpdateS" +
+        "ubscriptionRequest\022\014\n\004name\030\001 \001(\t\022#\n\010ack_" +
+        "mode\030\002 \001(\0162\021.replaydb.AckMode\022,\n\006filter\030" +
+        "\003 \001(\0132\034.replaydb.SubscriptionFilter\022)\n\005g" +
+        "roup\030\004 \001(\0132\025.replaydb.GroupConfigH\000\210\001\001\022(" +
+        "\n\010delivery\030\005 \001(\0162\026.replaydb.DeliveryMode" +
+        "B\010\n\006_group\";\n\031DeleteSubscriptionRequest\022" +
+        "\014\n\004name\030\001 \001(\tJ\004\010\002\020\003R\ndelete_dlq\"@\n\032Delet" +
+        "eSubscriptionResponse\022\017\n\007deleted\030\001 \001(\010J\004" +
+        "\010\002\020\003R\013dlq_deleted\"*\n\032GetSubscriptionInfo" +
+        "Request\022\014\n\004name\030\001 \001(\t\"\255\002\n\020SubscriptionIn" +
+        "fo\022\014\n\004name\030\001 \001(\t\022\022\n\ncheckpoint\030\002 \001(\004\022\021\n\t" +
+        "start_seq\030\003 \001(\004\022#\n\010ack_mode\030\004 \001(\0162\021.repl" +
+        "aydb.AckMode\022,\n\006filter\030\005 \001(\0132\034.replaydb." +
+        "SubscriptionFilter\022)\n\005group\030\006 \001(\0132\025.repl" +
+        "aydb.GroupConfigH\000\210\001\001\022(\n\010delivery\030\007 \001(\0162" +
+        "\026.replaydb.DeliveryMode\022\016\n\006active\030\010 \001(\010\022" +
+        "\017\n\007members\030\t \001(\r\022\021\n\tdlq_count\030\n \001(\004B\010\n\006_" +
+        "group\":\n\030ResetSubscriptionRequest\022\014\n\004nam" +
+        "e\030\001 \001(\t\022\020\n\010position\030\002 \001(\004\"6\n\030ReplayDeadL" +
+        "ettersRequest\022\014\n\004name\030\001 \001(\t\022\014\n\004seqs\030\002 \003(" +
+        "\004\"7\n\031ResolveDeadLettersRequest\022\014\n\004name\030\001" +
+        " \001(\t\022\014\n\004seqs\030\002 \003(\004\"8\n\024DeadLetterOpRespon" +
+        "se\022\r\n\005count\030\001 \001(\004\022\021\n\tremaining\030\002 \001(\004\"\207\001\n" +
+        "\020ProjectionLimits\022\024\n\014memory_bytes\030\001 \001(\004\022" +
+        "\023\n\013epoch_ticks\030\002 \001(\004\022\030\n\020writes_per_event" +
+        "\030\003 \001(\004\022\025\n\rmax_key_bytes\030\004 \001(\004\022\027\n\017max_val" +
+        "ue_bytes\030\005 \001(\004\"\250\001\n\027CreateProjectionReque" +
+        "st\022\014\n\004name\030\001 \001(\t\022\022\n\nwasm_bytes\030\002 \001(\014\022,\n\006" +
+        "filter\030\003 \001(\0132\034.replaydb.SubscriptionFilt" +
+        "er\022\021\n\tstart_seq\030\004 \001(\004\022*\n\006limits\030\005 \001(\0132\032." +
+        "replaydb.ProjectionLimits\"\311\001\n\027UpdateProj" +
+        "ectionRequest\022\014\n\004name\030\001 \001(\t\022\027\n\nwasm_byte" +
+        "s\030\002 \001(\014H\000\210\001\001\0221\n\006filter\030\003 \001(\0132\034.replaydb." +
+        "SubscriptionFilterH\001\210\001\001\022/\n\006limits\030\004 \001(\0132" +
+        "\032.replaydb.ProjectionLimitsH\002\210\001\001B\r\n\013_was" +
+        "m_bytesB\t\n\007_filterB\t\n\007_limits\"\'\n\027DeleteP" +
+        "rojectionRequest\022\014\n\004name\030\001 \001(\t\"+\n\030Delete" +
+        "ProjectionResponse\022\017\n\007deleted\030\001 \001(\010\"&\n\026S" +
+        "tartProjectionRequest\022\014\n\004name\030\001 \001(\t\"%\n\025S" +
+        "topProjectionRequest\022\014\n\004name\030\001 \001(\t\"6\n\026Re" +
+        "setProjectionRequest\022\014\n\004name\030\001 \001(\t\022\016\n\006to" +
+        "_seq\030\002 \001(\004\"(\n\030GetProjectionInfoRequest\022\014" +
+        "\n\004name\030\001 \001(\t\"\255\002\n\016ProjectionInfo\022\014\n\004name\030" +
+        "\001 \001(\t\022*\n\006status\030\002 \001(\0162\032.replaydb.Project" +
+        "ionStatus\022\022\n\ncheckpoint\030\003 \001(\004\022\013\n\003lag\030\004 \001" +
+        "(\004\022\023\n\013wasm_sha256\030\005 \001(\t\022,\n\006filter\030\006 \001(\0132" +
+        "\034.replaydb.SubscriptionFilter\022*\n\006limits\030" +
+        "\007 \001(\0132\032.replaydb.ProjectionLimits\022\r\n\005err" +
+        "or\030\010 \001(\t\022\030\n\020events_processed\030\t \001(\004\022\025\n\rev" +
+        "ents_failed\030\n \001(\004\022\021\n\tstart_seq\030\013 \001(\004\"2\n\017" +
+        "GetModelRequest\022\022\n\nprojection\030\001 \001(\t\022\013\n\003k" +
+        "ey\030\002 \001(\t\"0\n\020GetModelResponse\022\r\n\005found\030\001 " +
+        "\001(\010\022\r\n\005value\030\002 \001(\014\"H\n\021ScanModelsRequest\022" +
+        "\022\n\nprojection\030\001 \001(\t\022\020\n\010from_key\030\002 \001(\t\022\r\n" +
+        "\005limit\030\003 \001(\r\"(\n\nModelEntry\022\013\n\003key\030\001 \001(\t\022" +
+        "\r\n\005value\030\002 \001(\014\"d\n\021IndexQueryRequest\022\022\n\np" +
+        "rojection\030\001 \001(\t\022\r\n\005index\030\002 \001(\t\022\r\n\005value\030" +
+        "\003 \001(\t\022\016\n\006prefix\030\004 \001(\010\022\r\n\005limit\030\005 \001(\r\"I\n\030" +
+        "WaitForProjectionRequest\022\014\n\004name\030\001 \001(\t\022\013" +
+        "\n\003seq\030\002 \001(\004\022\022\n\ntimeout_ms\030\003 \001(\004\"/\n\031WaitF" +
+        "orProjectionResponse\022\022\n\ncheckpoint\030\001 \001(\004" +
+        "\"F\n\022SetSnapshotRequest\022\016\n\006stream\030\001 \001(\t\022\017" +
+        "\n\007version\030\002 \001(\004\022\017\n\007payload\030\003 \001(\014\"6\n\023SetS" +
+        "napshotResponse\022\016\n\006stream\030\001 \001(\t\022\017\n\007versi" +
+        "on\030\002 \001(\004\"$\n\022GetSnapshotRequest\022\016\n\006stream" +
+        "\030\001 \001(\t\"n\n\014SnapshotInfo\022\016\n\006stream\030\001 \001(\t\022\r" +
+        "\n\005found\030\002 \001(\010\022\017\n\007version\030\003 \001(\004\022\017\n\007payloa" +
+        "d\030\004 \001(\014J\004\010\005\020\006R\027first_available_version\"\'" +
+        "\n\025DeleteSnapshotRequest\022\016\n\006stream\030\001 \001(\t\"" +
+        ")\n\026DeleteSnapshotResponse\022\017\n\007deleted\030\001 \001" +
+        "(\010\"\024\n\022ServerStatsRequest\"\307\002\n\023ServerStats" +
+        "Response\022\027\n\017last_global_seq\030\001 \001(\004\022\030\n\020ind" +
+        "ex_high_water\030\003 \001(\004\022\021\n\tindex_lag\030\004 \001(\004\022\026" +
+        "\n\016memtable_bytes\030\005 \001(\004\022\023\n\013tail_events\030\006 " +
+        "\001(\004\022\021\n\tlog_bytes\030\007 \001(\004\022\024\n\014log_segments\030\010" +
+        " \001(\004\022\022\n\nindex_runs\030\t \001(\004\022\023\n\013index_bytes\030" +
+        "\n \001(\004\022\034\n\024subscriptions_active\030\013 \001(\004\022\032\n\022p" +
+        "rojections_active\030\014 \001(\004\022\026\n\016uptime_second" +
+        "s\030\r \001(\004J\004\010\002\020\003R\023earliest_global_seq\"@\n\022Li" +
+        "stStreamsRequest\022\016\n\006prefix\030\001 \001(\t\022\r\n\005afte" +
+        "r\030\002 \001(\t\022\013\n\003max\030\003 \001(\r\"<\n\023ListStreamsRespo" +
+        "nse\022%\n\007streams\030\001 \003(\0132\024.replaydb.StreamIn" +
+        "fo\"\017\n\rBackupRequest\"i\n\rBackupMessage\022(\n\006" +
+        "header\030\001 \001(\0132\026.replaydb.BackupHeaderH\000\022&" +
+        "\n\005chunk\030\002 \001(\0132\025.replaydb.BackupChunkH\000B\006" +
+        "\n\004kind\"\261\001\n\014BackupHeader\022\026\n\016format_versio" +
+        "n\030\001 \001(\r\022\026\n\016engine_version\030\002 \001(\t\022\027\n\017next_" +
+        "global_seq\030\003 \001(\004\022\030\n\020last_indexed_seq\030\005 \001" +
+        "(\004\022#\n\005files\030\006 \003(\0132\024.replaydb.BackupFileJ" +
+        "\004\010\004\020\005R\023earliest_global_seq\"8\n\nBackupFile" +
+        "\022\014\n\004path\030\001 \001(\t\022\014\n\004size\030\002 \001(\004\022\016\n\006sha256\030\003" +
+        " \001(\014\")\n\013BackupChunk\022\014\n\004path\030\001 \001(\t\022\014\n\004dat" +
+        "a\030\002 \001(\014\"i\n\016RestoreMessage\022\'\n\005start\030\001 \001(\013" +
+        "2\026.replaydb.RestoreStartH\000\022&\n\005chunk\030\002 \001(" +
+        "\0132\025.replaydb.BackupChunkH\000B\006\n\004kind\"J\n\014Re" +
+        "storeStart\022\022\n\ntarget_dir\030\001 \001(\t\022&\n\006header" +
+        "\030\002 \001(\0132\026.replaydb.BackupHeader\"k\n\017Restor" +
+        "eResponse\022\027\n\017next_global_seq\030\001 \001(\004\022\030\n\020la" +
+        "st_indexed_seq\030\003 \001(\004\022\n\n\002ok\030\004 \001(\010J\004\010\002\020\003R\023" +
+        "earliest_global_seq*8\n\023ExpectedVersionKi" +
+        "nd\022\007\n\003ANY\020\000\022\r\n\tNO_STREAM\020\001\022\t\n\005EXACT\020\002*,\n" +
+        "\rReadDirection\022\014\n\010FORWARDS\020\000\022\r\n\tBACKWARD" +
+        "S\020\001*!\n\007AckMode\022\010\n\004AUTO\020\000\022\014\n\010EXPLICIT\020\001*!" +
+        "\n\nNackAction\022\t\n\005RETRY\020\000\022\010\n\004PARK\020\001*2\n\020Dis" +
+        "patchStrategy\022\r\n\tBY_STREAM\020\000\022\017\n\013ROUND_RO" +
+        "BIN\020\001*2\n\014DeliveryMode\022\007\n\003RAW\020\000\022\013\n\007CE_JSO" +
+        "N\020\001\022\014\n\010CE_PROTO\020\002*/\n\nFsyncLevel\022\n\n\006ALWAY" +
+        "S\020\000\"\004\010\001\020\002*\010PERIODIC*\005NEVER*8\n\020Projection" +
+        "Status\022\013\n\007RUNNING\020\000\022\013\n\007STOPPED\020\001\022\n\n\006FAIL" +
+        "ED\020\0022\361\022\n\010ReplayDB\022;\n\006Append\022\027.replaydb.A" +
+        "ppendRequest\032\030.replaydb.AppendResponse\022A" +
+        "\n\nReadStream\022\033.replaydb.ReadStreamReques" +
+        "t\032\024.replaydb.ReadResult0\001\022;\n\007ReadAll\022\030.r" +
+        "eplaydb.ReadAllRequest\032\024.replaydb.ReadRe" +
+        "sult0\001\022A\n\tSubscribe\022\032.replaydb.Subscribe" +
+        "Request\032\024.replaydb.SubMessage(\0010\001\022E\n\rGet" +
+        "StreamInfo\022\036.replaydb.GetStreamInfoReque" +
+        "st\032\024.replaydb.StreamInfo\022M\n\021SetStreamMet" +
+        "adata\022\".replaydb.SetStreamMetadataReques" +
+        "t\032\024.replaydb.StreamInfo\022U\n\022CreateSubscri" +
+        "ption\022#.replaydb.CreateSubscriptionReque" +
+        "st\032\032.replaydb.SubscriptionInfo\022U\n\022Update" +
+        "Subscription\022#.replaydb.UpdateSubscripti" +
+        "onRequest\032\032.replaydb.SubscriptionInfo\022_\n" +
+        "\022DeleteSubscription\022#.replaydb.DeleteSub" +
+        "scriptionRequest\032$.replaydb.DeleteSubscr" +
+        "iptionResponse\022W\n\023GetSubscriptionInfo\022$." +
+        "replaydb.GetSubscriptionInfoRequest\032\032.re" +
+        "playdb.SubscriptionInfo\022S\n\021ResetSubscrip" +
+        "tion\022\".replaydb.ResetSubscriptionRequest" +
+        "\032\032.replaydb.SubscriptionInfo\022W\n\021ReplayDe" +
+        "adLetters\022\".replaydb.ReplayDeadLettersRe" +
+        "quest\032\036.replaydb.DeadLetterOpResponse\022Y\n" +
+        "\022ResolveDeadLetters\022#.replaydb.ResolveDe" +
+        "adLettersRequest\032\036.replaydb.DeadLetterOp" +
+        "Response\022O\n\020CreateProjection\022!.replaydb." +
+        "CreateProjectionRequest\032\030.replaydb.Proje" +
+        "ctionInfo\022O\n\020UpdateProjection\022!.replaydb" +
+        ".UpdateProjectionRequest\032\030.replaydb.Proj" +
+        "ectionInfo\022Y\n\020DeleteProjection\022!.replayd" +
+        "b.DeleteProjectionRequest\032\".replaydb.Del" +
+        "eteProjectionResponse\022M\n\017StartProjection" +
+        "\022 .replaydb.StartProjectionRequest\032\030.rep" +
+        "laydb.ProjectionInfo\022K\n\016StopProjection\022\037" +
+        ".replaydb.StopProjectionRequest\032\030.replay" +
+        "db.ProjectionInfo\022M\n\017ResetProjection\022 .r" +
+        "eplaydb.ResetProjectionRequest\032\030.replayd" +
+        "b.ProjectionInfo\022Q\n\021GetProjectionInfo\022\"." +
+        "replaydb.GetProjectionInfoRequest\032\030.repl" +
+        "aydb.ProjectionInfo\022A\n\010GetModel\022\031.replay" +
+        "db.GetModelRequest\032\032.replaydb.GetModelRe" +
+        "sponse\022A\n\nScanModels\022\033.replaydb.ScanMode" +
+        "lsRequest\032\024.replaydb.ModelEntry0\001\022A\n\nInd" +
+        "exQuery\022\033.replaydb.IndexQueryRequest\032\024.r" +
+        "eplaydb.ModelEntry0\001\022\\\n\021WaitForProjectio" +
+        "n\022\".replaydb.WaitForProjectionRequest\032#." +
+        "replaydb.WaitForProjectionResponse\022J\n\013Se" +
+        "tSnapshot\022\034.replaydb.SetSnapshotRequest\032" +
+        "\035.replaydb.SetSnapshotResponse\022C\n\013GetSna" +
+        "pshot\022\034.replaydb.GetSnapshotRequest\032\026.re" +
+        "playdb.SnapshotInfo\022S\n\016DeleteSnapshot\022\037." +
+        "replaydb.DeleteSnapshotRequest\032 .replayd" +
+        "b.DeleteSnapshotResponse\022J\n\013ServerStats\022" +
+        "\034.replaydb.ServerStatsRequest\032\035.replaydb" +
+        ".ServerStatsResponse\022J\n\013ListStreams\022\034.re" +
+        "playdb.ListStreamsRequest\032\035.replaydb.Lis" +
+        "tStreamsResponse\022<\n\006Backup\022\027.replaydb.Ba" +
+        "ckupRequest\032\027.replaydb.BackupMessage0\001\022@" +
+        "\n\007Restore\022\030.replaydb.RestoreMessage\032\031.re" +
+        "playdb.RestoreResponse(\001b\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -76319,342 +74311,336 @@ com.google.protobuf.ByteString defaultValue) {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_WrongExpectedVersionDetail_descriptor,
         new java.lang.String[] { "Stream", "ExpectedKind", "ExpectedVersion", "StreamExists", "ActualVersion", });
-    internal_static_replaydb_PositionExpiredDetail_descriptor =
-      getDescriptor().getMessageType(23);
-    internal_static_replaydb_PositionExpiredDetail_fieldAccessorTable = new
-      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
-        internal_static_replaydb_PositionExpiredDetail_descriptor,
-        new java.lang.String[] { "EarliestAvailable", });
     internal_static_replaydb_UniqueViolationDetail_descriptor =
-      getDescriptor().getMessageType(24);
+      getDescriptor().getMessageType(23);
     internal_static_replaydb_UniqueViolationDetail_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_UniqueViolationDetail_descriptor,
         new java.lang.String[] { "Field", "Value", "OwnerStream", "OwnerSeq", });
     internal_static_replaydb_ProjectionStatusDetail_descriptor =
-      getDescriptor().getMessageType(25);
+      getDescriptor().getMessageType(24);
     internal_static_replaydb_ProjectionStatusDetail_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ProjectionStatusDetail_descriptor,
         new java.lang.String[] { "Name", "Checkpoint", "Status", "Error", });
     internal_static_replaydb_AuthErrorDetail_descriptor =
-      getDescriptor().getMessageType(26);
+      getDescriptor().getMessageType(25);
     internal_static_replaydb_AuthErrorDetail_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_AuthErrorDetail_descriptor,
         new java.lang.String[] { "Reason", });
     internal_static_replaydb_BackupErrorDetail_descriptor =
-      getDescriptor().getMessageType(27);
+      getDescriptor().getMessageType(26);
     internal_static_replaydb_BackupErrorDetail_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_BackupErrorDetail_descriptor,
         new java.lang.String[] { "Reason", });
     internal_static_replaydb_ErrorDetail_descriptor =
-      getDescriptor().getMessageType(28);
+      getDescriptor().getMessageType(27);
     internal_static_replaydb_ErrorDetail_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ErrorDetail_descriptor,
-        new java.lang.String[] { "WrongExpectedVersion", "PositionExpired", "UniqueViolation", "ProjectionStatus", "AuthError", "BackupError", "Detail", });
+        new java.lang.String[] { "WrongExpectedVersion", "UniqueViolation", "ProjectionStatus", "AuthError", "BackupError", "Detail", });
     internal_static_replaydb_GetStreamInfoRequest_descriptor =
-      getDescriptor().getMessageType(29);
+      getDescriptor().getMessageType(28);
     internal_static_replaydb_GetStreamInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_GetStreamInfoRequest_descriptor,
         new java.lang.String[] { "Stream", });
     internal_static_replaydb_StreamMetadata_descriptor =
-      getDescriptor().getMessageType(30);
+      getDescriptor().getMessageType(29);
     internal_static_replaydb_StreamMetadata_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_StreamMetadata_descriptor,
-        new java.lang.String[] { "Fsync", "FsyncPeriodicMs", "CeStrict", "MaxCount", "MaxAgeMs", "TruncateBefore", "UniqueFields", });
+        new java.lang.String[] { "Fsync", "CeStrict", "UniqueFields", });
     internal_static_replaydb_StreamInfo_descriptor =
-      getDescriptor().getMessageType(31);
+      getDescriptor().getMessageType(30);
     internal_static_replaydb_StreamInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_StreamInfo_descriptor,
-        new java.lang.String[] { "Stream", "Exists", "LastVersion", "LastGlobalSeq", "Metadata", "FirstAvailableVersion", });
+        new java.lang.String[] { "Stream", "Exists", "LastVersion", "LastGlobalSeq", "Metadata", });
     internal_static_replaydb_SetStreamMetadataRequest_descriptor =
-      getDescriptor().getMessageType(32);
+      getDescriptor().getMessageType(31);
     internal_static_replaydb_SetStreamMetadataRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_SetStreamMetadataRequest_descriptor,
         new java.lang.String[] { "Stream", "Metadata", });
     internal_static_replaydb_SubscriptionConfig_descriptor =
-      getDescriptor().getMessageType(33);
+      getDescriptor().getMessageType(32);
     internal_static_replaydb_SubscriptionConfig_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_SubscriptionConfig_descriptor,
         new java.lang.String[] { "Name", "StartSeq", "AckMode", "Filter", "Group", "Delivery", });
     internal_static_replaydb_CreateSubscriptionRequest_descriptor =
-      getDescriptor().getMessageType(34);
+      getDescriptor().getMessageType(33);
     internal_static_replaydb_CreateSubscriptionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_CreateSubscriptionRequest_descriptor,
         new java.lang.String[] { "Config", });
     internal_static_replaydb_UpdateSubscriptionRequest_descriptor =
-      getDescriptor().getMessageType(35);
+      getDescriptor().getMessageType(34);
     internal_static_replaydb_UpdateSubscriptionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_UpdateSubscriptionRequest_descriptor,
         new java.lang.String[] { "Name", "AckMode", "Filter", "Group", "Delivery", });
     internal_static_replaydb_DeleteSubscriptionRequest_descriptor =
-      getDescriptor().getMessageType(36);
+      getDescriptor().getMessageType(35);
     internal_static_replaydb_DeleteSubscriptionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeleteSubscriptionRequest_descriptor,
-        new java.lang.String[] { "Name", "DeleteDlq", });
+        new java.lang.String[] { "Name", });
     internal_static_replaydb_DeleteSubscriptionResponse_descriptor =
-      getDescriptor().getMessageType(37);
+      getDescriptor().getMessageType(36);
     internal_static_replaydb_DeleteSubscriptionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeleteSubscriptionResponse_descriptor,
-        new java.lang.String[] { "Deleted", "DlqDeleted", });
+        new java.lang.String[] { "Deleted", });
     internal_static_replaydb_GetSubscriptionInfoRequest_descriptor =
-      getDescriptor().getMessageType(38);
+      getDescriptor().getMessageType(37);
     internal_static_replaydb_GetSubscriptionInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_GetSubscriptionInfoRequest_descriptor,
         new java.lang.String[] { "Name", });
     internal_static_replaydb_SubscriptionInfo_descriptor =
-      getDescriptor().getMessageType(39);
+      getDescriptor().getMessageType(38);
     internal_static_replaydb_SubscriptionInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_SubscriptionInfo_descriptor,
         new java.lang.String[] { "Name", "Checkpoint", "StartSeq", "AckMode", "Filter", "Group", "Delivery", "Active", "Members", "DlqCount", });
     internal_static_replaydb_ResetSubscriptionRequest_descriptor =
-      getDescriptor().getMessageType(40);
+      getDescriptor().getMessageType(39);
     internal_static_replaydb_ResetSubscriptionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ResetSubscriptionRequest_descriptor,
         new java.lang.String[] { "Name", "Position", });
     internal_static_replaydb_ReplayDeadLettersRequest_descriptor =
-      getDescriptor().getMessageType(41);
+      getDescriptor().getMessageType(40);
     internal_static_replaydb_ReplayDeadLettersRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ReplayDeadLettersRequest_descriptor,
         new java.lang.String[] { "Name", "Seqs", });
     internal_static_replaydb_ResolveDeadLettersRequest_descriptor =
-      getDescriptor().getMessageType(42);
+      getDescriptor().getMessageType(41);
     internal_static_replaydb_ResolveDeadLettersRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ResolveDeadLettersRequest_descriptor,
         new java.lang.String[] { "Name", "Seqs", });
     internal_static_replaydb_DeadLetterOpResponse_descriptor =
-      getDescriptor().getMessageType(43);
+      getDescriptor().getMessageType(42);
     internal_static_replaydb_DeadLetterOpResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeadLetterOpResponse_descriptor,
         new java.lang.String[] { "Count", "Remaining", });
     internal_static_replaydb_ProjectionLimits_descriptor =
-      getDescriptor().getMessageType(44);
+      getDescriptor().getMessageType(43);
     internal_static_replaydb_ProjectionLimits_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ProjectionLimits_descriptor,
         new java.lang.String[] { "MemoryBytes", "EpochTicks", "WritesPerEvent", "MaxKeyBytes", "MaxValueBytes", });
     internal_static_replaydb_CreateProjectionRequest_descriptor =
-      getDescriptor().getMessageType(45);
+      getDescriptor().getMessageType(44);
     internal_static_replaydb_CreateProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_CreateProjectionRequest_descriptor,
         new java.lang.String[] { "Name", "WasmBytes", "Filter", "StartSeq", "Limits", });
     internal_static_replaydb_UpdateProjectionRequest_descriptor =
-      getDescriptor().getMessageType(46);
+      getDescriptor().getMessageType(45);
     internal_static_replaydb_UpdateProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_UpdateProjectionRequest_descriptor,
         new java.lang.String[] { "Name", "WasmBytes", "Filter", "Limits", });
     internal_static_replaydb_DeleteProjectionRequest_descriptor =
-      getDescriptor().getMessageType(47);
+      getDescriptor().getMessageType(46);
     internal_static_replaydb_DeleteProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeleteProjectionRequest_descriptor,
         new java.lang.String[] { "Name", });
     internal_static_replaydb_DeleteProjectionResponse_descriptor =
-      getDescriptor().getMessageType(48);
+      getDescriptor().getMessageType(47);
     internal_static_replaydb_DeleteProjectionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeleteProjectionResponse_descriptor,
         new java.lang.String[] { "Deleted", });
     internal_static_replaydb_StartProjectionRequest_descriptor =
-      getDescriptor().getMessageType(49);
+      getDescriptor().getMessageType(48);
     internal_static_replaydb_StartProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_StartProjectionRequest_descriptor,
         new java.lang.String[] { "Name", });
     internal_static_replaydb_StopProjectionRequest_descriptor =
-      getDescriptor().getMessageType(50);
+      getDescriptor().getMessageType(49);
     internal_static_replaydb_StopProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_StopProjectionRequest_descriptor,
         new java.lang.String[] { "Name", });
     internal_static_replaydb_ResetProjectionRequest_descriptor =
-      getDescriptor().getMessageType(51);
+      getDescriptor().getMessageType(50);
     internal_static_replaydb_ResetProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ResetProjectionRequest_descriptor,
         new java.lang.String[] { "Name", "ToSeq", });
     internal_static_replaydb_GetProjectionInfoRequest_descriptor =
-      getDescriptor().getMessageType(52);
+      getDescriptor().getMessageType(51);
     internal_static_replaydb_GetProjectionInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_GetProjectionInfoRequest_descriptor,
         new java.lang.String[] { "Name", });
     internal_static_replaydb_ProjectionInfo_descriptor =
-      getDescriptor().getMessageType(53);
+      getDescriptor().getMessageType(52);
     internal_static_replaydb_ProjectionInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ProjectionInfo_descriptor,
         new java.lang.String[] { "Name", "Status", "Checkpoint", "Lag", "WasmSha256", "Filter", "Limits", "Error", "EventsProcessed", "EventsFailed", "StartSeq", });
     internal_static_replaydb_GetModelRequest_descriptor =
-      getDescriptor().getMessageType(54);
+      getDescriptor().getMessageType(53);
     internal_static_replaydb_GetModelRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_GetModelRequest_descriptor,
         new java.lang.String[] { "Projection", "Key", });
     internal_static_replaydb_GetModelResponse_descriptor =
-      getDescriptor().getMessageType(55);
+      getDescriptor().getMessageType(54);
     internal_static_replaydb_GetModelResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_GetModelResponse_descriptor,
         new java.lang.String[] { "Found", "Value", });
     internal_static_replaydb_ScanModelsRequest_descriptor =
-      getDescriptor().getMessageType(56);
+      getDescriptor().getMessageType(55);
     internal_static_replaydb_ScanModelsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ScanModelsRequest_descriptor,
         new java.lang.String[] { "Projection", "FromKey", "Limit", });
     internal_static_replaydb_ModelEntry_descriptor =
-      getDescriptor().getMessageType(57);
+      getDescriptor().getMessageType(56);
     internal_static_replaydb_ModelEntry_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ModelEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_replaydb_IndexQueryRequest_descriptor =
-      getDescriptor().getMessageType(58);
+      getDescriptor().getMessageType(57);
     internal_static_replaydb_IndexQueryRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_IndexQueryRequest_descriptor,
         new java.lang.String[] { "Projection", "Index", "Value", "Prefix", "Limit", });
     internal_static_replaydb_WaitForProjectionRequest_descriptor =
-      getDescriptor().getMessageType(59);
+      getDescriptor().getMessageType(58);
     internal_static_replaydb_WaitForProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_WaitForProjectionRequest_descriptor,
         new java.lang.String[] { "Name", "Seq", "TimeoutMs", });
     internal_static_replaydb_WaitForProjectionResponse_descriptor =
-      getDescriptor().getMessageType(60);
+      getDescriptor().getMessageType(59);
     internal_static_replaydb_WaitForProjectionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_WaitForProjectionResponse_descriptor,
         new java.lang.String[] { "Checkpoint", });
     internal_static_replaydb_SetSnapshotRequest_descriptor =
-      getDescriptor().getMessageType(61);
+      getDescriptor().getMessageType(60);
     internal_static_replaydb_SetSnapshotRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_SetSnapshotRequest_descriptor,
         new java.lang.String[] { "Stream", "Version", "Payload", });
     internal_static_replaydb_SetSnapshotResponse_descriptor =
-      getDescriptor().getMessageType(62);
+      getDescriptor().getMessageType(61);
     internal_static_replaydb_SetSnapshotResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_SetSnapshotResponse_descriptor,
         new java.lang.String[] { "Stream", "Version", });
     internal_static_replaydb_GetSnapshotRequest_descriptor =
-      getDescriptor().getMessageType(63);
+      getDescriptor().getMessageType(62);
     internal_static_replaydb_GetSnapshotRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_GetSnapshotRequest_descriptor,
         new java.lang.String[] { "Stream", });
     internal_static_replaydb_SnapshotInfo_descriptor =
-      getDescriptor().getMessageType(64);
+      getDescriptor().getMessageType(63);
     internal_static_replaydb_SnapshotInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_SnapshotInfo_descriptor,
-        new java.lang.String[] { "Stream", "Found", "Version", "Payload", "FirstAvailableVersion", });
+        new java.lang.String[] { "Stream", "Found", "Version", "Payload", });
     internal_static_replaydb_DeleteSnapshotRequest_descriptor =
-      getDescriptor().getMessageType(65);
+      getDescriptor().getMessageType(64);
     internal_static_replaydb_DeleteSnapshotRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeleteSnapshotRequest_descriptor,
         new java.lang.String[] { "Stream", });
     internal_static_replaydb_DeleteSnapshotResponse_descriptor =
-      getDescriptor().getMessageType(66);
+      getDescriptor().getMessageType(65);
     internal_static_replaydb_DeleteSnapshotResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeleteSnapshotResponse_descriptor,
         new java.lang.String[] { "Deleted", });
     internal_static_replaydb_ServerStatsRequest_descriptor =
-      getDescriptor().getMessageType(67);
+      getDescriptor().getMessageType(66);
     internal_static_replaydb_ServerStatsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ServerStatsRequest_descriptor,
         new java.lang.String[] { });
     internal_static_replaydb_ServerStatsResponse_descriptor =
-      getDescriptor().getMessageType(68);
+      getDescriptor().getMessageType(67);
     internal_static_replaydb_ServerStatsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ServerStatsResponse_descriptor,
-        new java.lang.String[] { "LastGlobalSeq", "EarliestGlobalSeq", "IndexHighWater", "IndexLag", "MemtableBytes", "TailEvents", "LogBytes", "LogSegments", "IndexRuns", "IndexBytes", "SubscriptionsActive", "ProjectionsActive", "UptimeSeconds", });
+        new java.lang.String[] { "LastGlobalSeq", "IndexHighWater", "IndexLag", "MemtableBytes", "TailEvents", "LogBytes", "LogSegments", "IndexRuns", "IndexBytes", "SubscriptionsActive", "ProjectionsActive", "UptimeSeconds", });
     internal_static_replaydb_ListStreamsRequest_descriptor =
-      getDescriptor().getMessageType(69);
+      getDescriptor().getMessageType(68);
     internal_static_replaydb_ListStreamsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ListStreamsRequest_descriptor,
         new java.lang.String[] { "Prefix", "After", "Max", });
     internal_static_replaydb_ListStreamsResponse_descriptor =
-      getDescriptor().getMessageType(70);
+      getDescriptor().getMessageType(69);
     internal_static_replaydb_ListStreamsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ListStreamsResponse_descriptor,
         new java.lang.String[] { "Streams", });
     internal_static_replaydb_BackupRequest_descriptor =
-      getDescriptor().getMessageType(71);
+      getDescriptor().getMessageType(70);
     internal_static_replaydb_BackupRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_BackupRequest_descriptor,
         new java.lang.String[] { });
     internal_static_replaydb_BackupMessage_descriptor =
-      getDescriptor().getMessageType(72);
+      getDescriptor().getMessageType(71);
     internal_static_replaydb_BackupMessage_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_BackupMessage_descriptor,
         new java.lang.String[] { "Header", "Chunk", "Kind", });
     internal_static_replaydb_BackupHeader_descriptor =
-      getDescriptor().getMessageType(73);
+      getDescriptor().getMessageType(72);
     internal_static_replaydb_BackupHeader_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_BackupHeader_descriptor,
-        new java.lang.String[] { "FormatVersion", "EngineVersion", "NextGlobalSeq", "EarliestGlobalSeq", "LastIndexedSeq", "Files", });
+        new java.lang.String[] { "FormatVersion", "EngineVersion", "NextGlobalSeq", "LastIndexedSeq", "Files", });
     internal_static_replaydb_BackupFile_descriptor =
-      getDescriptor().getMessageType(74);
+      getDescriptor().getMessageType(73);
     internal_static_replaydb_BackupFile_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_BackupFile_descriptor,
         new java.lang.String[] { "Path", "Size", "Sha256", });
     internal_static_replaydb_BackupChunk_descriptor =
-      getDescriptor().getMessageType(75);
+      getDescriptor().getMessageType(74);
     internal_static_replaydb_BackupChunk_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_BackupChunk_descriptor,
         new java.lang.String[] { "Path", "Data", });
     internal_static_replaydb_RestoreMessage_descriptor =
-      getDescriptor().getMessageType(76);
+      getDescriptor().getMessageType(75);
     internal_static_replaydb_RestoreMessage_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_RestoreMessage_descriptor,
         new java.lang.String[] { "Start", "Chunk", "Kind", });
     internal_static_replaydb_RestoreStart_descriptor =
-      getDescriptor().getMessageType(77);
+      getDescriptor().getMessageType(76);
     internal_static_replaydb_RestoreStart_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_RestoreStart_descriptor,
         new java.lang.String[] { "TargetDir", "Header", });
     internal_static_replaydb_RestoreResponse_descriptor =
-      getDescriptor().getMessageType(78);
+      getDescriptor().getMessageType(77);
     internal_static_replaydb_RestoreResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_RestoreResponse_descriptor,
-        new java.lang.String[] { "NextGlobalSeq", "EarliestGlobalSeq", "LastIndexedSeq", "Ok", });
+        new java.lang.String[] { "NextGlobalSeq", "LastIndexedSeq", "Ok", });
     descriptor.resolveAllFeaturesImmutable();
   }
 
