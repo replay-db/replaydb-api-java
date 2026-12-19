@@ -30489,6 +30489,585 @@ com.google.protobuf.ByteString defaultValue) {
 
   }
 
+  public interface SecretErrorDetailOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:replaydb.SecretErrorDetail)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Maschinenlesbarer Grund: "erased", "vault_not_configured",
+     * "unknown_secret", "subject_mismatch".
+     * </pre>
+     *
+     * <code>string reason = 1;</code>
+     * @return The reason.
+     */
+    java.lang.String getReason();
+    /**
+     * <pre>
+     * Maschinenlesbarer Grund: "erased", "vault_not_configured",
+     * "unknown_secret", "subject_mismatch".
+     * </pre>
+     *
+     * <code>string reason = 1;</code>
+     * @return The bytes for reason.
+     */
+    com.google.protobuf.ByteString
+        getReasonBytes();
+  }
+  /**
+   * <pre>
+   * Rich-Error-Detail zu Vault/Secret-Fehlern (Konzept
+   * docs/konzept-secrets.md): gelöschtes Secret ("erased"), Vault nicht
+   * konfiguriert ("vault_not_configured"), Referenz auf unbekanntes Secret
+   * beim Append ("unknown_secret"). Typisch FailedPrecondition bzw.
+   * InvalidArgument; befüllt server-seitig über
+   * error_details::status_with_detail.
+   * </pre>
+   *
+   * Protobuf type {@code replaydb.SecretErrorDetail}
+   */
+  public static final class SecretErrorDetail extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:replaydb.SecretErrorDetail)
+      SecretErrorDetailOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 37,
+        /* patch= */ 0,
+        /* suffix= */ "",
+        "SecretErrorDetail");
+    }
+    // Use SecretErrorDetail.newBuilder() to construct.
+    private SecretErrorDetail(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private SecretErrorDetail() {
+      reason_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return replaydb.Replaydb.internal_static_replaydb_SecretErrorDetail_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return replaydb.Replaydb.internal_static_replaydb_SecretErrorDetail_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return replaydb.Replaydb.internal_static_replaydb_SecretErrorDetail_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              replaydb.Replaydb.SecretErrorDetail.class, replaydb.Replaydb.SecretErrorDetail.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int REASON_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object reason_ = "";
+    /**
+     * <pre>
+     * Maschinenlesbarer Grund: "erased", "vault_not_configured",
+     * "unknown_secret", "subject_mismatch".
+     * </pre>
+     *
+     * <code>string reason = 1;</code>
+     * @return The reason.
+     */
+    @java.lang.Override
+    public java.lang.String getReason() {
+      java.lang.Object ref = reason_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        reason_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Maschinenlesbarer Grund: "erased", "vault_not_configured",
+     * "unknown_secret", "subject_mismatch".
+     * </pre>
+     *
+     * <code>string reason = 1;</code>
+     * @return The bytes for reason.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getReasonBytes() {
+      java.lang.Object ref = reason_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        reason_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(reason_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, reason_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(reason_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, reason_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof replaydb.Replaydb.SecretErrorDetail)) {
+        return super.equals(obj);
+      }
+      replaydb.Replaydb.SecretErrorDetail other = (replaydb.Replaydb.SecretErrorDetail) obj;
+
+      if (!getReason()
+          .equals(other.getReason())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + REASON_FIELD_NUMBER;
+      hash = (53 * hash) + getReason().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static replaydb.Replaydb.SecretErrorDetail parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.SecretErrorDetail parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.SecretErrorDetail parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.SecretErrorDetail parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.SecretErrorDetail parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.SecretErrorDetail parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.SecretErrorDetail parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.SecretErrorDetail parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static replaydb.Replaydb.SecretErrorDetail parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static replaydb.Replaydb.SecretErrorDetail parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static replaydb.Replaydb.SecretErrorDetail parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.SecretErrorDetail parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(replaydb.Replaydb.SecretErrorDetail prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * Rich-Error-Detail zu Vault/Secret-Fehlern (Konzept
+     * docs/konzept-secrets.md): gelöschtes Secret ("erased"), Vault nicht
+     * konfiguriert ("vault_not_configured"), Referenz auf unbekanntes Secret
+     * beim Append ("unknown_secret"). Typisch FailedPrecondition bzw.
+     * InvalidArgument; befüllt server-seitig über
+     * error_details::status_with_detail.
+     * </pre>
+     *
+     * Protobuf type {@code replaydb.SecretErrorDetail}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:replaydb.SecretErrorDetail)
+        replaydb.Replaydb.SecretErrorDetailOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return replaydb.Replaydb.internal_static_replaydb_SecretErrorDetail_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return replaydb.Replaydb.internal_static_replaydb_SecretErrorDetail_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                replaydb.Replaydb.SecretErrorDetail.class, replaydb.Replaydb.SecretErrorDetail.Builder.class);
+      }
+
+      // Construct using replaydb.Replaydb.SecretErrorDetail.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        reason_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return replaydb.Replaydb.internal_static_replaydb_SecretErrorDetail_descriptor;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.SecretErrorDetail getDefaultInstanceForType() {
+        return replaydb.Replaydb.SecretErrorDetail.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.SecretErrorDetail build() {
+        replaydb.Replaydb.SecretErrorDetail result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.SecretErrorDetail buildPartial() {
+        replaydb.Replaydb.SecretErrorDetail result = new replaydb.Replaydb.SecretErrorDetail(this);
+        if (bitField0_ != 0) { buildPartial_autosplit_0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial_autosplit_0(replaydb.Replaydb.SecretErrorDetail result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.reason_ = reason_;
+          ;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof replaydb.Replaydb.SecretErrorDetail) {
+          return mergeFrom((replaydb.Replaydb.SecretErrorDetail)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(replaydb.Replaydb.SecretErrorDetail other) {
+        if (other == replaydb.Replaydb.SecretErrorDetail.getDefaultInstance()) return this;
+        if (!other.getReason().isEmpty()) {
+          reason_ = other.reason_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        java.util.Objects.requireNonNull(extensionRegistry);
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                reason_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object reason_ = "";
+      /**
+       * <pre>
+       * Maschinenlesbarer Grund: "erased", "vault_not_configured",
+       * "unknown_secret", "subject_mismatch".
+       * </pre>
+       *
+       * <code>string reason = 1;</code>
+       * @return The reason.
+       */
+      public java.lang.String getReason() {
+        java.lang.Object ref = reason_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          reason_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Maschinenlesbarer Grund: "erased", "vault_not_configured",
+       * "unknown_secret", "subject_mismatch".
+       * </pre>
+       *
+       * <code>string reason = 1;</code>
+       * @return The bytes for reason.
+       */
+      public com.google.protobuf.ByteString
+          getReasonBytes() {
+        java.lang.Object ref = reason_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          reason_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Maschinenlesbarer Grund: "erased", "vault_not_configured",
+       * "unknown_secret", "subject_mismatch".
+       * </pre>
+       *
+       * <code>string reason = 1;</code>
+       * @param value The reason to set.
+       * @return This builder for chaining.
+       */
+      public Builder setReason(
+          java.lang.String value) {
+        java.util.Objects.requireNonNull(value);
+        reason_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Maschinenlesbarer Grund: "erased", "vault_not_configured",
+       * "unknown_secret", "subject_mismatch".
+       * </pre>
+       *
+       * <code>string reason = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearReason() {
+        reason_ = getDefaultInstance().getReason();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Maschinenlesbarer Grund: "erased", "vault_not_configured",
+       * "unknown_secret", "subject_mismatch".
+       * </pre>
+       *
+       * <code>string reason = 1;</code>
+       * @param value The bytes for reason to set.
+       * @return This builder for chaining.
+       */
+      public Builder setReasonBytes(
+          com.google.protobuf.ByteString value) {
+        java.util.Objects.requireNonNull(value);
+        checkByteStringIsUtf8(value);
+        reason_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:replaydb.SecretErrorDetail)
+    }
+
+    // @@protoc_insertion_point(class_scope:replaydb.SecretErrorDetail)
+    private static final replaydb.Replaydb.SecretErrorDetail DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new replaydb.Replaydb.SecretErrorDetail();
+    }
+
+    public static replaydb.Replaydb.SecretErrorDetail getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SecretErrorDetail>
+        PARSER = new com.google.protobuf.AbstractParser<SecretErrorDetail>() {
+      @java.lang.Override
+      public SecretErrorDetail parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (java.lang.Exception e) {
+          wrapAndThrowParseException(e, builder);
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<SecretErrorDetail> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SecretErrorDetail> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public replaydb.Replaydb.SecretErrorDetail getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface ErrorDetailOrBuilder extends
       // @@protoc_insertion_point(interface_extends:replaydb.ErrorDetail)
       com.google.protobuf.MessageOrBuilder {
@@ -30568,6 +31147,21 @@ com.google.protobuf.ByteString defaultValue) {
      */
     replaydb.Replaydb.BackupErrorDetailOrBuilder getBackupErrorOrBuilder();
 
+    /**
+     * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+     * @return Whether the secretError field is set.
+     */
+    boolean hasSecretError();
+    /**
+     * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+     * @return The secretError.
+     */
+    replaydb.Replaydb.SecretErrorDetail getSecretError();
+    /**
+     * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+     */
+    replaydb.Replaydb.SecretErrorDetailOrBuilder getSecretErrorOrBuilder();
+
     replaydb.Replaydb.ErrorDetail.DetailCase getDetailCase();
   }
   /**
@@ -30631,6 +31225,7 @@ com.google.protobuf.ByteString defaultValue) {
       PROJECTION_STATUS(4),
       AUTH_ERROR(5),
       BACKUP_ERROR(6),
+      SECRET_ERROR(7),
       DETAIL_NOT_SET(0);
       private final int value;
       private DetailCase(int value) {
@@ -30653,6 +31248,7 @@ com.google.protobuf.ByteString defaultValue) {
           case 4: return PROJECTION_STATUS;
           case 5: return AUTH_ERROR;
           case 6: return BACKUP_ERROR;
+          case 7: return SECRET_ERROR;
           case 0: return DETAIL_NOT_SET;
           default: return null;
         }
@@ -30863,6 +31459,45 @@ com.google.protobuf.ByteString defaultValue) {
       tmp.writeTo(output);
     }
 
+    public static final int SECRET_ERROR_FIELD_NUMBER = 7;
+    /**
+     * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+     * @return Whether the secretError field is set.
+     */
+    @java.lang.Override
+    public boolean hasSecretError() {
+      return detailCase_ == 7;
+    }
+    /**
+     * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+     * @return The secretError.
+     */
+    @java.lang.Override
+    public replaydb.Replaydb.SecretErrorDetail getSecretError() {
+      if (detailCase_ == 7) {
+         return (replaydb.Replaydb.SecretErrorDetail) detail_;
+      }
+      return replaydb.Replaydb.SecretErrorDetail.getDefaultInstance();
+    }
+    /**
+     * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+     */
+    @java.lang.Override
+    public replaydb.Replaydb.SecretErrorDetailOrBuilder getSecretErrorOrBuilder() {
+      if (detailCase_ == 7) {
+         return (replaydb.Replaydb.SecretErrorDetail) detail_;
+      }
+      return replaydb.Replaydb.SecretErrorDetail.getDefaultInstance();
+    }
+    private void writeSecretErrorField(
+        com.google.protobuf.CodedOutputStream output)
+        throws java.io.IOException {
+      replaydb.Replaydb.SecretErrorDetail tmp = (replaydb.Replaydb.SecretErrorDetail) detail_;
+      output.writeUInt32NoTag(58);
+      output.writeUInt32NoTag(tmp.getSerializedSize());
+      tmp.writeTo(output);
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -30892,6 +31527,9 @@ com.google.protobuf.ByteString defaultValue) {
       if (detailCase_ == 6) {
         writeBackupErrorField(output);
       }
+      if (detailCase_ == 7) {
+        writeSecretErrorField(output);
+      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
@@ -30915,6 +31553,10 @@ com.google.protobuf.ByteString defaultValue) {
       if (detailCase_ == 6) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(6, (replaydb.Replaydb.BackupErrorDetail) detail_);
+      }
+      if (detailCase_ == 7) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(7, (replaydb.Replaydb.SecretErrorDetail) detail_);
       }
       return size;
     }
@@ -30962,6 +31604,10 @@ com.google.protobuf.ByteString defaultValue) {
           if (!getBackupError()
               .equals(other.getBackupError())) return false;
           break;
+        case 7:
+          if (!getSecretError()
+              .equals(other.getSecretError())) return false;
+          break;
         case 0:
         default:
       }
@@ -30996,6 +31642,10 @@ com.google.protobuf.ByteString defaultValue) {
         case 6:
           hash = (37 * hash) + BACKUP_ERROR_FIELD_NUMBER;
           hash = (53 * hash) + getBackupError().hashCode();
+          break;
+        case 7:
+          hash = (37 * hash) + SECRET_ERROR_FIELD_NUMBER;
+          hash = (53 * hash) + getSecretError().hashCode();
           break;
         case 0:
         default:
@@ -31153,9 +31803,12 @@ com.google.protobuf.ByteString defaultValue) {
         if (backupErrorBuilder_ != null) {
           backupErrorBuilder_.clear();
         }
+        if (secretErrorBuilder_ != null) {
+          secretErrorBuilder_.clear();
+        }
         detailCase_ = 0;
         detail_ = null;
-        bitField0_ = (bitField0_ & ~0x0000001f);
+        bitField0_ = (bitField0_ & ~0x0000003f);
         return this;
       }
 
@@ -31225,6 +31878,13 @@ com.google.protobuf.ByteString defaultValue) {
           result.detailCase_ = 6;
           ;
         }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.detail_ = secretErrorBuilder_ == null
+              ? detail_
+              : secretErrorBuilder_.build();
+          result.detailCase_ = 7;
+          ;
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -31259,6 +31919,10 @@ com.google.protobuf.ByteString defaultValue) {
           }
           case BACKUP_ERROR: {
             mergeBackupError(other.getBackupError());
+            break;
+          }
+          case SECRET_ERROR: {
+            mergeSecretError(other.getSecretError());
             break;
           }
           case DETAIL_NOT_SET: {
@@ -31309,6 +31973,10 @@ com.google.protobuf.ByteString defaultValue) {
                 parseBackupError(input, extensionRegistry);
                 break;
               } // case 50
+              case 58: {
+                parseSecretError(input, extensionRegistry);
+                break;
+              } // case 58
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -31333,7 +32001,7 @@ com.google.protobuf.ByteString defaultValue) {
       }
 
       public Builder clearDetail() {
-        bitField0_ = (bitField0_ & ~0x0000001f);
+        bitField0_ = (bitField0_ & ~0x0000003f);
         detailCase_ = 0;
         detail_ = null;
         onChanged();
@@ -31342,7 +32010,7 @@ com.google.protobuf.ByteString defaultValue) {
 
 
       private void clearDetailHasBits() {
-        bitField0_ = (bitField0_ & ~0x0000001f);
+        bitField0_ = (bitField0_ & ~0x0000003f);
       }
 
       private int bitField0_;
@@ -32232,6 +32900,183 @@ com.google.protobuf.ByteString defaultValue) {
         }
       }
 
+      private com.google.protobuf.SingleFieldBuilder<
+          replaydb.Replaydb.SecretErrorDetail, replaydb.Replaydb.SecretErrorDetail.Builder, replaydb.Replaydb.SecretErrorDetailOrBuilder> secretErrorBuilder_;
+      /**
+       * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+       * @return Whether the secretError field is set.
+       */
+      @java.lang.Override
+      public boolean hasSecretError() {
+        return detailCase_ == 7;
+      }
+      /**
+       * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+       * @return The secretError.
+       */
+      @java.lang.Override
+      public replaydb.Replaydb.SecretErrorDetail getSecretError() {
+        if (secretErrorBuilder_ == null) {
+          if (detailCase_ == 7) {
+            return (replaydb.Replaydb.SecretErrorDetail) detail_;
+          }
+          return replaydb.Replaydb.SecretErrorDetail.getDefaultInstance();
+        } else {
+          if (detailCase_ == 7) {
+            return secretErrorBuilder_.getMessage();
+          }
+          return replaydb.Replaydb.SecretErrorDetail.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+       */
+      public Builder setSecretError(replaydb.Replaydb.SecretErrorDetail value) {
+        if (secretErrorBuilder_ == null) {
+          java.util.Objects.requireNonNull(value);
+          detail_ = value;
+          onChanged();
+        } else {
+          secretErrorBuilder_.setMessage(value);
+        }
+        switch (detailCase_) {
+        default:
+          clearDetailHasBits(); // fallthrough
+        case 0:
+          detailCase_ = 7;
+          bitField0_ |= 0x00000020; // fallthrough
+        case 7:
+          break;
+        }
+        return this;
+      }
+      /**
+       * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+       */
+      public Builder setSecretError(
+          replaydb.Replaydb.SecretErrorDetail.Builder builderForValue) {
+        java.util.Objects.requireNonNull(builderForValue);
+        return setSecretError(builderForValue.build());
+      }
+      /**
+       * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+       */
+      public Builder mergeSecretError(replaydb.Replaydb.SecretErrorDetail value) {
+        if (secretErrorBuilder_ == null) {
+          if (detailCase_ == 7 &&
+              detail_ != replaydb.Replaydb.SecretErrorDetail.getDefaultInstance()) {
+            detail_ = replaydb.Replaydb.SecretErrorDetail.newBuilder((replaydb.Replaydb.SecretErrorDetail) detail_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            detail_ = value;
+          }
+          onChanged();
+        } else {
+          if (detailCase_ == 7) {
+            secretErrorBuilder_.mergeFrom(value);
+          } else {
+            secretErrorBuilder_.setMessage(value);
+          }
+        }
+        switch (detailCase_) {
+        default:
+          clearDetailHasBits(); // fallthrough
+        case 0:
+          detailCase_ = 7;
+          bitField0_ |= 0x00000020; // fallthrough
+        case 7:
+          break;
+        }
+        return this;
+      }
+      /**
+       * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+       */
+      public Builder clearSecretError() {
+        if (secretErrorBuilder_ == null) {
+          if (detailCase_ == 7) {
+            detailCase_ = 0;
+            bitField0_ = (bitField0_ & ~0x00000020);
+            detail_ = null;
+            onChanged();
+          }
+        } else {
+          if (detailCase_ == 7) {
+            detailCase_ = 0;
+            bitField0_ = (bitField0_ & ~0x00000020);
+            detail_ = null;
+          }
+          secretErrorBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+       */
+      public replaydb.Replaydb.SecretErrorDetail.Builder getSecretErrorBuilder() {
+        return internalGetSecretErrorFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+       */
+      @java.lang.Override
+      public replaydb.Replaydb.SecretErrorDetailOrBuilder getSecretErrorOrBuilder() {
+        if ((detailCase_ == 7) && (secretErrorBuilder_ != null)) {
+          return secretErrorBuilder_.getMessageOrBuilder();
+        } else {
+          if (detailCase_ == 7) {
+            return (replaydb.Replaydb.SecretErrorDetail) detail_;
+          }
+          return replaydb.Replaydb.SecretErrorDetail.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.replaydb.SecretErrorDetail secret_error = 7;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          replaydb.Replaydb.SecretErrorDetail, replaydb.Replaydb.SecretErrorDetail.Builder, replaydb.Replaydb.SecretErrorDetailOrBuilder> 
+          internalGetSecretErrorFieldBuilder() {
+        if (secretErrorBuilder_ == null) {
+          if (!(detailCase_ == 7)) {
+            detail_ = replaydb.Replaydb.SecretErrorDetail.getDefaultInstance();
+          }
+          secretErrorBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              replaydb.Replaydb.SecretErrorDetail, replaydb.Replaydb.SecretErrorDetail.Builder, replaydb.Replaydb.SecretErrorDetailOrBuilder>(
+                  (replaydb.Replaydb.SecretErrorDetail) detail_,
+                  getParentForChildren(),
+                  isClean());
+          detail_ = null;
+        }
+        switch (detailCase_) {
+        default:
+          clearDetailHasBits(); // fallthrough
+        case 0:
+          detailCase_ = 7;
+          bitField0_ |= 0x00000020; // fallthrough
+        case 7:
+          break;
+        }
+        onChanged();
+        return secretErrorBuilder_;
+      }
+      private void parseSecretError(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        input.readMessage(
+            internalGetSecretErrorFieldBuilder().getBuilder(),
+            extensionRegistry);
+        switch (detailCase_) {
+        default:
+          clearDetailHasBits(); // fallthrough
+        case 0:
+          detailCase_ = 7;
+          bitField0_ |= 0x00000020; // fallthrough
+        case 7:
+          break;
+        }
+      }
+
       // @@protoc_insertion_point(builder_scope:replaydb.ErrorDetail)
     }
 
@@ -32273,6 +33118,4474 @@ com.google.protobuf.ByteString defaultValue) {
 
     @java.lang.Override
     public replaydb.Replaydb.ErrorDetail getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface PutSecretRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:replaydb.PutSecretRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Fachlicher Owner des Secrets (z. B. Personen-Kennung "user-123").
+     * Bestimmt den Verschlüsselungsschlüssel (DEK pro Subject) und damit
+     * die Lösch-Granularität des EraseSubject (Crypto-Shredding).
+     * </pre>
+     *
+     * <code>string subject = 1;</code>
+     * @return The subject.
+     */
+    java.lang.String getSubject();
+    /**
+     * <pre>
+     * Fachlicher Owner des Secrets (z. B. Personen-Kennung "user-123").
+     * Bestimmt den Verschlüsselungsschlüssel (DEK pro Subject) und damit
+     * die Lösch-Granularität des EraseSubject (Crypto-Shredding).
+     * </pre>
+     *
+     * <code>string subject = 1;</code>
+     * @return The bytes for subject.
+     */
+    com.google.protobuf.ByteString
+        getSubjectBytes();
+
+    /**
+     * <pre>
+     * Klartext-Wert (wird serverseitig verschlüsselt abgelegt).
+     * </pre>
+     *
+     * <code>bytes value = 2;</code>
+     * @return The value.
+     */
+    com.google.protobuf.ByteString getValue();
+
+    /**
+     * <pre>
+     * Leer = neues Secret (Server vergibt UUID, version = 1); gesetzt =
+     * Update bestehender Secret (version + 1, subject muss stimmen).
+     * </pre>
+     *
+     * <code>bytes secret_id = 3;</code>
+     * @return The secretId.
+     */
+    com.google.protobuf.ByteString getSecretId();
+  }
+  /**
+   * Protobuf type {@code replaydb.PutSecretRequest}
+   */
+  public static final class PutSecretRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:replaydb.PutSecretRequest)
+      PutSecretRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 37,
+        /* patch= */ 0,
+        /* suffix= */ "",
+        "PutSecretRequest");
+    }
+    // Use PutSecretRequest.newBuilder() to construct.
+    private PutSecretRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private PutSecretRequest() {
+      subject_ = "";
+      value_ = com.google.protobuf.ByteString.EMPTY;
+      secretId_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return replaydb.Replaydb.internal_static_replaydb_PutSecretRequest_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return replaydb.Replaydb.internal_static_replaydb_PutSecretRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return replaydb.Replaydb.internal_static_replaydb_PutSecretRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              replaydb.Replaydb.PutSecretRequest.class, replaydb.Replaydb.PutSecretRequest.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int SUBJECT_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object subject_ = "";
+    /**
+     * <pre>
+     * Fachlicher Owner des Secrets (z. B. Personen-Kennung "user-123").
+     * Bestimmt den Verschlüsselungsschlüssel (DEK pro Subject) und damit
+     * die Lösch-Granularität des EraseSubject (Crypto-Shredding).
+     * </pre>
+     *
+     * <code>string subject = 1;</code>
+     * @return The subject.
+     */
+    @java.lang.Override
+    public java.lang.String getSubject() {
+      java.lang.Object ref = subject_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        subject_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Fachlicher Owner des Secrets (z. B. Personen-Kennung "user-123").
+     * Bestimmt den Verschlüsselungsschlüssel (DEK pro Subject) und damit
+     * die Lösch-Granularität des EraseSubject (Crypto-Shredding).
+     * </pre>
+     *
+     * <code>string subject = 1;</code>
+     * @return The bytes for subject.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSubjectBytes() {
+      java.lang.Object ref = subject_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        subject_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int VALUE_FIELD_NUMBER = 2;
+    private com.google.protobuf.ByteString value_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <pre>
+     * Klartext-Wert (wird serverseitig verschlüsselt abgelegt).
+     * </pre>
+     *
+     * <code>bytes value = 2;</code>
+     * @return The value.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getValue() {
+      return value_;
+    }
+
+    public static final int SECRET_ID_FIELD_NUMBER = 3;
+    private com.google.protobuf.ByteString secretId_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <pre>
+     * Leer = neues Secret (Server vergibt UUID, version = 1); gesetzt =
+     * Update bestehender Secret (version + 1, subject muss stimmen).
+     * </pre>
+     *
+     * <code>bytes secret_id = 3;</code>
+     * @return The secretId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getSecretId() {
+      return secretId_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(subject_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, subject_);
+      }
+      if (!value_.isEmpty()) {
+        output.writeBytes(2, value_);
+      }
+      if (!secretId_.isEmpty()) {
+        output.writeBytes(3, secretId_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(subject_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, subject_);
+      }
+      if (!value_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, value_);
+      }
+      if (!secretId_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, secretId_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof replaydb.Replaydb.PutSecretRequest)) {
+        return super.equals(obj);
+      }
+      replaydb.Replaydb.PutSecretRequest other = (replaydb.Replaydb.PutSecretRequest) obj;
+
+      if (!getSubject()
+          .equals(other.getSubject())) return false;
+      if (!getValue()
+          .equals(other.getValue())) return false;
+      if (!getSecretId()
+          .equals(other.getSecretId())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + SUBJECT_FIELD_NUMBER;
+      hash = (53 * hash) + getSubject().hashCode();
+      hash = (37 * hash) + VALUE_FIELD_NUMBER;
+      hash = (53 * hash) + getValue().hashCode();
+      hash = (37 * hash) + SECRET_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getSecretId().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static replaydb.Replaydb.PutSecretRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.PutSecretRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.PutSecretRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.PutSecretRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.PutSecretRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.PutSecretRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.PutSecretRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.PutSecretRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static replaydb.Replaydb.PutSecretRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static replaydb.Replaydb.PutSecretRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static replaydb.Replaydb.PutSecretRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.PutSecretRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(replaydb.Replaydb.PutSecretRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code replaydb.PutSecretRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:replaydb.PutSecretRequest)
+        replaydb.Replaydb.PutSecretRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return replaydb.Replaydb.internal_static_replaydb_PutSecretRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return replaydb.Replaydb.internal_static_replaydb_PutSecretRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                replaydb.Replaydb.PutSecretRequest.class, replaydb.Replaydb.PutSecretRequest.Builder.class);
+      }
+
+      // Construct using replaydb.Replaydb.PutSecretRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        subject_ = "";
+        value_ = com.google.protobuf.ByteString.EMPTY;
+        secretId_ = com.google.protobuf.ByteString.EMPTY;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return replaydb.Replaydb.internal_static_replaydb_PutSecretRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.PutSecretRequest getDefaultInstanceForType() {
+        return replaydb.Replaydb.PutSecretRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.PutSecretRequest build() {
+        replaydb.Replaydb.PutSecretRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.PutSecretRequest buildPartial() {
+        replaydb.Replaydb.PutSecretRequest result = new replaydb.Replaydb.PutSecretRequest(this);
+        if (bitField0_ != 0) { buildPartial_autosplit_0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial_autosplit_0(replaydb.Replaydb.PutSecretRequest result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.subject_ = subject_;
+          ;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.value_ = value_;
+          
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.secretId_ = secretId_;
+          
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof replaydb.Replaydb.PutSecretRequest) {
+          return mergeFrom((replaydb.Replaydb.PutSecretRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(replaydb.Replaydb.PutSecretRequest other) {
+        if (other == replaydb.Replaydb.PutSecretRequest.getDefaultInstance()) return this;
+        if (!other.getSubject().isEmpty()) {
+          subject_ = other.subject_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getValue().isEmpty()) {
+          setValue(other.getValue());
+        }
+        if (!other.getSecretId().isEmpty()) {
+          setSecretId(other.getSecretId());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        java.util.Objects.requireNonNull(extensionRegistry);
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                subject_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                value_ = input.readBytes();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                secretId_ = input.readBytes();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object subject_ = "";
+      /**
+       * <pre>
+       * Fachlicher Owner des Secrets (z. B. Personen-Kennung "user-123").
+       * Bestimmt den Verschlüsselungsschlüssel (DEK pro Subject) und damit
+       * die Lösch-Granularität des EraseSubject (Crypto-Shredding).
+       * </pre>
+       *
+       * <code>string subject = 1;</code>
+       * @return The subject.
+       */
+      public java.lang.String getSubject() {
+        java.lang.Object ref = subject_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          subject_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Fachlicher Owner des Secrets (z. B. Personen-Kennung "user-123").
+       * Bestimmt den Verschlüsselungsschlüssel (DEK pro Subject) und damit
+       * die Lösch-Granularität des EraseSubject (Crypto-Shredding).
+       * </pre>
+       *
+       * <code>string subject = 1;</code>
+       * @return The bytes for subject.
+       */
+      public com.google.protobuf.ByteString
+          getSubjectBytes() {
+        java.lang.Object ref = subject_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          subject_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Fachlicher Owner des Secrets (z. B. Personen-Kennung "user-123").
+       * Bestimmt den Verschlüsselungsschlüssel (DEK pro Subject) und damit
+       * die Lösch-Granularität des EraseSubject (Crypto-Shredding).
+       * </pre>
+       *
+       * <code>string subject = 1;</code>
+       * @param value The subject to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSubject(
+          java.lang.String value) {
+        java.util.Objects.requireNonNull(value);
+        subject_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Fachlicher Owner des Secrets (z. B. Personen-Kennung "user-123").
+       * Bestimmt den Verschlüsselungsschlüssel (DEK pro Subject) und damit
+       * die Lösch-Granularität des EraseSubject (Crypto-Shredding).
+       * </pre>
+       *
+       * <code>string subject = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSubject() {
+        subject_ = getDefaultInstance().getSubject();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Fachlicher Owner des Secrets (z. B. Personen-Kennung "user-123").
+       * Bestimmt den Verschlüsselungsschlüssel (DEK pro Subject) und damit
+       * die Lösch-Granularität des EraseSubject (Crypto-Shredding).
+       * </pre>
+       *
+       * <code>string subject = 1;</code>
+       * @param value The bytes for subject to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSubjectBytes(
+          com.google.protobuf.ByteString value) {
+        java.util.Objects.requireNonNull(value);
+        checkByteStringIsUtf8(value);
+        subject_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString value_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * Klartext-Wert (wird serverseitig verschlüsselt abgelegt).
+       * </pre>
+       *
+       * <code>bytes value = 2;</code>
+       * @return The value.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getValue() {
+        return value_;
+      }
+      /**
+       * <pre>
+       * Klartext-Wert (wird serverseitig verschlüsselt abgelegt).
+       * </pre>
+       *
+       * <code>bytes value = 2;</code>
+       * @param value The value to set.
+       * @return This builder for chaining.
+       */
+      public Builder setValue(com.google.protobuf.ByteString value) {
+        java.util.Objects.requireNonNull(value);
+        value_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Klartext-Wert (wird serverseitig verschlüsselt abgelegt).
+       * </pre>
+       *
+       * <code>bytes value = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearValue() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        value_ = getDefaultInstance().getValue();
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString secretId_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * Leer = neues Secret (Server vergibt UUID, version = 1); gesetzt =
+       * Update bestehender Secret (version + 1, subject muss stimmen).
+       * </pre>
+       *
+       * <code>bytes secret_id = 3;</code>
+       * @return The secretId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getSecretId() {
+        return secretId_;
+      }
+      /**
+       * <pre>
+       * Leer = neues Secret (Server vergibt UUID, version = 1); gesetzt =
+       * Update bestehender Secret (version + 1, subject muss stimmen).
+       * </pre>
+       *
+       * <code>bytes secret_id = 3;</code>
+       * @param value The secretId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSecretId(com.google.protobuf.ByteString value) {
+        java.util.Objects.requireNonNull(value);
+        secretId_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Leer = neues Secret (Server vergibt UUID, version = 1); gesetzt =
+       * Update bestehender Secret (version + 1, subject muss stimmen).
+       * </pre>
+       *
+       * <code>bytes secret_id = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSecretId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        secretId_ = getDefaultInstance().getSecretId();
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:replaydb.PutSecretRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:replaydb.PutSecretRequest)
+    private static final replaydb.Replaydb.PutSecretRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new replaydb.Replaydb.PutSecretRequest();
+    }
+
+    public static replaydb.Replaydb.PutSecretRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<PutSecretRequest>
+        PARSER = new com.google.protobuf.AbstractParser<PutSecretRequest>() {
+      @java.lang.Override
+      public PutSecretRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (java.lang.Exception e) {
+          wrapAndThrowParseException(e, builder);
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<PutSecretRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PutSecretRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public replaydb.Replaydb.PutSecretRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface PutSecretResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:replaydb.PutSecretResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Vergebene Secret-ID (16B UUID) für die Event-Referenz.
+     * </pre>
+     *
+     * <code>bytes secret_id = 1;</code>
+     * @return The secretId.
+     */
+    com.google.protobuf.ByteString getSecretId();
+
+    /**
+     * <pre>
+     * Vergebene Version (1 beim Anlegen, +1 je Update).
+     * </pre>
+     *
+     * <code>uint64 version = 2;</code>
+     * @return The version.
+     */
+    long getVersion();
+  }
+  /**
+   * Protobuf type {@code replaydb.PutSecretResponse}
+   */
+  public static final class PutSecretResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:replaydb.PutSecretResponse)
+      PutSecretResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 37,
+        /* patch= */ 0,
+        /* suffix= */ "",
+        "PutSecretResponse");
+    }
+    // Use PutSecretResponse.newBuilder() to construct.
+    private PutSecretResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private PutSecretResponse() {
+      secretId_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return replaydb.Replaydb.internal_static_replaydb_PutSecretResponse_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return replaydb.Replaydb.internal_static_replaydb_PutSecretResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return replaydb.Replaydb.internal_static_replaydb_PutSecretResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              replaydb.Replaydb.PutSecretResponse.class, replaydb.Replaydb.PutSecretResponse.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int SECRET_ID_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString secretId_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <pre>
+     * Vergebene Secret-ID (16B UUID) für die Event-Referenz.
+     * </pre>
+     *
+     * <code>bytes secret_id = 1;</code>
+     * @return The secretId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getSecretId() {
+      return secretId_;
+    }
+
+    public static final int VERSION_FIELD_NUMBER = 2;
+    private long version_ = 0L;
+    /**
+     * <pre>
+     * Vergebene Version (1 beim Anlegen, +1 je Update).
+     * </pre>
+     *
+     * <code>uint64 version = 2;</code>
+     * @return The version.
+     */
+    @java.lang.Override
+    public long getVersion() {
+      return version_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!secretId_.isEmpty()) {
+        output.writeBytes(1, secretId_);
+      }
+      if (version_ != 0L) {
+        output.writeUInt64(2, version_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!secretId_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, secretId_);
+      }
+      if (version_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(2, version_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof replaydb.Replaydb.PutSecretResponse)) {
+        return super.equals(obj);
+      }
+      replaydb.Replaydb.PutSecretResponse other = (replaydb.Replaydb.PutSecretResponse) obj;
+
+      if (!getSecretId()
+          .equals(other.getSecretId())) return false;
+      if (getVersion()
+          != other.getVersion()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + SECRET_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getSecretId().hashCode();
+      hash = (37 * hash) + VERSION_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getVersion());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static replaydb.Replaydb.PutSecretResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.PutSecretResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.PutSecretResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.PutSecretResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.PutSecretResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.PutSecretResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.PutSecretResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.PutSecretResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static replaydb.Replaydb.PutSecretResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static replaydb.Replaydb.PutSecretResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static replaydb.Replaydb.PutSecretResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.PutSecretResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(replaydb.Replaydb.PutSecretResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code replaydb.PutSecretResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:replaydb.PutSecretResponse)
+        replaydb.Replaydb.PutSecretResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return replaydb.Replaydb.internal_static_replaydb_PutSecretResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return replaydb.Replaydb.internal_static_replaydb_PutSecretResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                replaydb.Replaydb.PutSecretResponse.class, replaydb.Replaydb.PutSecretResponse.Builder.class);
+      }
+
+      // Construct using replaydb.Replaydb.PutSecretResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        secretId_ = com.google.protobuf.ByteString.EMPTY;
+        version_ = 0L;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return replaydb.Replaydb.internal_static_replaydb_PutSecretResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.PutSecretResponse getDefaultInstanceForType() {
+        return replaydb.Replaydb.PutSecretResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.PutSecretResponse build() {
+        replaydb.Replaydb.PutSecretResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.PutSecretResponse buildPartial() {
+        replaydb.Replaydb.PutSecretResponse result = new replaydb.Replaydb.PutSecretResponse(this);
+        if (bitField0_ != 0) { buildPartial_autosplit_0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial_autosplit_0(replaydb.Replaydb.PutSecretResponse result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.secretId_ = secretId_;
+          
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.version_ = version_;
+          
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof replaydb.Replaydb.PutSecretResponse) {
+          return mergeFrom((replaydb.Replaydb.PutSecretResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(replaydb.Replaydb.PutSecretResponse other) {
+        if (other == replaydb.Replaydb.PutSecretResponse.getDefaultInstance()) return this;
+        if (!other.getSecretId().isEmpty()) {
+          setSecretId(other.getSecretId());
+        }
+        if (other.getVersion() != 0L) {
+          setVersion(other.getVersion());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        java.util.Objects.requireNonNull(extensionRegistry);
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                secretId_ = input.readBytes();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 16: {
+                version_ = input.readUInt64();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString secretId_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * Vergebene Secret-ID (16B UUID) für die Event-Referenz.
+       * </pre>
+       *
+       * <code>bytes secret_id = 1;</code>
+       * @return The secretId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getSecretId() {
+        return secretId_;
+      }
+      /**
+       * <pre>
+       * Vergebene Secret-ID (16B UUID) für die Event-Referenz.
+       * </pre>
+       *
+       * <code>bytes secret_id = 1;</code>
+       * @param value The secretId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSecretId(com.google.protobuf.ByteString value) {
+        java.util.Objects.requireNonNull(value);
+        secretId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Vergebene Secret-ID (16B UUID) für die Event-Referenz.
+       * </pre>
+       *
+       * <code>bytes secret_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSecretId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        secretId_ = getDefaultInstance().getSecretId();
+        onChanged();
+        return this;
+      }
+
+      private long version_ ;
+      /**
+       * <pre>
+       * Vergebene Version (1 beim Anlegen, +1 je Update).
+       * </pre>
+       *
+       * <code>uint64 version = 2;</code>
+       * @return The version.
+       */
+      @java.lang.Override
+      public long getVersion() {
+        return version_;
+      }
+      /**
+       * <pre>
+       * Vergebene Version (1 beim Anlegen, +1 je Update).
+       * </pre>
+       *
+       * <code>uint64 version = 2;</code>
+       * @param value The version to set.
+       * @return This builder for chaining.
+       */
+      public Builder setVersion(long value) {
+
+        version_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Vergebene Version (1 beim Anlegen, +1 je Update).
+       * </pre>
+       *
+       * <code>uint64 version = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearVersion() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        version_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:replaydb.PutSecretResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:replaydb.PutSecretResponse)
+    private static final replaydb.Replaydb.PutSecretResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new replaydb.Replaydb.PutSecretResponse();
+    }
+
+    public static replaydb.Replaydb.PutSecretResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<PutSecretResponse>
+        PARSER = new com.google.protobuf.AbstractParser<PutSecretResponse>() {
+      @java.lang.Override
+      public PutSecretResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (java.lang.Exception e) {
+          wrapAndThrowParseException(e, builder);
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<PutSecretResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PutSecretResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public replaydb.Replaydb.PutSecretResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface GetSecretRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:replaydb.GetSecretRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bytes secret_id = 1;</code>
+     * @return The secretId.
+     */
+    com.google.protobuf.ByteString getSecretId();
+
+    /**
+     * <code>uint64 version = 2;</code>
+     * @return The version.
+     */
+    long getVersion();
+  }
+  /**
+   * Protobuf type {@code replaydb.GetSecretRequest}
+   */
+  public static final class GetSecretRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:replaydb.GetSecretRequest)
+      GetSecretRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 37,
+        /* patch= */ 0,
+        /* suffix= */ "",
+        "GetSecretRequest");
+    }
+    // Use GetSecretRequest.newBuilder() to construct.
+    private GetSecretRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GetSecretRequest() {
+      secretId_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return replaydb.Replaydb.internal_static_replaydb_GetSecretRequest_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return replaydb.Replaydb.internal_static_replaydb_GetSecretRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return replaydb.Replaydb.internal_static_replaydb_GetSecretRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              replaydb.Replaydb.GetSecretRequest.class, replaydb.Replaydb.GetSecretRequest.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int SECRET_ID_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString secretId_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes secret_id = 1;</code>
+     * @return The secretId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getSecretId() {
+      return secretId_;
+    }
+
+    public static final int VERSION_FIELD_NUMBER = 2;
+    private long version_ = 0L;
+    /**
+     * <code>uint64 version = 2;</code>
+     * @return The version.
+     */
+    @java.lang.Override
+    public long getVersion() {
+      return version_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!secretId_.isEmpty()) {
+        output.writeBytes(1, secretId_);
+      }
+      if (version_ != 0L) {
+        output.writeUInt64(2, version_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!secretId_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, secretId_);
+      }
+      if (version_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(2, version_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof replaydb.Replaydb.GetSecretRequest)) {
+        return super.equals(obj);
+      }
+      replaydb.Replaydb.GetSecretRequest other = (replaydb.Replaydb.GetSecretRequest) obj;
+
+      if (!getSecretId()
+          .equals(other.getSecretId())) return false;
+      if (getVersion()
+          != other.getVersion()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + SECRET_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getSecretId().hashCode();
+      hash = (37 * hash) + VERSION_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getVersion());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static replaydb.Replaydb.GetSecretRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.GetSecretRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.GetSecretRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.GetSecretRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.GetSecretRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.GetSecretRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.GetSecretRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.GetSecretRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static replaydb.Replaydb.GetSecretRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static replaydb.Replaydb.GetSecretRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static replaydb.Replaydb.GetSecretRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.GetSecretRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(replaydb.Replaydb.GetSecretRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code replaydb.GetSecretRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:replaydb.GetSecretRequest)
+        replaydb.Replaydb.GetSecretRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return replaydb.Replaydb.internal_static_replaydb_GetSecretRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return replaydb.Replaydb.internal_static_replaydb_GetSecretRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                replaydb.Replaydb.GetSecretRequest.class, replaydb.Replaydb.GetSecretRequest.Builder.class);
+      }
+
+      // Construct using replaydb.Replaydb.GetSecretRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        secretId_ = com.google.protobuf.ByteString.EMPTY;
+        version_ = 0L;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return replaydb.Replaydb.internal_static_replaydb_GetSecretRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.GetSecretRequest getDefaultInstanceForType() {
+        return replaydb.Replaydb.GetSecretRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.GetSecretRequest build() {
+        replaydb.Replaydb.GetSecretRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.GetSecretRequest buildPartial() {
+        replaydb.Replaydb.GetSecretRequest result = new replaydb.Replaydb.GetSecretRequest(this);
+        if (bitField0_ != 0) { buildPartial_autosplit_0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial_autosplit_0(replaydb.Replaydb.GetSecretRequest result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.secretId_ = secretId_;
+          
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.version_ = version_;
+          
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof replaydb.Replaydb.GetSecretRequest) {
+          return mergeFrom((replaydb.Replaydb.GetSecretRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(replaydb.Replaydb.GetSecretRequest other) {
+        if (other == replaydb.Replaydb.GetSecretRequest.getDefaultInstance()) return this;
+        if (!other.getSecretId().isEmpty()) {
+          setSecretId(other.getSecretId());
+        }
+        if (other.getVersion() != 0L) {
+          setVersion(other.getVersion());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        java.util.Objects.requireNonNull(extensionRegistry);
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                secretId_ = input.readBytes();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 16: {
+                version_ = input.readUInt64();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString secretId_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes secret_id = 1;</code>
+       * @return The secretId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getSecretId() {
+        return secretId_;
+      }
+      /**
+       * <code>bytes secret_id = 1;</code>
+       * @param value The secretId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSecretId(com.google.protobuf.ByteString value) {
+        java.util.Objects.requireNonNull(value);
+        secretId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes secret_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSecretId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        secretId_ = getDefaultInstance().getSecretId();
+        onChanged();
+        return this;
+      }
+
+      private long version_ ;
+      /**
+       * <code>uint64 version = 2;</code>
+       * @return The version.
+       */
+      @java.lang.Override
+      public long getVersion() {
+        return version_;
+      }
+      /**
+       * <code>uint64 version = 2;</code>
+       * @param value The version to set.
+       * @return This builder for chaining.
+       */
+      public Builder setVersion(long value) {
+
+        version_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint64 version = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearVersion() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        version_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:replaydb.GetSecretRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:replaydb.GetSecretRequest)
+    private static final replaydb.Replaydb.GetSecretRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new replaydb.Replaydb.GetSecretRequest();
+    }
+
+    public static replaydb.Replaydb.GetSecretRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GetSecretRequest>
+        PARSER = new com.google.protobuf.AbstractParser<GetSecretRequest>() {
+      @java.lang.Override
+      public GetSecretRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (java.lang.Exception e) {
+          wrapAndThrowParseException(e, builder);
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GetSecretRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetSecretRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public replaydb.Replaydb.GetSecretRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface GetSecretResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:replaydb.GetSecretResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Entschlüsselter Klartext.
+     * </pre>
+     *
+     * <code>bytes value = 1;</code>
+     * @return The value.
+     */
+    com.google.protobuf.ByteString getValue();
+
+    /**
+     * <pre>
+     * Fachlicher Owner des Secrets.
+     * </pre>
+     *
+     * <code>string subject = 2;</code>
+     * @return The subject.
+     */
+    java.lang.String getSubject();
+    /**
+     * <pre>
+     * Fachlicher Owner des Secrets.
+     * </pre>
+     *
+     * <code>string subject = 2;</code>
+     * @return The bytes for subject.
+     */
+    com.google.protobuf.ByteString
+        getSubjectBytes();
+  }
+  /**
+   * Protobuf type {@code replaydb.GetSecretResponse}
+   */
+  public static final class GetSecretResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:replaydb.GetSecretResponse)
+      GetSecretResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 37,
+        /* patch= */ 0,
+        /* suffix= */ "",
+        "GetSecretResponse");
+    }
+    // Use GetSecretResponse.newBuilder() to construct.
+    private GetSecretResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GetSecretResponse() {
+      value_ = com.google.protobuf.ByteString.EMPTY;
+      subject_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return replaydb.Replaydb.internal_static_replaydb_GetSecretResponse_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return replaydb.Replaydb.internal_static_replaydb_GetSecretResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return replaydb.Replaydb.internal_static_replaydb_GetSecretResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              replaydb.Replaydb.GetSecretResponse.class, replaydb.Replaydb.GetSecretResponse.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int VALUE_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString value_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <pre>
+     * Entschlüsselter Klartext.
+     * </pre>
+     *
+     * <code>bytes value = 1;</code>
+     * @return The value.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getValue() {
+      return value_;
+    }
+
+    public static final int SUBJECT_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object subject_ = "";
+    /**
+     * <pre>
+     * Fachlicher Owner des Secrets.
+     * </pre>
+     *
+     * <code>string subject = 2;</code>
+     * @return The subject.
+     */
+    @java.lang.Override
+    public java.lang.String getSubject() {
+      java.lang.Object ref = subject_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        subject_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Fachlicher Owner des Secrets.
+     * </pre>
+     *
+     * <code>string subject = 2;</code>
+     * @return The bytes for subject.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSubjectBytes() {
+      java.lang.Object ref = subject_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        subject_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!value_.isEmpty()) {
+        output.writeBytes(1, value_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(subject_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, subject_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!value_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, value_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(subject_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, subject_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof replaydb.Replaydb.GetSecretResponse)) {
+        return super.equals(obj);
+      }
+      replaydb.Replaydb.GetSecretResponse other = (replaydb.Replaydb.GetSecretResponse) obj;
+
+      if (!getValue()
+          .equals(other.getValue())) return false;
+      if (!getSubject()
+          .equals(other.getSubject())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + VALUE_FIELD_NUMBER;
+      hash = (53 * hash) + getValue().hashCode();
+      hash = (37 * hash) + SUBJECT_FIELD_NUMBER;
+      hash = (53 * hash) + getSubject().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static replaydb.Replaydb.GetSecretResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.GetSecretResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.GetSecretResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.GetSecretResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.GetSecretResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.GetSecretResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.GetSecretResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.GetSecretResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static replaydb.Replaydb.GetSecretResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static replaydb.Replaydb.GetSecretResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static replaydb.Replaydb.GetSecretResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.GetSecretResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(replaydb.Replaydb.GetSecretResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code replaydb.GetSecretResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:replaydb.GetSecretResponse)
+        replaydb.Replaydb.GetSecretResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return replaydb.Replaydb.internal_static_replaydb_GetSecretResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return replaydb.Replaydb.internal_static_replaydb_GetSecretResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                replaydb.Replaydb.GetSecretResponse.class, replaydb.Replaydb.GetSecretResponse.Builder.class);
+      }
+
+      // Construct using replaydb.Replaydb.GetSecretResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        value_ = com.google.protobuf.ByteString.EMPTY;
+        subject_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return replaydb.Replaydb.internal_static_replaydb_GetSecretResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.GetSecretResponse getDefaultInstanceForType() {
+        return replaydb.Replaydb.GetSecretResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.GetSecretResponse build() {
+        replaydb.Replaydb.GetSecretResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.GetSecretResponse buildPartial() {
+        replaydb.Replaydb.GetSecretResponse result = new replaydb.Replaydb.GetSecretResponse(this);
+        if (bitField0_ != 0) { buildPartial_autosplit_0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial_autosplit_0(replaydb.Replaydb.GetSecretResponse result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.value_ = value_;
+          
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.subject_ = subject_;
+          ;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof replaydb.Replaydb.GetSecretResponse) {
+          return mergeFrom((replaydb.Replaydb.GetSecretResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(replaydb.Replaydb.GetSecretResponse other) {
+        if (other == replaydb.Replaydb.GetSecretResponse.getDefaultInstance()) return this;
+        if (!other.getValue().isEmpty()) {
+          setValue(other.getValue());
+        }
+        if (!other.getSubject().isEmpty()) {
+          subject_ = other.subject_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        java.util.Objects.requireNonNull(extensionRegistry);
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                value_ = input.readBytes();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                subject_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString value_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * Entschlüsselter Klartext.
+       * </pre>
+       *
+       * <code>bytes value = 1;</code>
+       * @return The value.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getValue() {
+        return value_;
+      }
+      /**
+       * <pre>
+       * Entschlüsselter Klartext.
+       * </pre>
+       *
+       * <code>bytes value = 1;</code>
+       * @param value The value to set.
+       * @return This builder for chaining.
+       */
+      public Builder setValue(com.google.protobuf.ByteString value) {
+        java.util.Objects.requireNonNull(value);
+        value_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Entschlüsselter Klartext.
+       * </pre>
+       *
+       * <code>bytes value = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearValue() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        value_ = getDefaultInstance().getValue();
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object subject_ = "";
+      /**
+       * <pre>
+       * Fachlicher Owner des Secrets.
+       * </pre>
+       *
+       * <code>string subject = 2;</code>
+       * @return The subject.
+       */
+      public java.lang.String getSubject() {
+        java.lang.Object ref = subject_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          subject_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Fachlicher Owner des Secrets.
+       * </pre>
+       *
+       * <code>string subject = 2;</code>
+       * @return The bytes for subject.
+       */
+      public com.google.protobuf.ByteString
+          getSubjectBytes() {
+        java.lang.Object ref = subject_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          subject_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Fachlicher Owner des Secrets.
+       * </pre>
+       *
+       * <code>string subject = 2;</code>
+       * @param value The subject to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSubject(
+          java.lang.String value) {
+        java.util.Objects.requireNonNull(value);
+        subject_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Fachlicher Owner des Secrets.
+       * </pre>
+       *
+       * <code>string subject = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSubject() {
+        subject_ = getDefaultInstance().getSubject();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Fachlicher Owner des Secrets.
+       * </pre>
+       *
+       * <code>string subject = 2;</code>
+       * @param value The bytes for subject to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSubjectBytes(
+          com.google.protobuf.ByteString value) {
+        java.util.Objects.requireNonNull(value);
+        checkByteStringIsUtf8(value);
+        subject_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:replaydb.GetSecretResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:replaydb.GetSecretResponse)
+    private static final replaydb.Replaydb.GetSecretResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new replaydb.Replaydb.GetSecretResponse();
+    }
+
+    public static replaydb.Replaydb.GetSecretResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GetSecretResponse>
+        PARSER = new com.google.protobuf.AbstractParser<GetSecretResponse>() {
+      @java.lang.Override
+      public GetSecretResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (java.lang.Exception e) {
+          wrapAndThrowParseException(e, builder);
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GetSecretResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GetSecretResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public replaydb.Replaydb.GetSecretResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface EraseSecretRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:replaydb.EraseSecretRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bytes secret_id = 1;</code>
+     * @return The secretId.
+     */
+    com.google.protobuf.ByteString getSecretId();
+
+    /**
+     * <code>uint64 version = 2;</code>
+     * @return The version.
+     */
+    long getVersion();
+  }
+  /**
+   * Protobuf type {@code replaydb.EraseSecretRequest}
+   */
+  public static final class EraseSecretRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:replaydb.EraseSecretRequest)
+      EraseSecretRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 37,
+        /* patch= */ 0,
+        /* suffix= */ "",
+        "EraseSecretRequest");
+    }
+    // Use EraseSecretRequest.newBuilder() to construct.
+    private EraseSecretRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private EraseSecretRequest() {
+      secretId_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return replaydb.Replaydb.internal_static_replaydb_EraseSecretRequest_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return replaydb.Replaydb.internal_static_replaydb_EraseSecretRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return replaydb.Replaydb.internal_static_replaydb_EraseSecretRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              replaydb.Replaydb.EraseSecretRequest.class, replaydb.Replaydb.EraseSecretRequest.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int SECRET_ID_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString secretId_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes secret_id = 1;</code>
+     * @return The secretId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getSecretId() {
+      return secretId_;
+    }
+
+    public static final int VERSION_FIELD_NUMBER = 2;
+    private long version_ = 0L;
+    /**
+     * <code>uint64 version = 2;</code>
+     * @return The version.
+     */
+    @java.lang.Override
+    public long getVersion() {
+      return version_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!secretId_.isEmpty()) {
+        output.writeBytes(1, secretId_);
+      }
+      if (version_ != 0L) {
+        output.writeUInt64(2, version_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!secretId_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, secretId_);
+      }
+      if (version_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(2, version_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof replaydb.Replaydb.EraseSecretRequest)) {
+        return super.equals(obj);
+      }
+      replaydb.Replaydb.EraseSecretRequest other = (replaydb.Replaydb.EraseSecretRequest) obj;
+
+      if (!getSecretId()
+          .equals(other.getSecretId())) return false;
+      if (getVersion()
+          != other.getVersion()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + SECRET_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getSecretId().hashCode();
+      hash = (37 * hash) + VERSION_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getVersion());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static replaydb.Replaydb.EraseSecretRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.EraseSecretRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSecretRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.EraseSecretRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSecretRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.EraseSecretRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSecretRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.EraseSecretRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static replaydb.Replaydb.EraseSecretRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static replaydb.Replaydb.EraseSecretRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSecretRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.EraseSecretRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(replaydb.Replaydb.EraseSecretRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code replaydb.EraseSecretRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:replaydb.EraseSecretRequest)
+        replaydb.Replaydb.EraseSecretRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return replaydb.Replaydb.internal_static_replaydb_EraseSecretRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return replaydb.Replaydb.internal_static_replaydb_EraseSecretRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                replaydb.Replaydb.EraseSecretRequest.class, replaydb.Replaydb.EraseSecretRequest.Builder.class);
+      }
+
+      // Construct using replaydb.Replaydb.EraseSecretRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        secretId_ = com.google.protobuf.ByteString.EMPTY;
+        version_ = 0L;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return replaydb.Replaydb.internal_static_replaydb_EraseSecretRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.EraseSecretRequest getDefaultInstanceForType() {
+        return replaydb.Replaydb.EraseSecretRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.EraseSecretRequest build() {
+        replaydb.Replaydb.EraseSecretRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.EraseSecretRequest buildPartial() {
+        replaydb.Replaydb.EraseSecretRequest result = new replaydb.Replaydb.EraseSecretRequest(this);
+        if (bitField0_ != 0) { buildPartial_autosplit_0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial_autosplit_0(replaydb.Replaydb.EraseSecretRequest result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.secretId_ = secretId_;
+          
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.version_ = version_;
+          
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof replaydb.Replaydb.EraseSecretRequest) {
+          return mergeFrom((replaydb.Replaydb.EraseSecretRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(replaydb.Replaydb.EraseSecretRequest other) {
+        if (other == replaydb.Replaydb.EraseSecretRequest.getDefaultInstance()) return this;
+        if (!other.getSecretId().isEmpty()) {
+          setSecretId(other.getSecretId());
+        }
+        if (other.getVersion() != 0L) {
+          setVersion(other.getVersion());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        java.util.Objects.requireNonNull(extensionRegistry);
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                secretId_ = input.readBytes();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 16: {
+                version_ = input.readUInt64();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString secretId_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes secret_id = 1;</code>
+       * @return The secretId.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getSecretId() {
+        return secretId_;
+      }
+      /**
+       * <code>bytes secret_id = 1;</code>
+       * @param value The secretId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSecretId(com.google.protobuf.ByteString value) {
+        java.util.Objects.requireNonNull(value);
+        secretId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes secret_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSecretId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        secretId_ = getDefaultInstance().getSecretId();
+        onChanged();
+        return this;
+      }
+
+      private long version_ ;
+      /**
+       * <code>uint64 version = 2;</code>
+       * @return The version.
+       */
+      @java.lang.Override
+      public long getVersion() {
+        return version_;
+      }
+      /**
+       * <code>uint64 version = 2;</code>
+       * @param value The version to set.
+       * @return This builder for chaining.
+       */
+      public Builder setVersion(long value) {
+
+        version_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint64 version = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearVersion() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        version_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:replaydb.EraseSecretRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:replaydb.EraseSecretRequest)
+    private static final replaydb.Replaydb.EraseSecretRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new replaydb.Replaydb.EraseSecretRequest();
+    }
+
+    public static replaydb.Replaydb.EraseSecretRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<EraseSecretRequest>
+        PARSER = new com.google.protobuf.AbstractParser<EraseSecretRequest>() {
+      @java.lang.Override
+      public EraseSecretRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (java.lang.Exception e) {
+          wrapAndThrowParseException(e, builder);
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<EraseSecretRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<EraseSecretRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public replaydb.Replaydb.EraseSecretRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface EraseSecretResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:replaydb.EraseSecretResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * true = Version existierte und ist jetzt gelöscht; false = unbekannt.
+     * </pre>
+     *
+     * <code>bool erased = 1;</code>
+     * @return The erased.
+     */
+    boolean getErased();
+  }
+  /**
+   * Protobuf type {@code replaydb.EraseSecretResponse}
+   */
+  public static final class EraseSecretResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:replaydb.EraseSecretResponse)
+      EraseSecretResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 37,
+        /* patch= */ 0,
+        /* suffix= */ "",
+        "EraseSecretResponse");
+    }
+    // Use EraseSecretResponse.newBuilder() to construct.
+    private EraseSecretResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private EraseSecretResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return replaydb.Replaydb.internal_static_replaydb_EraseSecretResponse_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return replaydb.Replaydb.internal_static_replaydb_EraseSecretResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return replaydb.Replaydb.internal_static_replaydb_EraseSecretResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              replaydb.Replaydb.EraseSecretResponse.class, replaydb.Replaydb.EraseSecretResponse.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int ERASED_FIELD_NUMBER = 1;
+    private boolean erased_ = false;
+    /**
+     * <pre>
+     * true = Version existierte und ist jetzt gelöscht; false = unbekannt.
+     * </pre>
+     *
+     * <code>bool erased = 1;</code>
+     * @return The erased.
+     */
+    @java.lang.Override
+    public boolean getErased() {
+      return erased_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (erased_ != false) {
+        output.writeBool(1, erased_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (erased_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(1, erased_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof replaydb.Replaydb.EraseSecretResponse)) {
+        return super.equals(obj);
+      }
+      replaydb.Replaydb.EraseSecretResponse other = (replaydb.Replaydb.EraseSecretResponse) obj;
+
+      if (getErased()
+          != other.getErased()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ERASED_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getErased());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static replaydb.Replaydb.EraseSecretResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.EraseSecretResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSecretResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.EraseSecretResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSecretResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.EraseSecretResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSecretResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.EraseSecretResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static replaydb.Replaydb.EraseSecretResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static replaydb.Replaydb.EraseSecretResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSecretResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.EraseSecretResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(replaydb.Replaydb.EraseSecretResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code replaydb.EraseSecretResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:replaydb.EraseSecretResponse)
+        replaydb.Replaydb.EraseSecretResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return replaydb.Replaydb.internal_static_replaydb_EraseSecretResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return replaydb.Replaydb.internal_static_replaydb_EraseSecretResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                replaydb.Replaydb.EraseSecretResponse.class, replaydb.Replaydb.EraseSecretResponse.Builder.class);
+      }
+
+      // Construct using replaydb.Replaydb.EraseSecretResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        erased_ = false;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return replaydb.Replaydb.internal_static_replaydb_EraseSecretResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.EraseSecretResponse getDefaultInstanceForType() {
+        return replaydb.Replaydb.EraseSecretResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.EraseSecretResponse build() {
+        replaydb.Replaydb.EraseSecretResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.EraseSecretResponse buildPartial() {
+        replaydb.Replaydb.EraseSecretResponse result = new replaydb.Replaydb.EraseSecretResponse(this);
+        if (bitField0_ != 0) { buildPartial_autosplit_0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial_autosplit_0(replaydb.Replaydb.EraseSecretResponse result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.erased_ = erased_;
+          
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof replaydb.Replaydb.EraseSecretResponse) {
+          return mergeFrom((replaydb.Replaydb.EraseSecretResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(replaydb.Replaydb.EraseSecretResponse other) {
+        if (other == replaydb.Replaydb.EraseSecretResponse.getDefaultInstance()) return this;
+        if (other.getErased() != false) {
+          setErased(other.getErased());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        java.util.Objects.requireNonNull(extensionRegistry);
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                erased_ = input.readBool();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private boolean erased_ ;
+      /**
+       * <pre>
+       * true = Version existierte und ist jetzt gelöscht; false = unbekannt.
+       * </pre>
+       *
+       * <code>bool erased = 1;</code>
+       * @return The erased.
+       */
+      @java.lang.Override
+      public boolean getErased() {
+        return erased_;
+      }
+      /**
+       * <pre>
+       * true = Version existierte und ist jetzt gelöscht; false = unbekannt.
+       * </pre>
+       *
+       * <code>bool erased = 1;</code>
+       * @param value The erased to set.
+       * @return This builder for chaining.
+       */
+      public Builder setErased(boolean value) {
+
+        erased_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * true = Version existierte und ist jetzt gelöscht; false = unbekannt.
+       * </pre>
+       *
+       * <code>bool erased = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearErased() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        erased_ = false;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:replaydb.EraseSecretResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:replaydb.EraseSecretResponse)
+    private static final replaydb.Replaydb.EraseSecretResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new replaydb.Replaydb.EraseSecretResponse();
+    }
+
+    public static replaydb.Replaydb.EraseSecretResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<EraseSecretResponse>
+        PARSER = new com.google.protobuf.AbstractParser<EraseSecretResponse>() {
+      @java.lang.Override
+      public EraseSecretResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (java.lang.Exception e) {
+          wrapAndThrowParseException(e, builder);
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<EraseSecretResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<EraseSecretResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public replaydb.Replaydb.EraseSecretResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface EraseSubjectRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:replaydb.EraseSubjectRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Subject dessen Schlüssel zerstört wird (Crypto-Shredding).
+     * </pre>
+     *
+     * <code>string subject = 1;</code>
+     * @return The subject.
+     */
+    java.lang.String getSubject();
+    /**
+     * <pre>
+     * Subject dessen Schlüssel zerstört wird (Crypto-Shredding).
+     * </pre>
+     *
+     * <code>string subject = 1;</code>
+     * @return The bytes for subject.
+     */
+    com.google.protobuf.ByteString
+        getSubjectBytes();
+  }
+  /**
+   * Protobuf type {@code replaydb.EraseSubjectRequest}
+   */
+  public static final class EraseSubjectRequest extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:replaydb.EraseSubjectRequest)
+      EraseSubjectRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 37,
+        /* patch= */ 0,
+        /* suffix= */ "",
+        "EraseSubjectRequest");
+    }
+    // Use EraseSubjectRequest.newBuilder() to construct.
+    private EraseSubjectRequest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private EraseSubjectRequest() {
+      subject_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return replaydb.Replaydb.internal_static_replaydb_EraseSubjectRequest_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return replaydb.Replaydb.internal_static_replaydb_EraseSubjectRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return replaydb.Replaydb.internal_static_replaydb_EraseSubjectRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              replaydb.Replaydb.EraseSubjectRequest.class, replaydb.Replaydb.EraseSubjectRequest.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int SUBJECT_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object subject_ = "";
+    /**
+     * <pre>
+     * Subject dessen Schlüssel zerstört wird (Crypto-Shredding).
+     * </pre>
+     *
+     * <code>string subject = 1;</code>
+     * @return The subject.
+     */
+    @java.lang.Override
+    public java.lang.String getSubject() {
+      java.lang.Object ref = subject_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        subject_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Subject dessen Schlüssel zerstört wird (Crypto-Shredding).
+     * </pre>
+     *
+     * <code>string subject = 1;</code>
+     * @return The bytes for subject.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getSubjectBytes() {
+      java.lang.Object ref = subject_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        subject_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(subject_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, subject_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(subject_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, subject_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof replaydb.Replaydb.EraseSubjectRequest)) {
+        return super.equals(obj);
+      }
+      replaydb.Replaydb.EraseSubjectRequest other = (replaydb.Replaydb.EraseSubjectRequest) obj;
+
+      if (!getSubject()
+          .equals(other.getSubject())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + SUBJECT_FIELD_NUMBER;
+      hash = (53 * hash) + getSubject().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static replaydb.Replaydb.EraseSubjectRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.EraseSubjectRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSubjectRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.EraseSubjectRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSubjectRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.EraseSubjectRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSubjectRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.EraseSubjectRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static replaydb.Replaydb.EraseSubjectRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static replaydb.Replaydb.EraseSubjectRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSubjectRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.EraseSubjectRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(replaydb.Replaydb.EraseSubjectRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code replaydb.EraseSubjectRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:replaydb.EraseSubjectRequest)
+        replaydb.Replaydb.EraseSubjectRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return replaydb.Replaydb.internal_static_replaydb_EraseSubjectRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return replaydb.Replaydb.internal_static_replaydb_EraseSubjectRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                replaydb.Replaydb.EraseSubjectRequest.class, replaydb.Replaydb.EraseSubjectRequest.Builder.class);
+      }
+
+      // Construct using replaydb.Replaydb.EraseSubjectRequest.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        subject_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return replaydb.Replaydb.internal_static_replaydb_EraseSubjectRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.EraseSubjectRequest getDefaultInstanceForType() {
+        return replaydb.Replaydb.EraseSubjectRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.EraseSubjectRequest build() {
+        replaydb.Replaydb.EraseSubjectRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.EraseSubjectRequest buildPartial() {
+        replaydb.Replaydb.EraseSubjectRequest result = new replaydb.Replaydb.EraseSubjectRequest(this);
+        if (bitField0_ != 0) { buildPartial_autosplit_0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial_autosplit_0(replaydb.Replaydb.EraseSubjectRequest result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.subject_ = subject_;
+          ;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof replaydb.Replaydb.EraseSubjectRequest) {
+          return mergeFrom((replaydb.Replaydb.EraseSubjectRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(replaydb.Replaydb.EraseSubjectRequest other) {
+        if (other == replaydb.Replaydb.EraseSubjectRequest.getDefaultInstance()) return this;
+        if (!other.getSubject().isEmpty()) {
+          subject_ = other.subject_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        java.util.Objects.requireNonNull(extensionRegistry);
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                subject_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object subject_ = "";
+      /**
+       * <pre>
+       * Subject dessen Schlüssel zerstört wird (Crypto-Shredding).
+       * </pre>
+       *
+       * <code>string subject = 1;</code>
+       * @return The subject.
+       */
+      public java.lang.String getSubject() {
+        java.lang.Object ref = subject_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          subject_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Subject dessen Schlüssel zerstört wird (Crypto-Shredding).
+       * </pre>
+       *
+       * <code>string subject = 1;</code>
+       * @return The bytes for subject.
+       */
+      public com.google.protobuf.ByteString
+          getSubjectBytes() {
+        java.lang.Object ref = subject_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          subject_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Subject dessen Schlüssel zerstört wird (Crypto-Shredding).
+       * </pre>
+       *
+       * <code>string subject = 1;</code>
+       * @param value The subject to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSubject(
+          java.lang.String value) {
+        java.util.Objects.requireNonNull(value);
+        subject_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Subject dessen Schlüssel zerstört wird (Crypto-Shredding).
+       * </pre>
+       *
+       * <code>string subject = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSubject() {
+        subject_ = getDefaultInstance().getSubject();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Subject dessen Schlüssel zerstört wird (Crypto-Shredding).
+       * </pre>
+       *
+       * <code>string subject = 1;</code>
+       * @param value The bytes for subject to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSubjectBytes(
+          com.google.protobuf.ByteString value) {
+        java.util.Objects.requireNonNull(value);
+        checkByteStringIsUtf8(value);
+        subject_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:replaydb.EraseSubjectRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:replaydb.EraseSubjectRequest)
+    private static final replaydb.Replaydb.EraseSubjectRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new replaydb.Replaydb.EraseSubjectRequest();
+    }
+
+    public static replaydb.Replaydb.EraseSubjectRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<EraseSubjectRequest>
+        PARSER = new com.google.protobuf.AbstractParser<EraseSubjectRequest>() {
+      @java.lang.Override
+      public EraseSubjectRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (java.lang.Exception e) {
+          wrapAndThrowParseException(e, builder);
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<EraseSubjectRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<EraseSubjectRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public replaydb.Replaydb.EraseSubjectRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface EraseSubjectResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:replaydb.EraseSubjectResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Anzahl der Secret-Versionen des Subjects, die damit unlesbar werden.
+     * </pre>
+     *
+     * <code>uint64 erased_secrets = 1;</code>
+     * @return The erasedSecrets.
+     */
+    long getErasedSecrets();
+  }
+  /**
+   * Protobuf type {@code replaydb.EraseSubjectResponse}
+   */
+  public static final class EraseSubjectResponse extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:replaydb.EraseSubjectResponse)
+      EraseSubjectResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 37,
+        /* patch= */ 0,
+        /* suffix= */ "",
+        "EraseSubjectResponse");
+    }
+    // Use EraseSubjectResponse.newBuilder() to construct.
+    private EraseSubjectResponse(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private EraseSubjectResponse() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return replaydb.Replaydb.internal_static_replaydb_EraseSubjectResponse_descriptor;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+      return replaydb.Replaydb.internal_static_replaydb_EraseSubjectResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return replaydb.Replaydb.internal_static_replaydb_EraseSubjectResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              replaydb.Replaydb.EraseSubjectResponse.class, replaydb.Replaydb.EraseSubjectResponse.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int ERASED_SECRETS_FIELD_NUMBER = 1;
+    private long erasedSecrets_ = 0L;
+    /**
+     * <pre>
+     * Anzahl der Secret-Versionen des Subjects, die damit unlesbar werden.
+     * </pre>
+     *
+     * <code>uint64 erased_secrets = 1;</code>
+     * @return The erasedSecrets.
+     */
+    @java.lang.Override
+    public long getErasedSecrets() {
+      return erasedSecrets_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (erasedSecrets_ != 0L) {
+        output.writeUInt64(1, erasedSecrets_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+    private int computeSerializedSize_0() {
+      int size = 0;
+      if (erasedSecrets_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(1, erasedSecrets_);
+      }
+      return size;
+    }
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      size += computeSerializedSize_0();
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof replaydb.Replaydb.EraseSubjectResponse)) {
+        return super.equals(obj);
+      }
+      replaydb.Replaydb.EraseSubjectResponse other = (replaydb.Replaydb.EraseSubjectResponse) obj;
+
+      if (getErasedSecrets()
+          != other.getErasedSecrets()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ERASED_SECRETS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getErasedSecrets());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static replaydb.Replaydb.EraseSubjectResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.EraseSubjectResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSubjectResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.EraseSubjectResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSubjectResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static replaydb.Replaydb.EraseSubjectResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSubjectResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.EraseSubjectResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static replaydb.Replaydb.EraseSubjectResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static replaydb.Replaydb.EraseSubjectResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static replaydb.Replaydb.EraseSubjectResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static replaydb.Replaydb.EraseSubjectResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(replaydb.Replaydb.EraseSubjectResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code replaydb.EraseSubjectResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:replaydb.EraseSubjectResponse)
+        replaydb.Replaydb.EraseSubjectResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return replaydb.Replaydb.internal_static_replaydb_EraseSubjectResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return replaydb.Replaydb.internal_static_replaydb_EraseSubjectResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                replaydb.Replaydb.EraseSubjectResponse.class, replaydb.Replaydb.EraseSubjectResponse.Builder.class);
+      }
+
+      // Construct using replaydb.Replaydb.EraseSubjectResponse.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        erasedSecrets_ = 0L;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return replaydb.Replaydb.internal_static_replaydb_EraseSubjectResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.EraseSubjectResponse getDefaultInstanceForType() {
+        return replaydb.Replaydb.EraseSubjectResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.EraseSubjectResponse build() {
+        replaydb.Replaydb.EraseSubjectResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public replaydb.Replaydb.EraseSubjectResponse buildPartial() {
+        replaydb.Replaydb.EraseSubjectResponse result = new replaydb.Replaydb.EraseSubjectResponse(this);
+        if (bitField0_ != 0) { buildPartial_autosplit_0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial_autosplit_0(replaydb.Replaydb.EraseSubjectResponse result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.erasedSecrets_ = erasedSecrets_;
+          
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof replaydb.Replaydb.EraseSubjectResponse) {
+          return mergeFrom((replaydb.Replaydb.EraseSubjectResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(replaydb.Replaydb.EraseSubjectResponse other) {
+        if (other == replaydb.Replaydb.EraseSubjectResponse.getDefaultInstance()) return this;
+        if (other.getErasedSecrets() != 0L) {
+          setErasedSecrets(other.getErasedSecrets());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        java.util.Objects.requireNonNull(extensionRegistry);
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                erasedSecrets_ = input.readUInt64();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private long erasedSecrets_ ;
+      /**
+       * <pre>
+       * Anzahl der Secret-Versionen des Subjects, die damit unlesbar werden.
+       * </pre>
+       *
+       * <code>uint64 erased_secrets = 1;</code>
+       * @return The erasedSecrets.
+       */
+      @java.lang.Override
+      public long getErasedSecrets() {
+        return erasedSecrets_;
+      }
+      /**
+       * <pre>
+       * Anzahl der Secret-Versionen des Subjects, die damit unlesbar werden.
+       * </pre>
+       *
+       * <code>uint64 erased_secrets = 1;</code>
+       * @param value The erasedSecrets to set.
+       * @return This builder for chaining.
+       */
+      public Builder setErasedSecrets(long value) {
+
+        erasedSecrets_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Anzahl der Secret-Versionen des Subjects, die damit unlesbar werden.
+       * </pre>
+       *
+       * <code>uint64 erased_secrets = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearErasedSecrets() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        erasedSecrets_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:replaydb.EraseSubjectResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:replaydb.EraseSubjectResponse)
+    private static final replaydb.Replaydb.EraseSubjectResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new replaydb.Replaydb.EraseSubjectResponse();
+    }
+
+    public static replaydb.Replaydb.EraseSubjectResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<EraseSubjectResponse>
+        PARSER = new com.google.protobuf.AbstractParser<EraseSubjectResponse>() {
+      @java.lang.Override
+      public EraseSubjectResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (java.lang.Exception e) {
+          wrapAndThrowParseException(e, builder);
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<EraseSubjectResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<EraseSubjectResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public replaydb.Replaydb.EraseSubjectResponse getDefaultInstanceForType() {
       return DEFAULT_INSTANCE;
     }
 
@@ -51975,6 +57288,42 @@ com.google.protobuf.ByteString defaultValue) {
      * @return The startSeq.
      */
     long getStartSeq();
+
+    /**
+     * <pre>
+     * Blue/Green (M3.7): läuft gerade ein Hintergrund-Update (Rebuild der
+     * neuen Konfiguration im Schatten-Namensraum)? Der Switch geschieht
+     * automatisch, sobald der Schatten am Log-Head ist.
+     * </pre>
+     *
+     * <code>bool update_in_progress = 12;</code>
+     * @return The updateInProgress.
+     */
+    boolean getUpdateInProgress();
+
+    /**
+     * <pre>
+     * Blue/Green (M3.7): Fehlertext des zuletzt ABGEBROCHENEN
+     * Hintergrund-Updates (Schatten gescheitert — die alte Konfiguration
+     * bleibt aktiv). Leer, wenn kein Update abgebrochen wurde.
+     * </pre>
+     *
+     * <code>string update_error = 13;</code>
+     * @return The updateError.
+     */
+    java.lang.String getUpdateError();
+    /**
+     * <pre>
+     * Blue/Green (M3.7): Fehlertext des zuletzt ABGEBROCHENEN
+     * Hintergrund-Updates (Schatten gescheitert — die alte Konfiguration
+     * bleibt aktiv). Leer, wenn kein Update abgebrochen wurde.
+     * </pre>
+     *
+     * <code>string update_error = 13;</code>
+     * @return The bytes for updateError.
+     */
+    com.google.protobuf.ByteString
+        getUpdateErrorBytes();
   }
   /**
    * <pre>
@@ -52007,6 +57356,7 @@ com.google.protobuf.ByteString defaultValue) {
       status_ = 0;
       wasmSha256_ = "";
       error_ = "";
+      updateError_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor
@@ -52370,6 +57720,74 @@ com.google.protobuf.ByteString defaultValue) {
       return startSeq_;
     }
 
+    public static final int UPDATE_IN_PROGRESS_FIELD_NUMBER = 12;
+    private boolean updateInProgress_ = false;
+    /**
+     * <pre>
+     * Blue/Green (M3.7): läuft gerade ein Hintergrund-Update (Rebuild der
+     * neuen Konfiguration im Schatten-Namensraum)? Der Switch geschieht
+     * automatisch, sobald der Schatten am Log-Head ist.
+     * </pre>
+     *
+     * <code>bool update_in_progress = 12;</code>
+     * @return The updateInProgress.
+     */
+    @java.lang.Override
+    public boolean getUpdateInProgress() {
+      return updateInProgress_;
+    }
+
+    public static final int UPDATE_ERROR_FIELD_NUMBER = 13;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object updateError_ = "";
+    /**
+     * <pre>
+     * Blue/Green (M3.7): Fehlertext des zuletzt ABGEBROCHENEN
+     * Hintergrund-Updates (Schatten gescheitert — die alte Konfiguration
+     * bleibt aktiv). Leer, wenn kein Update abgebrochen wurde.
+     * </pre>
+     *
+     * <code>string update_error = 13;</code>
+     * @return The updateError.
+     */
+    @java.lang.Override
+    public java.lang.String getUpdateError() {
+      java.lang.Object ref = updateError_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        updateError_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Blue/Green (M3.7): Fehlertext des zuletzt ABGEBROCHENEN
+     * Hintergrund-Updates (Schatten gescheitert — die alte Konfiguration
+     * bleibt aktiv). Leer, wenn kein Update abgebrochen wurde.
+     * </pre>
+     *
+     * <code>string update_error = 13;</code>
+     * @return The bytes for updateError.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getUpdateErrorBytes() {
+      java.lang.Object ref = updateError_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        updateError_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -52417,6 +57835,12 @@ com.google.protobuf.ByteString defaultValue) {
       if (startSeq_ != 0L) {
         output.writeUInt64(11, startSeq_);
       }
+      if (updateInProgress_ != false) {
+        output.writeBool(12, updateInProgress_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(updateError_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 13, updateError_);
+      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
@@ -52461,6 +57885,13 @@ com.google.protobuf.ByteString defaultValue) {
       if (startSeq_ != 0L) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(11, startSeq_);
+      }
+      if (updateInProgress_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(12, updateInProgress_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(updateError_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(13, updateError_);
       }
       return size;
     }
@@ -52513,6 +57944,10 @@ com.google.protobuf.ByteString defaultValue) {
           != other.getEventsFailed()) return false;
       if (getStartSeq()
           != other.getStartSeq()) return false;
+      if (getUpdateInProgress()
+          != other.getUpdateInProgress()) return false;
+      if (!getUpdateError()
+          .equals(other.getUpdateError())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -52555,6 +57990,11 @@ com.google.protobuf.ByteString defaultValue) {
       hash = (37 * hash) + START_SEQ_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getStartSeq());
+      hash = (37 * hash) + UPDATE_IN_PROGRESS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getUpdateInProgress());
+      hash = (37 * hash) + UPDATE_ERROR_FIELD_NUMBER;
+      hash = (53 * hash) + getUpdateError().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -52717,6 +58157,8 @@ com.google.protobuf.ByteString defaultValue) {
         eventsProcessed_ = 0L;
         eventsFailed_ = 0L;
         startSeq_ = 0L;
+        updateInProgress_ = false;
+        updateError_ = "";
         return this;
       }
 
@@ -52799,6 +58241,14 @@ com.google.protobuf.ByteString defaultValue) {
           result.startSeq_ = startSeq_;
           
         }
+        if (((from_bitField0_ & 0x00000800) != 0)) {
+          result.updateInProgress_ = updateInProgress_;
+          
+        }
+        if (((from_bitField0_ & 0x00001000) != 0)) {
+          result.updateError_ = updateError_;
+          ;
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -52852,6 +58302,14 @@ com.google.protobuf.ByteString defaultValue) {
         }
         if (other.getStartSeq() != 0L) {
           setStartSeq(other.getStartSeq());
+        }
+        if (other.getUpdateInProgress() != false) {
+          setUpdateInProgress(other.getUpdateInProgress());
+        }
+        if (!other.getUpdateError().isEmpty()) {
+          updateError_ = other.updateError_;
+          bitField0_ |= 0x00001000;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -52930,6 +58388,16 @@ com.google.protobuf.ByteString defaultValue) {
                 bitField0_ |= 0x00000400;
                 break;
               } // case 88
+              case 96: {
+                updateInProgress_ = input.readBool();
+                bitField0_ |= 0x00000800;
+                break;
+              } // case 96
+              case 106: {
+                updateError_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00001000;
+                break;
+              } // case 106
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -53866,6 +59334,158 @@ com.google.protobuf.ByteString defaultValue) {
         return this;
       }
 
+      private boolean updateInProgress_ ;
+      /**
+       * <pre>
+       * Blue/Green (M3.7): läuft gerade ein Hintergrund-Update (Rebuild der
+       * neuen Konfiguration im Schatten-Namensraum)? Der Switch geschieht
+       * automatisch, sobald der Schatten am Log-Head ist.
+       * </pre>
+       *
+       * <code>bool update_in_progress = 12;</code>
+       * @return The updateInProgress.
+       */
+      @java.lang.Override
+      public boolean getUpdateInProgress() {
+        return updateInProgress_;
+      }
+      /**
+       * <pre>
+       * Blue/Green (M3.7): läuft gerade ein Hintergrund-Update (Rebuild der
+       * neuen Konfiguration im Schatten-Namensraum)? Der Switch geschieht
+       * automatisch, sobald der Schatten am Log-Head ist.
+       * </pre>
+       *
+       * <code>bool update_in_progress = 12;</code>
+       * @param value The updateInProgress to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUpdateInProgress(boolean value) {
+
+        updateInProgress_ = value;
+        bitField0_ |= 0x00000800;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Blue/Green (M3.7): läuft gerade ein Hintergrund-Update (Rebuild der
+       * neuen Konfiguration im Schatten-Namensraum)? Der Switch geschieht
+       * automatisch, sobald der Schatten am Log-Head ist.
+       * </pre>
+       *
+       * <code>bool update_in_progress = 12;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUpdateInProgress() {
+        bitField0_ = (bitField0_ & ~0x00000800);
+        updateInProgress_ = false;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object updateError_ = "";
+      /**
+       * <pre>
+       * Blue/Green (M3.7): Fehlertext des zuletzt ABGEBROCHENEN
+       * Hintergrund-Updates (Schatten gescheitert — die alte Konfiguration
+       * bleibt aktiv). Leer, wenn kein Update abgebrochen wurde.
+       * </pre>
+       *
+       * <code>string update_error = 13;</code>
+       * @return The updateError.
+       */
+      public java.lang.String getUpdateError() {
+        java.lang.Object ref = updateError_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          updateError_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Blue/Green (M3.7): Fehlertext des zuletzt ABGEBROCHENEN
+       * Hintergrund-Updates (Schatten gescheitert — die alte Konfiguration
+       * bleibt aktiv). Leer, wenn kein Update abgebrochen wurde.
+       * </pre>
+       *
+       * <code>string update_error = 13;</code>
+       * @return The bytes for updateError.
+       */
+      public com.google.protobuf.ByteString
+          getUpdateErrorBytes() {
+        java.lang.Object ref = updateError_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          updateError_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Blue/Green (M3.7): Fehlertext des zuletzt ABGEBROCHENEN
+       * Hintergrund-Updates (Schatten gescheitert — die alte Konfiguration
+       * bleibt aktiv). Leer, wenn kein Update abgebrochen wurde.
+       * </pre>
+       *
+       * <code>string update_error = 13;</code>
+       * @param value The updateError to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUpdateError(
+          java.lang.String value) {
+        java.util.Objects.requireNonNull(value);
+        updateError_ = value;
+        bitField0_ |= 0x00001000;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Blue/Green (M3.7): Fehlertext des zuletzt ABGEBROCHENEN
+       * Hintergrund-Updates (Schatten gescheitert — die alte Konfiguration
+       * bleibt aktiv). Leer, wenn kein Update abgebrochen wurde.
+       * </pre>
+       *
+       * <code>string update_error = 13;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearUpdateError() {
+        updateError_ = getDefaultInstance().getUpdateError();
+        bitField0_ = (bitField0_ & ~0x00001000);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Blue/Green (M3.7): Fehlertext des zuletzt ABGEBROCHENEN
+       * Hintergrund-Updates (Schatten gescheitert — die alte Konfiguration
+       * bleibt aktiv). Leer, wenn kein Update abgebrochen wurde.
+       * </pre>
+       *
+       * <code>string update_error = 13;</code>
+       * @param value The bytes for updateError to set.
+       * @return This builder for chaining.
+       */
+      public Builder setUpdateErrorBytes(
+          com.google.protobuf.ByteString value) {
+        java.util.Objects.requireNonNull(value);
+        checkByteStringIsUtf8(value);
+        updateError_ = value;
+        bitField0_ |= 0x00001000;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:replaydb.ProjectionInfo)
     }
 
@@ -53955,6 +59575,23 @@ com.google.protobuf.ByteString defaultValue) {
      */
     com.google.protobuf.ByteString
         getKeyBytes();
+
+    /**
+     * <pre>
+     * Read-your-writes (M3.6.7): vor dem Lesen wartet der Server IN-PROCESS
+     * (Watch-Kanal der Projektions-Runtime, kein zusätzlicher Roundtrip),
+     * bis die Projektion diese global_seq BETRACHTET hat (processed &gt;= min_seq,
+     * inklusive gefilterter Events — wie WaitForProjection). 0 = kein Warten
+     * (Default, abwärtskompatibel). Timeout = Server-Default
+     * (ServerConfig.projection_wait_timeout_ms); Ablauf → DeadlineExceeded,
+     * inaktive Projektion → FailedPrecondition, jeweils mit
+     * projection_status-Rich-Detail.
+     * </pre>
+     *
+     * <code>uint64 min_seq = 3;</code>
+     * @return The minSeq.
+     */
+    long getMinSeq();
   }
   /**
    * <pre>
@@ -54099,6 +59736,28 @@ com.google.protobuf.ByteString defaultValue) {
       }
     }
 
+    public static final int MIN_SEQ_FIELD_NUMBER = 3;
+    private long minSeq_ = 0L;
+    /**
+     * <pre>
+     * Read-your-writes (M3.6.7): vor dem Lesen wartet der Server IN-PROCESS
+     * (Watch-Kanal der Projektions-Runtime, kein zusätzlicher Roundtrip),
+     * bis die Projektion diese global_seq BETRACHTET hat (processed &gt;= min_seq,
+     * inklusive gefilterter Events — wie WaitForProjection). 0 = kein Warten
+     * (Default, abwärtskompatibel). Timeout = Server-Default
+     * (ServerConfig.projection_wait_timeout_ms); Ablauf → DeadlineExceeded,
+     * inaktive Projektion → FailedPrecondition, jeweils mit
+     * projection_status-Rich-Detail.
+     * </pre>
+     *
+     * <code>uint64 min_seq = 3;</code>
+     * @return The minSeq.
+     */
+    @java.lang.Override
+    public long getMinSeq() {
+      return minSeq_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -54119,6 +59778,9 @@ com.google.protobuf.ByteString defaultValue) {
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(key_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 2, key_);
       }
+      if (minSeq_ != 0L) {
+        output.writeUInt64(3, minSeq_);
+      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
@@ -54128,6 +59790,10 @@ com.google.protobuf.ByteString defaultValue) {
       }
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(key_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(2, key_);
+      }
+      if (minSeq_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(3, minSeq_);
       }
       return size;
     }
@@ -54157,6 +59823,8 @@ com.google.protobuf.ByteString defaultValue) {
           .equals(other.getProjection())) return false;
       if (!getKey()
           .equals(other.getKey())) return false;
+      if (getMinSeq()
+          != other.getMinSeq()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -54172,6 +59840,9 @@ com.google.protobuf.ByteString defaultValue) {
       hash = (53 * hash) + getProjection().hashCode();
       hash = (37 * hash) + KEY_FIELD_NUMBER;
       hash = (53 * hash) + getKey().hashCode();
+      hash = (37 * hash) + MIN_SEQ_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getMinSeq());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -54309,6 +59980,7 @@ com.google.protobuf.ByteString defaultValue) {
         bitField0_ = 0;
         projection_ = "";
         key_ = "";
+        minSeq_ = 0L;
         return this;
       }
 
@@ -54351,6 +60023,10 @@ com.google.protobuf.ByteString defaultValue) {
           result.key_ = key_;
           ;
         }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.minSeq_ = minSeq_;
+          
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -54375,6 +60051,9 @@ com.google.protobuf.ByteString defaultValue) {
           key_ = other.key_;
           bitField0_ |= 0x00000002;
           onChanged();
+        }
+        if (other.getMinSeq() != 0L) {
+          setMinSeq(other.getMinSeq());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -54410,6 +60089,11 @@ com.google.protobuf.ByteString defaultValue) {
                 bitField0_ |= 0x00000002;
                 break;
               } // case 18
+              case 24: {
+                minSeq_ = input.readUInt64();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -54607,6 +60291,71 @@ com.google.protobuf.ByteString defaultValue) {
         checkByteStringIsUtf8(value);
         key_ = value;
         bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private long minSeq_ ;
+      /**
+       * <pre>
+       * Read-your-writes (M3.6.7): vor dem Lesen wartet der Server IN-PROCESS
+       * (Watch-Kanal der Projektions-Runtime, kein zusätzlicher Roundtrip),
+       * bis die Projektion diese global_seq BETRACHTET hat (processed &gt;= min_seq,
+       * inklusive gefilterter Events — wie WaitForProjection). 0 = kein Warten
+       * (Default, abwärtskompatibel). Timeout = Server-Default
+       * (ServerConfig.projection_wait_timeout_ms); Ablauf → DeadlineExceeded,
+       * inaktive Projektion → FailedPrecondition, jeweils mit
+       * projection_status-Rich-Detail.
+       * </pre>
+       *
+       * <code>uint64 min_seq = 3;</code>
+       * @return The minSeq.
+       */
+      @java.lang.Override
+      public long getMinSeq() {
+        return minSeq_;
+      }
+      /**
+       * <pre>
+       * Read-your-writes (M3.6.7): vor dem Lesen wartet der Server IN-PROCESS
+       * (Watch-Kanal der Projektions-Runtime, kein zusätzlicher Roundtrip),
+       * bis die Projektion diese global_seq BETRACHTET hat (processed &gt;= min_seq,
+       * inklusive gefilterter Events — wie WaitForProjection). 0 = kein Warten
+       * (Default, abwärtskompatibel). Timeout = Server-Default
+       * (ServerConfig.projection_wait_timeout_ms); Ablauf → DeadlineExceeded,
+       * inaktive Projektion → FailedPrecondition, jeweils mit
+       * projection_status-Rich-Detail.
+       * </pre>
+       *
+       * <code>uint64 min_seq = 3;</code>
+       * @param value The minSeq to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMinSeq(long value) {
+
+        minSeq_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Read-your-writes (M3.6.7): vor dem Lesen wartet der Server IN-PROCESS
+       * (Watch-Kanal der Projektions-Runtime, kein zusätzlicher Roundtrip),
+       * bis die Projektion diese global_seq BETRACHTET hat (processed &gt;= min_seq,
+       * inklusive gefilterter Events — wie WaitForProjection). 0 = kein Warten
+       * (Default, abwärtskompatibel). Timeout = Server-Default
+       * (ServerConfig.projection_wait_timeout_ms); Ablauf → DeadlineExceeded,
+       * inaktive Projektion → FailedPrecondition, jeweils mit
+       * projection_status-Rich-Detail.
+       * </pre>
+       *
+       * <code>uint64 min_seq = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMinSeq() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        minSeq_ = 0L;
         onChanged();
         return this;
       }
@@ -55270,6 +61019,19 @@ com.google.protobuf.ByteString defaultValue) {
      * @return The limit.
      */
     int getLimit();
+
+    /**
+     * <pre>
+     * Read-your-writes (M3.6.7): wie GetModelRequest.min_seq — der Server
+     * wartet vor dem Scan in-process auf processed &gt;= min_seq. 0 = kein
+     * Warten (Default). Gilt nur für DIESE Seite; Paging-Folgeanfragen
+     * setzen 0 (die Daten sind nach der ersten Seite ohnehin sichtbar).
+     * </pre>
+     *
+     * <code>uint64 min_seq = 4;</code>
+     * @return The minSeq.
+     */
+    long getMinSeq();
   }
   /**
    * <pre>
@@ -55435,6 +61197,24 @@ com.google.protobuf.ByteString defaultValue) {
       return limit_;
     }
 
+    public static final int MIN_SEQ_FIELD_NUMBER = 4;
+    private long minSeq_ = 0L;
+    /**
+     * <pre>
+     * Read-your-writes (M3.6.7): wie GetModelRequest.min_seq — der Server
+     * wartet vor dem Scan in-process auf processed &gt;= min_seq. 0 = kein
+     * Warten (Default). Gilt nur für DIESE Seite; Paging-Folgeanfragen
+     * setzen 0 (die Daten sind nach der ersten Seite ohnehin sichtbar).
+     * </pre>
+     *
+     * <code>uint64 min_seq = 4;</code>
+     * @return The minSeq.
+     */
+    @java.lang.Override
+    public long getMinSeq() {
+      return minSeq_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -55458,6 +61238,9 @@ com.google.protobuf.ByteString defaultValue) {
       if (limit_ != 0) {
         output.writeUInt32(3, limit_);
       }
+      if (minSeq_ != 0L) {
+        output.writeUInt64(4, minSeq_);
+      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
@@ -55471,6 +61254,10 @@ com.google.protobuf.ByteString defaultValue) {
       if (limit_ != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(3, limit_);
+      }
+      if (minSeq_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(4, minSeq_);
       }
       return size;
     }
@@ -55502,6 +61289,8 @@ com.google.protobuf.ByteString defaultValue) {
           .equals(other.getFromKey())) return false;
       if (getLimit()
           != other.getLimit()) return false;
+      if (getMinSeq()
+          != other.getMinSeq()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -55519,6 +61308,9 @@ com.google.protobuf.ByteString defaultValue) {
       hash = (53 * hash) + getFromKey().hashCode();
       hash = (37 * hash) + LIMIT_FIELD_NUMBER;
       hash = (53 * hash) + getLimit();
+      hash = (37 * hash) + MIN_SEQ_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getMinSeq());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -55658,6 +61450,7 @@ com.google.protobuf.ByteString defaultValue) {
         projection_ = "";
         fromKey_ = "";
         limit_ = 0;
+        minSeq_ = 0L;
         return this;
       }
 
@@ -55704,6 +61497,10 @@ com.google.protobuf.ByteString defaultValue) {
           result.limit_ = limit_;
           
         }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.minSeq_ = minSeq_;
+          
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -55731,6 +61528,9 @@ com.google.protobuf.ByteString defaultValue) {
         }
         if (other.getLimit() != 0) {
           setLimit(other.getLimit());
+        }
+        if (other.getMinSeq() != 0L) {
+          setMinSeq(other.getMinSeq());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -55771,6 +61571,11 @@ com.google.protobuf.ByteString defaultValue) {
                 bitField0_ |= 0x00000004;
                 break;
               } // case 24
+              case 32: {
+                minSeq_ = input.readUInt64();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -56025,6 +61830,59 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder clearLimit() {
         bitField0_ = (bitField0_ & ~0x00000004);
         limit_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private long minSeq_ ;
+      /**
+       * <pre>
+       * Read-your-writes (M3.6.7): wie GetModelRequest.min_seq — der Server
+       * wartet vor dem Scan in-process auf processed &gt;= min_seq. 0 = kein
+       * Warten (Default). Gilt nur für DIESE Seite; Paging-Folgeanfragen
+       * setzen 0 (die Daten sind nach der ersten Seite ohnehin sichtbar).
+       * </pre>
+       *
+       * <code>uint64 min_seq = 4;</code>
+       * @return The minSeq.
+       */
+      @java.lang.Override
+      public long getMinSeq() {
+        return minSeq_;
+      }
+      /**
+       * <pre>
+       * Read-your-writes (M3.6.7): wie GetModelRequest.min_seq — der Server
+       * wartet vor dem Scan in-process auf processed &gt;= min_seq. 0 = kein
+       * Warten (Default). Gilt nur für DIESE Seite; Paging-Folgeanfragen
+       * setzen 0 (die Daten sind nach der ersten Seite ohnehin sichtbar).
+       * </pre>
+       *
+       * <code>uint64 min_seq = 4;</code>
+       * @param value The minSeq to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMinSeq(long value) {
+
+        minSeq_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Read-your-writes (M3.6.7): wie GetModelRequest.min_seq — der Server
+       * wartet vor dem Scan in-process auf processed &gt;= min_seq. 0 = kein
+       * Warten (Default). Gilt nur für DIESE Seite; Paging-Folgeanfragen
+       * setzen 0 (die Daten sind nach der ersten Seite ohnehin sichtbar).
+       * </pre>
+       *
+       * <code>uint64 min_seq = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMinSeq() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        minSeq_ = 0L;
         onChanged();
         return this;
       }
@@ -56813,6 +62671,19 @@ com.google.protobuf.ByteString defaultValue) {
      * @return The limit.
      */
     int getLimit();
+
+    /**
+     * <pre>
+     * Read-your-writes (M3.6.7): wie GetModelRequest.min_seq — der Server
+     * wartet vor der Index-Auflösung in-process auf processed &gt;= min_seq.
+     * 0 = kein Warten (Default). Gilt nur für DIESE Seite (Paging-Folgen
+     * setzen 0).
+     * </pre>
+     *
+     * <code>uint64 min_seq = 6;</code>
+     * @return The minSeq.
+     */
+    long getMinSeq();
   }
   /**
    * <pre>
@@ -57040,6 +62911,24 @@ com.google.protobuf.ByteString defaultValue) {
       return limit_;
     }
 
+    public static final int MIN_SEQ_FIELD_NUMBER = 6;
+    private long minSeq_ = 0L;
+    /**
+     * <pre>
+     * Read-your-writes (M3.6.7): wie GetModelRequest.min_seq — der Server
+     * wartet vor der Index-Auflösung in-process auf processed &gt;= min_seq.
+     * 0 = kein Warten (Default). Gilt nur für DIESE Seite (Paging-Folgen
+     * setzen 0).
+     * </pre>
+     *
+     * <code>uint64 min_seq = 6;</code>
+     * @return The minSeq.
+     */
+    @java.lang.Override
+    public long getMinSeq() {
+      return minSeq_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -57069,6 +62958,9 @@ com.google.protobuf.ByteString defaultValue) {
       if (limit_ != 0) {
         output.writeUInt32(5, limit_);
       }
+      if (minSeq_ != 0L) {
+        output.writeUInt64(6, minSeq_);
+      }
       getUnknownFields().writeTo(output);
     }
     private int computeSerializedSize_0() {
@@ -57089,6 +62981,10 @@ com.google.protobuf.ByteString defaultValue) {
       if (limit_ != 0) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt32Size(5, limit_);
+      }
+      if (minSeq_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(6, minSeq_);
       }
       return size;
     }
@@ -57124,6 +63020,8 @@ com.google.protobuf.ByteString defaultValue) {
           != other.getPrefix()) return false;
       if (getLimit()
           != other.getLimit()) return false;
+      if (getMinSeq()
+          != other.getMinSeq()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -57146,6 +63044,9 @@ com.google.protobuf.ByteString defaultValue) {
           getPrefix());
       hash = (37 * hash) + LIMIT_FIELD_NUMBER;
       hash = (53 * hash) + getLimit();
+      hash = (37 * hash) + MIN_SEQ_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getMinSeq());
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -57290,6 +63191,7 @@ com.google.protobuf.ByteString defaultValue) {
         value_ = "";
         prefix_ = false;
         limit_ = 0;
+        minSeq_ = 0L;
         return this;
       }
 
@@ -57344,6 +63246,10 @@ com.google.protobuf.ByteString defaultValue) {
           result.limit_ = limit_;
           
         }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.minSeq_ = minSeq_;
+          
+        }
         result.bitField0_ |= to_bitField0_;
       }
 
@@ -57379,6 +63285,9 @@ com.google.protobuf.ByteString defaultValue) {
         }
         if (other.getLimit() != 0) {
           setLimit(other.getLimit());
+        }
+        if (other.getMinSeq() != 0L) {
+          setMinSeq(other.getMinSeq());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
@@ -57429,6 +63338,11 @@ com.google.protobuf.ByteString defaultValue) {
                 bitField0_ |= 0x00000010;
                 break;
               } // case 40
+              case 48: {
+                minSeq_ = input.readUInt64();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 48
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -57809,6 +63723,59 @@ com.google.protobuf.ByteString defaultValue) {
       public Builder clearLimit() {
         bitField0_ = (bitField0_ & ~0x00000010);
         limit_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private long minSeq_ ;
+      /**
+       * <pre>
+       * Read-your-writes (M3.6.7): wie GetModelRequest.min_seq — der Server
+       * wartet vor der Index-Auflösung in-process auf processed &gt;= min_seq.
+       * 0 = kein Warten (Default). Gilt nur für DIESE Seite (Paging-Folgen
+       * setzen 0).
+       * </pre>
+       *
+       * <code>uint64 min_seq = 6;</code>
+       * @return The minSeq.
+       */
+      @java.lang.Override
+      public long getMinSeq() {
+        return minSeq_;
+      }
+      /**
+       * <pre>
+       * Read-your-writes (M3.6.7): wie GetModelRequest.min_seq — der Server
+       * wartet vor der Index-Auflösung in-process auf processed &gt;= min_seq.
+       * 0 = kein Warten (Default). Gilt nur für DIESE Seite (Paging-Folgen
+       * setzen 0).
+       * </pre>
+       *
+       * <code>uint64 min_seq = 6;</code>
+       * @param value The minSeq to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMinSeq(long value) {
+
+        minSeq_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Read-your-writes (M3.6.7): wie GetModelRequest.min_seq — der Server
+       * wartet vor der Index-Auflösung in-process auf processed &gt;= min_seq.
+       * 0 = kein Warten (Default). Gilt nur für DIESE Seite (Paging-Folgen
+       * setzen 0).
+       * </pre>
+       *
+       * <code>uint64 min_seq = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMinSeq() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        minSeq_ = 0L;
         onChanged();
         return this;
       }
@@ -73597,10 +79564,55 @@ com.google.protobuf.ByteString defaultValue) {
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_replaydb_BackupErrorDetail_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_replaydb_SecretErrorDetail_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_replaydb_SecretErrorDetail_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_replaydb_ErrorDetail_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_replaydb_ErrorDetail_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_replaydb_PutSecretRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_replaydb_PutSecretRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_replaydb_PutSecretResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_replaydb_PutSecretResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_replaydb_GetSecretRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_replaydb_GetSecretRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_replaydb_GetSecretResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_replaydb_GetSecretResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_replaydb_EraseSecretRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_replaydb_EraseSecretRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_replaydb_EraseSecretResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_replaydb_EraseSecretResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_replaydb_EraseSubjectRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_replaydb_EraseSubjectRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_replaydb_EraseSubjectResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_replaydb_EraseSubjectResponse_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_replaydb_GetStreamInfoRequest_descriptor;
   private static final 
@@ -73946,205 +79958,228 @@ com.google.protobuf.ByteString defaultValue) {
         "eckpoint\030\002 \001(\004\022*\n\006status\030\003 \001(\0162\032.replayd" +
         "b.ProjectionStatus\022\r\n\005error\030\004 \001(\t\"!\n\017Aut" +
         "hErrorDetail\022\016\n\006reason\030\001 \001(\t\"#\n\021BackupEr" +
-        "rorDetail\022\016\n\006reason\030\001 \001(\t\"\331\002\n\013ErrorDetai" +
-        "l\022F\n\026wrong_expected_version\030\001 \001(\0132$.repl" +
-        "aydb.WrongExpectedVersionDetailH\000\022;\n\020uni" +
-        "que_violation\030\003 \001(\0132\037.replaydb.UniqueVio" +
-        "lationDetailH\000\022=\n\021projection_status\030\004 \001(" +
-        "\0132 .replaydb.ProjectionStatusDetailH\000\022/\n" +
-        "\nauth_error\030\005 \001(\0132\031.replaydb.AuthErrorDe" +
-        "tailH\000\0223\n\014backup_error\030\006 \001(\0132\033.replaydb." +
-        "BackupErrorDetailH\000B\010\n\006detailJ\004\010\002\020\003R\020pos" +
-        "ition_expired\"&\n\024GetStreamInfoRequest\022\016\n" +
-        "\006stream\030\001 \001(\t\"\246\001\n\016StreamMetadata\022#\n\005fsyn" +
-        "c\030\001 \001(\0162\024.replaydb.FsyncLevel\022\021\n\tce_stri" +
-        "ct\030\003 \001(\010\022\025\n\runique_fields\030\007 \003(\tJ\004\010\002\020\003J\004\010" +
-        "\004\020\007R\021fsync_periodic_msR\tmax_countR\nmax_a" +
-        "ge_msR\017truncate_before\"\246\001\n\nStreamInfo\022\016\n" +
-        "\006stream\030\001 \001(\t\022\016\n\006exists\030\002 \001(\010\022\024\n\014last_ve" +
-        "rsion\030\003 \001(\004\022\027\n\017last_global_seq\030\004 \001(\004\022*\n\010" +
-        "metadata\030\005 \001(\0132\030.replaydb.StreamMetadata" +
-        "J\004\010\006\020\007R\027first_available_version\"V\n\030SetSt" +
-        "reamMetadataRequest\022\016\n\006stream\030\001 \001(\t\022*\n\010m" +
-        "etadata\030\002 \001(\0132\030.replaydb.StreamMetadata\"" +
-        "\347\001\n\022SubscriptionConfig\022\014\n\004name\030\001 \001(\t\022\021\n\t" +
-        "start_seq\030\002 \001(\004\022#\n\010ack_mode\030\003 \001(\0162\021.repl" +
-        "aydb.AckMode\022,\n\006filter\030\004 \001(\0132\034.replaydb." +
-        "SubscriptionFilter\022)\n\005group\030\005 \001(\0132\025.repl" +
-        "aydb.GroupConfigH\000\210\001\001\022(\n\010delivery\030\006 \001(\0162" +
-        "\026.replaydb.DeliveryModeB\010\n\006_group\"I\n\031Cre" +
-        "ateSubscriptionRequest\022,\n\006config\030\001 \001(\0132\034" +
-        ".replaydb.SubscriptionConfig\"\333\001\n\031UpdateS" +
-        "ubscriptionRequest\022\014\n\004name\030\001 \001(\t\022#\n\010ack_" +
-        "mode\030\002 \001(\0162\021.replaydb.AckMode\022,\n\006filter\030" +
-        "\003 \001(\0132\034.replaydb.SubscriptionFilter\022)\n\005g" +
-        "roup\030\004 \001(\0132\025.replaydb.GroupConfigH\000\210\001\001\022(" +
-        "\n\010delivery\030\005 \001(\0162\026.replaydb.DeliveryMode" +
-        "B\010\n\006_group\";\n\031DeleteSubscriptionRequest\022" +
-        "\014\n\004name\030\001 \001(\tJ\004\010\002\020\003R\ndelete_dlq\"@\n\032Delet" +
-        "eSubscriptionResponse\022\017\n\007deleted\030\001 \001(\010J\004" +
-        "\010\002\020\003R\013dlq_deleted\"*\n\032GetSubscriptionInfo" +
-        "Request\022\014\n\004name\030\001 \001(\t\"\255\002\n\020SubscriptionIn" +
-        "fo\022\014\n\004name\030\001 \001(\t\022\022\n\ncheckpoint\030\002 \001(\004\022\021\n\t" +
-        "start_seq\030\003 \001(\004\022#\n\010ack_mode\030\004 \001(\0162\021.repl" +
-        "aydb.AckMode\022,\n\006filter\030\005 \001(\0132\034.replaydb." +
-        "SubscriptionFilter\022)\n\005group\030\006 \001(\0132\025.repl" +
-        "aydb.GroupConfigH\000\210\001\001\022(\n\010delivery\030\007 \001(\0162" +
-        "\026.replaydb.DeliveryMode\022\016\n\006active\030\010 \001(\010\022" +
-        "\017\n\007members\030\t \001(\r\022\021\n\tdlq_count\030\n \001(\004B\010\n\006_" +
-        "group\":\n\030ResetSubscriptionRequest\022\014\n\004nam" +
-        "e\030\001 \001(\t\022\020\n\010position\030\002 \001(\004\"6\n\030ReplayDeadL" +
-        "ettersRequest\022\014\n\004name\030\001 \001(\t\022\014\n\004seqs\030\002 \003(" +
-        "\004\"7\n\031ResolveDeadLettersRequest\022\014\n\004name\030\001" +
-        " \001(\t\022\014\n\004seqs\030\002 \003(\004\"8\n\024DeadLetterOpRespon" +
-        "se\022\r\n\005count\030\001 \001(\004\022\021\n\tremaining\030\002 \001(\004\"\207\001\n" +
-        "\020ProjectionLimits\022\024\n\014memory_bytes\030\001 \001(\004\022" +
-        "\023\n\013epoch_ticks\030\002 \001(\004\022\030\n\020writes_per_event" +
-        "\030\003 \001(\004\022\025\n\rmax_key_bytes\030\004 \001(\004\022\027\n\017max_val" +
-        "ue_bytes\030\005 \001(\004\"\250\001\n\027CreateProjectionReque" +
-        "st\022\014\n\004name\030\001 \001(\t\022\022\n\nwasm_bytes\030\002 \001(\014\022,\n\006" +
-        "filter\030\003 \001(\0132\034.replaydb.SubscriptionFilt" +
-        "er\022\021\n\tstart_seq\030\004 \001(\004\022*\n\006limits\030\005 \001(\0132\032." +
-        "replaydb.ProjectionLimits\"\311\001\n\027UpdateProj" +
-        "ectionRequest\022\014\n\004name\030\001 \001(\t\022\027\n\nwasm_byte" +
-        "s\030\002 \001(\014H\000\210\001\001\0221\n\006filter\030\003 \001(\0132\034.replaydb." +
-        "SubscriptionFilterH\001\210\001\001\022/\n\006limits\030\004 \001(\0132" +
-        "\032.replaydb.ProjectionLimitsH\002\210\001\001B\r\n\013_was" +
-        "m_bytesB\t\n\007_filterB\t\n\007_limits\"\'\n\027DeleteP" +
-        "rojectionRequest\022\014\n\004name\030\001 \001(\t\"+\n\030Delete" +
-        "ProjectionResponse\022\017\n\007deleted\030\001 \001(\010\"&\n\026S" +
-        "tartProjectionRequest\022\014\n\004name\030\001 \001(\t\"%\n\025S" +
-        "topProjectionRequest\022\014\n\004name\030\001 \001(\t\"6\n\026Re" +
-        "setProjectionRequest\022\014\n\004name\030\001 \001(\t\022\016\n\006to" +
-        "_seq\030\002 \001(\004\"(\n\030GetProjectionInfoRequest\022\014" +
-        "\n\004name\030\001 \001(\t\"\255\002\n\016ProjectionInfo\022\014\n\004name\030" +
-        "\001 \001(\t\022*\n\006status\030\002 \001(\0162\032.replaydb.Project" +
-        "ionStatus\022\022\n\ncheckpoint\030\003 \001(\004\022\013\n\003lag\030\004 \001" +
-        "(\004\022\023\n\013wasm_sha256\030\005 \001(\t\022,\n\006filter\030\006 \001(\0132" +
-        "\034.replaydb.SubscriptionFilter\022*\n\006limits\030" +
-        "\007 \001(\0132\032.replaydb.ProjectionLimits\022\r\n\005err" +
-        "or\030\010 \001(\t\022\030\n\020events_processed\030\t \001(\004\022\025\n\rev" +
-        "ents_failed\030\n \001(\004\022\021\n\tstart_seq\030\013 \001(\004\"2\n\017" +
-        "GetModelRequest\022\022\n\nprojection\030\001 \001(\t\022\013\n\003k" +
-        "ey\030\002 \001(\t\"0\n\020GetModelResponse\022\r\n\005found\030\001 " +
-        "\001(\010\022\r\n\005value\030\002 \001(\014\"H\n\021ScanModelsRequest\022" +
-        "\022\n\nprojection\030\001 \001(\t\022\020\n\010from_key\030\002 \001(\t\022\r\n" +
-        "\005limit\030\003 \001(\r\"(\n\nModelEntry\022\013\n\003key\030\001 \001(\t\022" +
-        "\r\n\005value\030\002 \001(\014\"d\n\021IndexQueryRequest\022\022\n\np" +
-        "rojection\030\001 \001(\t\022\r\n\005index\030\002 \001(\t\022\r\n\005value\030" +
-        "\003 \001(\t\022\016\n\006prefix\030\004 \001(\010\022\r\n\005limit\030\005 \001(\r\"I\n\030" +
-        "WaitForProjectionRequest\022\014\n\004name\030\001 \001(\t\022\013" +
-        "\n\003seq\030\002 \001(\004\022\022\n\ntimeout_ms\030\003 \001(\004\"/\n\031WaitF" +
-        "orProjectionResponse\022\022\n\ncheckpoint\030\001 \001(\004" +
-        "\"F\n\022SetSnapshotRequest\022\016\n\006stream\030\001 \001(\t\022\017" +
-        "\n\007version\030\002 \001(\004\022\017\n\007payload\030\003 \001(\014\"6\n\023SetS" +
-        "napshotResponse\022\016\n\006stream\030\001 \001(\t\022\017\n\007versi" +
-        "on\030\002 \001(\004\"$\n\022GetSnapshotRequest\022\016\n\006stream" +
-        "\030\001 \001(\t\"n\n\014SnapshotInfo\022\016\n\006stream\030\001 \001(\t\022\r" +
-        "\n\005found\030\002 \001(\010\022\017\n\007version\030\003 \001(\004\022\017\n\007payloa" +
-        "d\030\004 \001(\014J\004\010\005\020\006R\027first_available_version\"\'" +
-        "\n\025DeleteSnapshotRequest\022\016\n\006stream\030\001 \001(\t\"" +
-        ")\n\026DeleteSnapshotResponse\022\017\n\007deleted\030\001 \001" +
-        "(\010\"\024\n\022ServerStatsRequest\"\307\002\n\023ServerStats" +
-        "Response\022\027\n\017last_global_seq\030\001 \001(\004\022\030\n\020ind" +
-        "ex_high_water\030\003 \001(\004\022\021\n\tindex_lag\030\004 \001(\004\022\026" +
-        "\n\016memtable_bytes\030\005 \001(\004\022\023\n\013tail_events\030\006 " +
-        "\001(\004\022\021\n\tlog_bytes\030\007 \001(\004\022\024\n\014log_segments\030\010" +
-        " \001(\004\022\022\n\nindex_runs\030\t \001(\004\022\023\n\013index_bytes\030" +
-        "\n \001(\004\022\034\n\024subscriptions_active\030\013 \001(\004\022\032\n\022p" +
-        "rojections_active\030\014 \001(\004\022\026\n\016uptime_second" +
-        "s\030\r \001(\004J\004\010\002\020\003R\023earliest_global_seq\"@\n\022Li" +
-        "stStreamsRequest\022\016\n\006prefix\030\001 \001(\t\022\r\n\005afte" +
-        "r\030\002 \001(\t\022\013\n\003max\030\003 \001(\r\"<\n\023ListStreamsRespo" +
-        "nse\022%\n\007streams\030\001 \003(\0132\024.replaydb.StreamIn" +
-        "fo\"\017\n\rBackupRequest\"i\n\rBackupMessage\022(\n\006" +
-        "header\030\001 \001(\0132\026.replaydb.BackupHeaderH\000\022&" +
-        "\n\005chunk\030\002 \001(\0132\025.replaydb.BackupChunkH\000B\006" +
-        "\n\004kind\"\261\001\n\014BackupHeader\022\026\n\016format_versio" +
-        "n\030\001 \001(\r\022\026\n\016engine_version\030\002 \001(\t\022\027\n\017next_" +
-        "global_seq\030\003 \001(\004\022\030\n\020last_indexed_seq\030\005 \001" +
-        "(\004\022#\n\005files\030\006 \003(\0132\024.replaydb.BackupFileJ" +
-        "\004\010\004\020\005R\023earliest_global_seq\"8\n\nBackupFile" +
-        "\022\014\n\004path\030\001 \001(\t\022\014\n\004size\030\002 \001(\004\022\016\n\006sha256\030\003" +
-        " \001(\014\")\n\013BackupChunk\022\014\n\004path\030\001 \001(\t\022\014\n\004dat" +
-        "a\030\002 \001(\014\"i\n\016RestoreMessage\022\'\n\005start\030\001 \001(\013" +
-        "2\026.replaydb.RestoreStartH\000\022&\n\005chunk\030\002 \001(" +
-        "\0132\025.replaydb.BackupChunkH\000B\006\n\004kind\"J\n\014Re" +
-        "storeStart\022\022\n\ntarget_dir\030\001 \001(\t\022&\n\006header" +
-        "\030\002 \001(\0132\026.replaydb.BackupHeader\"k\n\017Restor" +
-        "eResponse\022\027\n\017next_global_seq\030\001 \001(\004\022\030\n\020la" +
-        "st_indexed_seq\030\003 \001(\004\022\n\n\002ok\030\004 \001(\010J\004\010\002\020\003R\023" +
-        "earliest_global_seq*8\n\023ExpectedVersionKi" +
-        "nd\022\007\n\003ANY\020\000\022\r\n\tNO_STREAM\020\001\022\t\n\005EXACT\020\002*,\n" +
-        "\rReadDirection\022\014\n\010FORWARDS\020\000\022\r\n\tBACKWARD" +
-        "S\020\001*!\n\007AckMode\022\010\n\004AUTO\020\000\022\014\n\010EXPLICIT\020\001*!" +
-        "\n\nNackAction\022\t\n\005RETRY\020\000\022\010\n\004PARK\020\001*2\n\020Dis" +
-        "patchStrategy\022\r\n\tBY_STREAM\020\000\022\017\n\013ROUND_RO" +
-        "BIN\020\001*2\n\014DeliveryMode\022\007\n\003RAW\020\000\022\013\n\007CE_JSO" +
-        "N\020\001\022\014\n\010CE_PROTO\020\002*/\n\nFsyncLevel\022\n\n\006ALWAY" +
-        "S\020\000\"\004\010\001\020\002*\010PERIODIC*\005NEVER*8\n\020Projection" +
-        "Status\022\013\n\007RUNNING\020\000\022\013\n\007STOPPED\020\001\022\n\n\006FAIL" +
-        "ED\020\0022\361\022\n\010ReplayDB\022;\n\006Append\022\027.replaydb.A" +
-        "ppendRequest\032\030.replaydb.AppendResponse\022A" +
-        "\n\nReadStream\022\033.replaydb.ReadStreamReques" +
-        "t\032\024.replaydb.ReadResult0\001\022;\n\007ReadAll\022\030.r" +
-        "eplaydb.ReadAllRequest\032\024.replaydb.ReadRe" +
-        "sult0\001\022A\n\tSubscribe\022\032.replaydb.Subscribe" +
-        "Request\032\024.replaydb.SubMessage(\0010\001\022E\n\rGet" +
-        "StreamInfo\022\036.replaydb.GetStreamInfoReque" +
-        "st\032\024.replaydb.StreamInfo\022M\n\021SetStreamMet" +
-        "adata\022\".replaydb.SetStreamMetadataReques" +
-        "t\032\024.replaydb.StreamInfo\022U\n\022CreateSubscri" +
-        "ption\022#.replaydb.CreateSubscriptionReque" +
-        "st\032\032.replaydb.SubscriptionInfo\022U\n\022Update" +
-        "Subscription\022#.replaydb.UpdateSubscripti" +
-        "onRequest\032\032.replaydb.SubscriptionInfo\022_\n" +
-        "\022DeleteSubscription\022#.replaydb.DeleteSub" +
-        "scriptionRequest\032$.replaydb.DeleteSubscr" +
-        "iptionResponse\022W\n\023GetSubscriptionInfo\022$." +
-        "replaydb.GetSubscriptionInfoRequest\032\032.re" +
-        "playdb.SubscriptionInfo\022S\n\021ResetSubscrip" +
-        "tion\022\".replaydb.ResetSubscriptionRequest" +
-        "\032\032.replaydb.SubscriptionInfo\022W\n\021ReplayDe" +
-        "adLetters\022\".replaydb.ReplayDeadLettersRe" +
-        "quest\032\036.replaydb.DeadLetterOpResponse\022Y\n" +
-        "\022ResolveDeadLetters\022#.replaydb.ResolveDe" +
-        "adLettersRequest\032\036.replaydb.DeadLetterOp" +
-        "Response\022O\n\020CreateProjection\022!.replaydb." +
-        "CreateProjectionRequest\032\030.replaydb.Proje" +
-        "ctionInfo\022O\n\020UpdateProjection\022!.replaydb" +
-        ".UpdateProjectionRequest\032\030.replaydb.Proj" +
-        "ectionInfo\022Y\n\020DeleteProjection\022!.replayd" +
-        "b.DeleteProjectionRequest\032\".replaydb.Del" +
-        "eteProjectionResponse\022M\n\017StartProjection" +
-        "\022 .replaydb.StartProjectionRequest\032\030.rep" +
-        "laydb.ProjectionInfo\022K\n\016StopProjection\022\037" +
-        ".replaydb.StopProjectionRequest\032\030.replay" +
-        "db.ProjectionInfo\022M\n\017ResetProjection\022 .r" +
-        "eplaydb.ResetProjectionRequest\032\030.replayd" +
-        "b.ProjectionInfo\022Q\n\021GetProjectionInfo\022\"." +
-        "replaydb.GetProjectionInfoRequest\032\030.repl" +
-        "aydb.ProjectionInfo\022A\n\010GetModel\022\031.replay" +
-        "db.GetModelRequest\032\032.replaydb.GetModelRe" +
-        "sponse\022A\n\nScanModels\022\033.replaydb.ScanMode" +
-        "lsRequest\032\024.replaydb.ModelEntry0\001\022A\n\nInd" +
-        "exQuery\022\033.replaydb.IndexQueryRequest\032\024.r" +
-        "eplaydb.ModelEntry0\001\022\\\n\021WaitForProjectio" +
-        "n\022\".replaydb.WaitForProjectionRequest\032#." +
-        "replaydb.WaitForProjectionResponse\022J\n\013Se" +
-        "tSnapshot\022\034.replaydb.SetSnapshotRequest\032" +
-        "\035.replaydb.SetSnapshotResponse\022C\n\013GetSna" +
-        "pshot\022\034.replaydb.GetSnapshotRequest\032\026.re" +
-        "playdb.SnapshotInfo\022S\n\016DeleteSnapshot\022\037." +
-        "replaydb.DeleteSnapshotRequest\032 .replayd" +
-        "b.DeleteSnapshotResponse\022J\n\013ServerStats\022" +
-        "\034.replaydb.ServerStatsRequest\032\035.replaydb" +
-        ".ServerStatsResponse\022J\n\013ListStreams\022\034.re" +
-        "playdb.ListStreamsRequest\032\035.replaydb.Lis" +
-        "tStreamsResponse\022<\n\006Backup\022\027.replaydb.Ba" +
-        "ckupRequest\032\027.replaydb.BackupMessage0\001\022@" +
-        "\n\007Restore\022\030.replaydb.RestoreMessage\032\031.re" +
-        "playdb.RestoreResponse(\001b\006proto3"
+        "rorDetail\022\016\n\006reason\030\001 \001(\t\"#\n\021SecretError" +
+        "Detail\022\016\n\006reason\030\001 \001(\t\"\216\003\n\013ErrorDetail\022F" +
+        "\n\026wrong_expected_version\030\001 \001(\0132$.replayd" +
+        "b.WrongExpectedVersionDetailH\000\022;\n\020unique" +
+        "_violation\030\003 \001(\0132\037.replaydb.UniqueViolat" +
+        "ionDetailH\000\022=\n\021projection_status\030\004 \001(\0132 " +
+        ".replaydb.ProjectionStatusDetailH\000\022/\n\nau" +
+        "th_error\030\005 \001(\0132\031.replaydb.AuthErrorDetai" +
+        "lH\000\0223\n\014backup_error\030\006 \001(\0132\033.replaydb.Bac" +
+        "kupErrorDetailH\000\0223\n\014secret_error\030\007 \001(\0132\033" +
+        ".replaydb.SecretErrorDetailH\000B\010\n\006detailJ" +
+        "\004\010\002\020\003R\020position_expired\"E\n\020PutSecretRequ" +
+        "est\022\017\n\007subject\030\001 \001(\t\022\r\n\005value\030\002 \001(\014\022\021\n\ts" +
+        "ecret_id\030\003 \001(\014\"7\n\021PutSecretResponse\022\021\n\ts" +
+        "ecret_id\030\001 \001(\014\022\017\n\007version\030\002 \001(\004\"6\n\020GetSe" +
+        "cretRequest\022\021\n\tsecret_id\030\001 \001(\014\022\017\n\007versio" +
+        "n\030\002 \001(\004\"3\n\021GetSecretResponse\022\r\n\005value\030\001 " +
+        "\001(\014\022\017\n\007subject\030\002 \001(\t\"8\n\022EraseSecretReque" +
+        "st\022\021\n\tsecret_id\030\001 \001(\014\022\017\n\007version\030\002 \001(\004\"%" +
+        "\n\023EraseSecretResponse\022\016\n\006erased\030\001 \001(\010\"&\n" +
+        "\023EraseSubjectRequest\022\017\n\007subject\030\001 \001(\t\".\n" +
+        "\024EraseSubjectResponse\022\026\n\016erased_secrets\030" +
+        "\001 \001(\004\"&\n\024GetStreamInfoRequest\022\016\n\006stream\030" +
+        "\001 \001(\t\"\246\001\n\016StreamMetadata\022#\n\005fsync\030\001 \001(\0162" +
+        "\024.replaydb.FsyncLevel\022\021\n\tce_strict\030\003 \001(\010" +
+        "\022\025\n\runique_fields\030\007 \003(\tJ\004\010\002\020\003J\004\010\004\020\007R\021fsy" +
+        "nc_periodic_msR\tmax_countR\nmax_age_msR\017t" +
+        "runcate_before\"\246\001\n\nStreamInfo\022\016\n\006stream\030" +
+        "\001 \001(\t\022\016\n\006exists\030\002 \001(\010\022\024\n\014last_version\030\003 " +
+        "\001(\004\022\027\n\017last_global_seq\030\004 \001(\004\022*\n\010metadata" +
+        "\030\005 \001(\0132\030.replaydb.StreamMetadataJ\004\010\006\020\007R\027" +
+        "first_available_version\"V\n\030SetStreamMeta" +
+        "dataRequest\022\016\n\006stream\030\001 \001(\t\022*\n\010metadata\030" +
+        "\002 \001(\0132\030.replaydb.StreamMetadata\"\347\001\n\022Subs" +
+        "criptionConfig\022\014\n\004name\030\001 \001(\t\022\021\n\tstart_se" +
+        "q\030\002 \001(\004\022#\n\010ack_mode\030\003 \001(\0162\021.replaydb.Ack" +
+        "Mode\022,\n\006filter\030\004 \001(\0132\034.replaydb.Subscrip" +
+        "tionFilter\022)\n\005group\030\005 \001(\0132\025.replaydb.Gro" +
+        "upConfigH\000\210\001\001\022(\n\010delivery\030\006 \001(\0162\026.replay" +
+        "db.DeliveryModeB\010\n\006_group\"I\n\031CreateSubsc" +
+        "riptionRequest\022,\n\006config\030\001 \001(\0132\034.replayd" +
+        "b.SubscriptionConfig\"\333\001\n\031UpdateSubscript" +
+        "ionRequest\022\014\n\004name\030\001 \001(\t\022#\n\010ack_mode\030\002 \001" +
+        "(\0162\021.replaydb.AckMode\022,\n\006filter\030\003 \001(\0132\034." +
+        "replaydb.SubscriptionFilter\022)\n\005group\030\004 \001" +
+        "(\0132\025.replaydb.GroupConfigH\000\210\001\001\022(\n\010delive" +
+        "ry\030\005 \001(\0162\026.replaydb.DeliveryModeB\010\n\006_gro" +
+        "up\";\n\031DeleteSubscriptionRequest\022\014\n\004name\030" +
+        "\001 \001(\tJ\004\010\002\020\003R\ndelete_dlq\"@\n\032DeleteSubscri" +
+        "ptionResponse\022\017\n\007deleted\030\001 \001(\010J\004\010\002\020\003R\013dl" +
+        "q_deleted\"*\n\032GetSubscriptionInfoRequest\022" +
+        "\014\n\004name\030\001 \001(\t\"\255\002\n\020SubscriptionInfo\022\014\n\004na" +
+        "me\030\001 \001(\t\022\022\n\ncheckpoint\030\002 \001(\004\022\021\n\tstart_se" +
+        "q\030\003 \001(\004\022#\n\010ack_mode\030\004 \001(\0162\021.replaydb.Ack" +
+        "Mode\022,\n\006filter\030\005 \001(\0132\034.replaydb.Subscrip" +
+        "tionFilter\022)\n\005group\030\006 \001(\0132\025.replaydb.Gro" +
+        "upConfigH\000\210\001\001\022(\n\010delivery\030\007 \001(\0162\026.replay" +
+        "db.DeliveryMode\022\016\n\006active\030\010 \001(\010\022\017\n\007membe" +
+        "rs\030\t \001(\r\022\021\n\tdlq_count\030\n \001(\004B\010\n\006_group\":\n" +
+        "\030ResetSubscriptionRequest\022\014\n\004name\030\001 \001(\t\022" +
+        "\020\n\010position\030\002 \001(\004\"6\n\030ReplayDeadLettersRe" +
+        "quest\022\014\n\004name\030\001 \001(\t\022\014\n\004seqs\030\002 \003(\004\"7\n\031Res" +
+        "olveDeadLettersRequest\022\014\n\004name\030\001 \001(\t\022\014\n\004" +
+        "seqs\030\002 \003(\004\"8\n\024DeadLetterOpResponse\022\r\n\005co" +
+        "unt\030\001 \001(\004\022\021\n\tremaining\030\002 \001(\004\"\207\001\n\020Project" +
+        "ionLimits\022\024\n\014memory_bytes\030\001 \001(\004\022\023\n\013epoch" +
+        "_ticks\030\002 \001(\004\022\030\n\020writes_per_event\030\003 \001(\004\022\025" +
+        "\n\rmax_key_bytes\030\004 \001(\004\022\027\n\017max_value_bytes" +
+        "\030\005 \001(\004\"\250\001\n\027CreateProjectionRequest\022\014\n\004na" +
+        "me\030\001 \001(\t\022\022\n\nwasm_bytes\030\002 \001(\014\022,\n\006filter\030\003" +
+        " \001(\0132\034.replaydb.SubscriptionFilter\022\021\n\tst" +
+        "art_seq\030\004 \001(\004\022*\n\006limits\030\005 \001(\0132\032.replaydb" +
+        ".ProjectionLimits\"\311\001\n\027UpdateProjectionRe" +
+        "quest\022\014\n\004name\030\001 \001(\t\022\027\n\nwasm_bytes\030\002 \001(\014H" +
+        "\000\210\001\001\0221\n\006filter\030\003 \001(\0132\034.replaydb.Subscrip" +
+        "tionFilterH\001\210\001\001\022/\n\006limits\030\004 \001(\0132\032.replay" +
+        "db.ProjectionLimitsH\002\210\001\001B\r\n\013_wasm_bytesB" +
+        "\t\n\007_filterB\t\n\007_limits\"\'\n\027DeleteProjectio" +
+        "nRequest\022\014\n\004name\030\001 \001(\t\"+\n\030DeleteProjecti" +
+        "onResponse\022\017\n\007deleted\030\001 \001(\010\"&\n\026StartProj" +
+        "ectionRequest\022\014\n\004name\030\001 \001(\t\"%\n\025StopProje" +
+        "ctionRequest\022\014\n\004name\030\001 \001(\t\"6\n\026ResetProje" +
+        "ctionRequest\022\014\n\004name\030\001 \001(\t\022\016\n\006to_seq\030\002 \001" +
+        "(\004\"(\n\030GetProjectionInfoRequest\022\014\n\004name\030\001" +
+        " \001(\t\"\337\002\n\016ProjectionInfo\022\014\n\004name\030\001 \001(\t\022*\n" +
+        "\006status\030\002 \001(\0162\032.replaydb.ProjectionStatu" +
+        "s\022\022\n\ncheckpoint\030\003 \001(\004\022\013\n\003lag\030\004 \001(\004\022\023\n\013wa" +
+        "sm_sha256\030\005 \001(\t\022,\n\006filter\030\006 \001(\0132\034.replay" +
+        "db.SubscriptionFilter\022*\n\006limits\030\007 \001(\0132\032." +
+        "replaydb.ProjectionLimits\022\r\n\005error\030\010 \001(\t" +
+        "\022\030\n\020events_processed\030\t \001(\004\022\025\n\revents_fai" +
+        "led\030\n \001(\004\022\021\n\tstart_seq\030\013 \001(\004\022\032\n\022update_i" +
+        "n_progress\030\014 \001(\010\022\024\n\014update_error\030\r \001(\t\"C" +
+        "\n\017GetModelRequest\022\022\n\nprojection\030\001 \001(\t\022\013\n" +
+        "\003key\030\002 \001(\t\022\017\n\007min_seq\030\003 \001(\004\"0\n\020GetModelR" +
+        "esponse\022\r\n\005found\030\001 \001(\010\022\r\n\005value\030\002 \001(\014\"Y\n" +
+        "\021ScanModelsRequest\022\022\n\nprojection\030\001 \001(\t\022\020" +
+        "\n\010from_key\030\002 \001(\t\022\r\n\005limit\030\003 \001(\r\022\017\n\007min_s" +
+        "eq\030\004 \001(\004\"(\n\nModelEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005v" +
+        "alue\030\002 \001(\014\"u\n\021IndexQueryRequest\022\022\n\nproje" +
+        "ction\030\001 \001(\t\022\r\n\005index\030\002 \001(\t\022\r\n\005value\030\003 \001(" +
+        "\t\022\016\n\006prefix\030\004 \001(\010\022\r\n\005limit\030\005 \001(\r\022\017\n\007min_" +
+        "seq\030\006 \001(\004\"I\n\030WaitForProjectionRequest\022\014\n" +
+        "\004name\030\001 \001(\t\022\013\n\003seq\030\002 \001(\004\022\022\n\ntimeout_ms\030\003" +
+        " \001(\004\"/\n\031WaitForProjectionResponse\022\022\n\nche" +
+        "ckpoint\030\001 \001(\004\"F\n\022SetSnapshotRequest\022\016\n\006s" +
+        "tream\030\001 \001(\t\022\017\n\007version\030\002 \001(\004\022\017\n\007payload\030" +
+        "\003 \001(\014\"6\n\023SetSnapshotResponse\022\016\n\006stream\030\001" +
+        " \001(\t\022\017\n\007version\030\002 \001(\004\"$\n\022GetSnapshotRequ" +
+        "est\022\016\n\006stream\030\001 \001(\t\"n\n\014SnapshotInfo\022\016\n\006s" +
+        "tream\030\001 \001(\t\022\r\n\005found\030\002 \001(\010\022\017\n\007version\030\003 " +
+        "\001(\004\022\017\n\007payload\030\004 \001(\014J\004\010\005\020\006R\027first_availa" +
+        "ble_version\"\'\n\025DeleteSnapshotRequest\022\016\n\006" +
+        "stream\030\001 \001(\t\")\n\026DeleteSnapshotResponse\022\017" +
+        "\n\007deleted\030\001 \001(\010\"\024\n\022ServerStatsRequest\"\307\002" +
+        "\n\023ServerStatsResponse\022\027\n\017last_global_seq" +
+        "\030\001 \001(\004\022\030\n\020index_high_water\030\003 \001(\004\022\021\n\tinde" +
+        "x_lag\030\004 \001(\004\022\026\n\016memtable_bytes\030\005 \001(\004\022\023\n\013t" +
+        "ail_events\030\006 \001(\004\022\021\n\tlog_bytes\030\007 \001(\004\022\024\n\014l" +
+        "og_segments\030\010 \001(\004\022\022\n\nindex_runs\030\t \001(\004\022\023\n" +
+        "\013index_bytes\030\n \001(\004\022\034\n\024subscriptions_acti" +
+        "ve\030\013 \001(\004\022\032\n\022projections_active\030\014 \001(\004\022\026\n\016" +
+        "uptime_seconds\030\r \001(\004J\004\010\002\020\003R\023earliest_glo" +
+        "bal_seq\"@\n\022ListStreamsRequest\022\016\n\006prefix\030" +
+        "\001 \001(\t\022\r\n\005after\030\002 \001(\t\022\013\n\003max\030\003 \001(\r\"<\n\023Lis" +
+        "tStreamsResponse\022%\n\007streams\030\001 \003(\0132\024.repl" +
+        "aydb.StreamInfo\"\017\n\rBackupRequest\"i\n\rBack" +
+        "upMessage\022(\n\006header\030\001 \001(\0132\026.replaydb.Bac" +
+        "kupHeaderH\000\022&\n\005chunk\030\002 \001(\0132\025.replaydb.Ba" +
+        "ckupChunkH\000B\006\n\004kind\"\261\001\n\014BackupHeader\022\026\n\016" +
+        "format_version\030\001 \001(\r\022\026\n\016engine_version\030\002" +
+        " \001(\t\022\027\n\017next_global_seq\030\003 \001(\004\022\030\n\020last_in" +
+        "dexed_seq\030\005 \001(\004\022#\n\005files\030\006 \003(\0132\024.replayd" +
+        "b.BackupFileJ\004\010\004\020\005R\023earliest_global_seq\"" +
+        "8\n\nBackupFile\022\014\n\004path\030\001 \001(\t\022\014\n\004size\030\002 \001(" +
+        "\004\022\016\n\006sha256\030\003 \001(\014\")\n\013BackupChunk\022\014\n\004path" +
+        "\030\001 \001(\t\022\014\n\004data\030\002 \001(\014\"i\n\016RestoreMessage\022\'" +
+        "\n\005start\030\001 \001(\0132\026.replaydb.RestoreStartH\000\022" +
+        "&\n\005chunk\030\002 \001(\0132\025.replaydb.BackupChunkH\000B" +
+        "\006\n\004kind\"J\n\014RestoreStart\022\022\n\ntarget_dir\030\001 " +
+        "\001(\t\022&\n\006header\030\002 \001(\0132\026.replaydb.BackupHea" +
+        "der\"k\n\017RestoreResponse\022\027\n\017next_global_se" +
+        "q\030\001 \001(\004\022\030\n\020last_indexed_seq\030\003 \001(\004\022\n\n\002ok\030" +
+        "\004 \001(\010J\004\010\002\020\003R\023earliest_global_seq*8\n\023Expe" +
+        "ctedVersionKind\022\007\n\003ANY\020\000\022\r\n\tNO_STREAM\020\001\022" +
+        "\t\n\005EXACT\020\002*,\n\rReadDirection\022\014\n\010FORWARDS\020" +
+        "\000\022\r\n\tBACKWARDS\020\001*!\n\007AckMode\022\010\n\004AUTO\020\000\022\014\n" +
+        "\010EXPLICIT\020\001*!\n\nNackAction\022\t\n\005RETRY\020\000\022\010\n\004" +
+        "PARK\020\001*2\n\020DispatchStrategy\022\r\n\tBY_STREAM\020" +
+        "\000\022\017\n\013ROUND_ROBIN\020\001*2\n\014DeliveryMode\022\007\n\003RA" +
+        "W\020\000\022\013\n\007CE_JSON\020\001\022\014\n\010CE_PROTO\020\002*/\n\nFsyncL" +
+        "evel\022\n\n\006ALWAYS\020\000\"\004\010\001\020\002*\010PERIODIC*\005NEVER*" +
+        "8\n\020ProjectionStatus\022\013\n\007RUNNING\020\000\022\013\n\007STOP" +
+        "PED\020\001\022\n\n\006FAILED\020\0022\230\025\n\010ReplayDB\022;\n\006Append" +
+        "\022\027.replaydb.AppendRequest\032\030.replaydb.App" +
+        "endResponse\022A\n\nReadStream\022\033.replaydb.Rea" +
+        "dStreamRequest\032\024.replaydb.ReadResult0\001\022;" +
+        "\n\007ReadAll\022\030.replaydb.ReadAllRequest\032\024.re" +
+        "playdb.ReadResult0\001\022A\n\tSubscribe\022\032.repla" +
+        "ydb.SubscribeRequest\032\024.replaydb.SubMessa" +
+        "ge(\0010\001\022E\n\rGetStreamInfo\022\036.replaydb.GetSt" +
+        "reamInfoRequest\032\024.replaydb.StreamInfo\022M\n" +
+        "\021SetStreamMetadata\022\".replaydb.SetStreamM" +
+        "etadataRequest\032\024.replaydb.StreamInfo\022U\n\022" +
+        "CreateSubscription\022#.replaydb.CreateSubs" +
+        "criptionRequest\032\032.replaydb.SubscriptionI" +
+        "nfo\022U\n\022UpdateSubscription\022#.replaydb.Upd" +
+        "ateSubscriptionRequest\032\032.replaydb.Subscr" +
+        "iptionInfo\022_\n\022DeleteSubscription\022#.repla" +
+        "ydb.DeleteSubscriptionRequest\032$.replaydb" +
+        ".DeleteSubscriptionResponse\022W\n\023GetSubscr" +
+        "iptionInfo\022$.replaydb.GetSubscriptionInf" +
+        "oRequest\032\032.replaydb.SubscriptionInfo\022S\n\021" +
+        "ResetSubscription\022\".replaydb.ResetSubscr" +
+        "iptionRequest\032\032.replaydb.SubscriptionInf" +
+        "o\022W\n\021ReplayDeadLetters\022\".replaydb.Replay" +
+        "DeadLettersRequest\032\036.replaydb.DeadLetter" +
+        "OpResponse\022Y\n\022ResolveDeadLetters\022#.repla" +
+        "ydb.ResolveDeadLettersRequest\032\036.replaydb" +
+        ".DeadLetterOpResponse\022O\n\020CreateProjectio" +
+        "n\022!.replaydb.CreateProjectionRequest\032\030.r" +
+        "eplaydb.ProjectionInfo\022O\n\020UpdateProjecti" +
+        "on\022!.replaydb.UpdateProjectionRequest\032\030." +
+        "replaydb.ProjectionInfo\022Y\n\020DeleteProject" +
+        "ion\022!.replaydb.DeleteProjectionRequest\032\"" +
+        ".replaydb.DeleteProjectionResponse\022M\n\017St" +
+        "artProjection\022 .replaydb.StartProjection" +
+        "Request\032\030.replaydb.ProjectionInfo\022K\n\016Sto" +
+        "pProjection\022\037.replaydb.StopProjectionReq" +
+        "uest\032\030.replaydb.ProjectionInfo\022M\n\017ResetP" +
+        "rojection\022 .replaydb.ResetProjectionRequ" +
+        "est\032\030.replaydb.ProjectionInfo\022Q\n\021GetProj" +
+        "ectionInfo\022\".replaydb.GetProjectionInfoR" +
+        "equest\032\030.replaydb.ProjectionInfo\022A\n\010GetM" +
+        "odel\022\031.replaydb.GetModelRequest\032\032.replay" +
+        "db.GetModelResponse\022A\n\nScanModels\022\033.repl" +
+        "aydb.ScanModelsRequest\032\024.replaydb.ModelE" +
+        "ntry0\001\022A\n\nIndexQuery\022\033.replaydb.IndexQue" +
+        "ryRequest\032\024.replaydb.ModelEntry0\001\022\\\n\021Wai" +
+        "tForProjection\022\".replaydb.WaitForProject" +
+        "ionRequest\032#.replaydb.WaitForProjectionR" +
+        "esponse\022J\n\013SetSnapshot\022\034.replaydb.SetSna" +
+        "pshotRequest\032\035.replaydb.SetSnapshotRespo" +
+        "nse\022C\n\013GetSnapshot\022\034.replaydb.GetSnapsho" +
+        "tRequest\032\026.replaydb.SnapshotInfo\022S\n\016Dele" +
+        "teSnapshot\022\037.replaydb.DeleteSnapshotRequ" +
+        "est\032 .replaydb.DeleteSnapshotResponse\022J\n" +
+        "\013ServerStats\022\034.replaydb.ServerStatsReque" +
+        "st\032\035.replaydb.ServerStatsResponse\022J\n\013Lis" +
+        "tStreams\022\034.replaydb.ListStreamsRequest\032\035" +
+        ".replaydb.ListStreamsResponse\022<\n\006Backup\022" +
+        "\027.replaydb.BackupRequest\032\027.replaydb.Back" +
+        "upMessage0\001\022@\n\007Restore\022\030.replaydb.Restor" +
+        "eMessage\032\031.replaydb.RestoreResponse(\001\022D\n" +
+        "\tPutSecret\022\032.replaydb.PutSecretRequest\032\033" +
+        ".replaydb.PutSecretResponse\022D\n\tGetSecret" +
+        "\022\032.replaydb.GetSecretRequest\032\033.replaydb." +
+        "GetSecretResponse\022J\n\013EraseSecret\022\034.repla" +
+        "ydb.EraseSecretRequest\032\035.replaydb.EraseS" +
+        "ecretResponse\022M\n\014EraseSubject\022\035.replaydb" +
+        ".EraseSubjectRequest\032\036.replaydb.EraseSub" +
+        "jectResponseb\006proto3"
       };
       descriptor = com.google.protobuf.Descriptors.FileDescriptor
         .internalBuildGeneratedFileFrom(descriptorData,
@@ -74335,308 +80370,362 @@ com.google.protobuf.ByteString defaultValue) {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_BackupErrorDetail_descriptor,
         new java.lang.String[] { "Reason", });
-    internal_static_replaydb_ErrorDetail_descriptor =
+    internal_static_replaydb_SecretErrorDetail_descriptor =
       getDescriptor().getMessageType(27);
+    internal_static_replaydb_SecretErrorDetail_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_replaydb_SecretErrorDetail_descriptor,
+        new java.lang.String[] { "Reason", });
+    internal_static_replaydb_ErrorDetail_descriptor =
+      getDescriptor().getMessageType(28);
     internal_static_replaydb_ErrorDetail_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ErrorDetail_descriptor,
-        new java.lang.String[] { "WrongExpectedVersion", "UniqueViolation", "ProjectionStatus", "AuthError", "BackupError", "Detail", });
+        new java.lang.String[] { "WrongExpectedVersion", "UniqueViolation", "ProjectionStatus", "AuthError", "BackupError", "SecretError", "Detail", });
+    internal_static_replaydb_PutSecretRequest_descriptor =
+      getDescriptor().getMessageType(29);
+    internal_static_replaydb_PutSecretRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_replaydb_PutSecretRequest_descriptor,
+        new java.lang.String[] { "Subject", "Value", "SecretId", });
+    internal_static_replaydb_PutSecretResponse_descriptor =
+      getDescriptor().getMessageType(30);
+    internal_static_replaydb_PutSecretResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_replaydb_PutSecretResponse_descriptor,
+        new java.lang.String[] { "SecretId", "Version", });
+    internal_static_replaydb_GetSecretRequest_descriptor =
+      getDescriptor().getMessageType(31);
+    internal_static_replaydb_GetSecretRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_replaydb_GetSecretRequest_descriptor,
+        new java.lang.String[] { "SecretId", "Version", });
+    internal_static_replaydb_GetSecretResponse_descriptor =
+      getDescriptor().getMessageType(32);
+    internal_static_replaydb_GetSecretResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_replaydb_GetSecretResponse_descriptor,
+        new java.lang.String[] { "Value", "Subject", });
+    internal_static_replaydb_EraseSecretRequest_descriptor =
+      getDescriptor().getMessageType(33);
+    internal_static_replaydb_EraseSecretRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_replaydb_EraseSecretRequest_descriptor,
+        new java.lang.String[] { "SecretId", "Version", });
+    internal_static_replaydb_EraseSecretResponse_descriptor =
+      getDescriptor().getMessageType(34);
+    internal_static_replaydb_EraseSecretResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_replaydb_EraseSecretResponse_descriptor,
+        new java.lang.String[] { "Erased", });
+    internal_static_replaydb_EraseSubjectRequest_descriptor =
+      getDescriptor().getMessageType(35);
+    internal_static_replaydb_EraseSubjectRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_replaydb_EraseSubjectRequest_descriptor,
+        new java.lang.String[] { "Subject", });
+    internal_static_replaydb_EraseSubjectResponse_descriptor =
+      getDescriptor().getMessageType(36);
+    internal_static_replaydb_EraseSubjectResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_replaydb_EraseSubjectResponse_descriptor,
+        new java.lang.String[] { "ErasedSecrets", });
     internal_static_replaydb_GetStreamInfoRequest_descriptor =
-      getDescriptor().getMessageType(28);
+      getDescriptor().getMessageType(37);
     internal_static_replaydb_GetStreamInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_GetStreamInfoRequest_descriptor,
         new java.lang.String[] { "Stream", });
     internal_static_replaydb_StreamMetadata_descriptor =
-      getDescriptor().getMessageType(29);
+      getDescriptor().getMessageType(38);
     internal_static_replaydb_StreamMetadata_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_StreamMetadata_descriptor,
         new java.lang.String[] { "Fsync", "CeStrict", "UniqueFields", });
     internal_static_replaydb_StreamInfo_descriptor =
-      getDescriptor().getMessageType(30);
+      getDescriptor().getMessageType(39);
     internal_static_replaydb_StreamInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_StreamInfo_descriptor,
         new java.lang.String[] { "Stream", "Exists", "LastVersion", "LastGlobalSeq", "Metadata", });
     internal_static_replaydb_SetStreamMetadataRequest_descriptor =
-      getDescriptor().getMessageType(31);
+      getDescriptor().getMessageType(40);
     internal_static_replaydb_SetStreamMetadataRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_SetStreamMetadataRequest_descriptor,
         new java.lang.String[] { "Stream", "Metadata", });
     internal_static_replaydb_SubscriptionConfig_descriptor =
-      getDescriptor().getMessageType(32);
+      getDescriptor().getMessageType(41);
     internal_static_replaydb_SubscriptionConfig_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_SubscriptionConfig_descriptor,
         new java.lang.String[] { "Name", "StartSeq", "AckMode", "Filter", "Group", "Delivery", });
     internal_static_replaydb_CreateSubscriptionRequest_descriptor =
-      getDescriptor().getMessageType(33);
+      getDescriptor().getMessageType(42);
     internal_static_replaydb_CreateSubscriptionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_CreateSubscriptionRequest_descriptor,
         new java.lang.String[] { "Config", });
     internal_static_replaydb_UpdateSubscriptionRequest_descriptor =
-      getDescriptor().getMessageType(34);
+      getDescriptor().getMessageType(43);
     internal_static_replaydb_UpdateSubscriptionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_UpdateSubscriptionRequest_descriptor,
         new java.lang.String[] { "Name", "AckMode", "Filter", "Group", "Delivery", });
     internal_static_replaydb_DeleteSubscriptionRequest_descriptor =
-      getDescriptor().getMessageType(35);
+      getDescriptor().getMessageType(44);
     internal_static_replaydb_DeleteSubscriptionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeleteSubscriptionRequest_descriptor,
         new java.lang.String[] { "Name", });
     internal_static_replaydb_DeleteSubscriptionResponse_descriptor =
-      getDescriptor().getMessageType(36);
+      getDescriptor().getMessageType(45);
     internal_static_replaydb_DeleteSubscriptionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeleteSubscriptionResponse_descriptor,
         new java.lang.String[] { "Deleted", });
     internal_static_replaydb_GetSubscriptionInfoRequest_descriptor =
-      getDescriptor().getMessageType(37);
+      getDescriptor().getMessageType(46);
     internal_static_replaydb_GetSubscriptionInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_GetSubscriptionInfoRequest_descriptor,
         new java.lang.String[] { "Name", });
     internal_static_replaydb_SubscriptionInfo_descriptor =
-      getDescriptor().getMessageType(38);
+      getDescriptor().getMessageType(47);
     internal_static_replaydb_SubscriptionInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_SubscriptionInfo_descriptor,
         new java.lang.String[] { "Name", "Checkpoint", "StartSeq", "AckMode", "Filter", "Group", "Delivery", "Active", "Members", "DlqCount", });
     internal_static_replaydb_ResetSubscriptionRequest_descriptor =
-      getDescriptor().getMessageType(39);
+      getDescriptor().getMessageType(48);
     internal_static_replaydb_ResetSubscriptionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ResetSubscriptionRequest_descriptor,
         new java.lang.String[] { "Name", "Position", });
     internal_static_replaydb_ReplayDeadLettersRequest_descriptor =
-      getDescriptor().getMessageType(40);
+      getDescriptor().getMessageType(49);
     internal_static_replaydb_ReplayDeadLettersRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ReplayDeadLettersRequest_descriptor,
         new java.lang.String[] { "Name", "Seqs", });
     internal_static_replaydb_ResolveDeadLettersRequest_descriptor =
-      getDescriptor().getMessageType(41);
+      getDescriptor().getMessageType(50);
     internal_static_replaydb_ResolveDeadLettersRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ResolveDeadLettersRequest_descriptor,
         new java.lang.String[] { "Name", "Seqs", });
     internal_static_replaydb_DeadLetterOpResponse_descriptor =
-      getDescriptor().getMessageType(42);
+      getDescriptor().getMessageType(51);
     internal_static_replaydb_DeadLetterOpResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeadLetterOpResponse_descriptor,
         new java.lang.String[] { "Count", "Remaining", });
     internal_static_replaydb_ProjectionLimits_descriptor =
-      getDescriptor().getMessageType(43);
+      getDescriptor().getMessageType(52);
     internal_static_replaydb_ProjectionLimits_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ProjectionLimits_descriptor,
         new java.lang.String[] { "MemoryBytes", "EpochTicks", "WritesPerEvent", "MaxKeyBytes", "MaxValueBytes", });
     internal_static_replaydb_CreateProjectionRequest_descriptor =
-      getDescriptor().getMessageType(44);
+      getDescriptor().getMessageType(53);
     internal_static_replaydb_CreateProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_CreateProjectionRequest_descriptor,
         new java.lang.String[] { "Name", "WasmBytes", "Filter", "StartSeq", "Limits", });
     internal_static_replaydb_UpdateProjectionRequest_descriptor =
-      getDescriptor().getMessageType(45);
+      getDescriptor().getMessageType(54);
     internal_static_replaydb_UpdateProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_UpdateProjectionRequest_descriptor,
         new java.lang.String[] { "Name", "WasmBytes", "Filter", "Limits", });
     internal_static_replaydb_DeleteProjectionRequest_descriptor =
-      getDescriptor().getMessageType(46);
+      getDescriptor().getMessageType(55);
     internal_static_replaydb_DeleteProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeleteProjectionRequest_descriptor,
         new java.lang.String[] { "Name", });
     internal_static_replaydb_DeleteProjectionResponse_descriptor =
-      getDescriptor().getMessageType(47);
+      getDescriptor().getMessageType(56);
     internal_static_replaydb_DeleteProjectionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeleteProjectionResponse_descriptor,
         new java.lang.String[] { "Deleted", });
     internal_static_replaydb_StartProjectionRequest_descriptor =
-      getDescriptor().getMessageType(48);
+      getDescriptor().getMessageType(57);
     internal_static_replaydb_StartProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_StartProjectionRequest_descriptor,
         new java.lang.String[] { "Name", });
     internal_static_replaydb_StopProjectionRequest_descriptor =
-      getDescriptor().getMessageType(49);
+      getDescriptor().getMessageType(58);
     internal_static_replaydb_StopProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_StopProjectionRequest_descriptor,
         new java.lang.String[] { "Name", });
     internal_static_replaydb_ResetProjectionRequest_descriptor =
-      getDescriptor().getMessageType(50);
+      getDescriptor().getMessageType(59);
     internal_static_replaydb_ResetProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ResetProjectionRequest_descriptor,
         new java.lang.String[] { "Name", "ToSeq", });
     internal_static_replaydb_GetProjectionInfoRequest_descriptor =
-      getDescriptor().getMessageType(51);
+      getDescriptor().getMessageType(60);
     internal_static_replaydb_GetProjectionInfoRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_GetProjectionInfoRequest_descriptor,
         new java.lang.String[] { "Name", });
     internal_static_replaydb_ProjectionInfo_descriptor =
-      getDescriptor().getMessageType(52);
+      getDescriptor().getMessageType(61);
     internal_static_replaydb_ProjectionInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ProjectionInfo_descriptor,
-        new java.lang.String[] { "Name", "Status", "Checkpoint", "Lag", "WasmSha256", "Filter", "Limits", "Error", "EventsProcessed", "EventsFailed", "StartSeq", });
+        new java.lang.String[] { "Name", "Status", "Checkpoint", "Lag", "WasmSha256", "Filter", "Limits", "Error", "EventsProcessed", "EventsFailed", "StartSeq", "UpdateInProgress", "UpdateError", });
     internal_static_replaydb_GetModelRequest_descriptor =
-      getDescriptor().getMessageType(53);
+      getDescriptor().getMessageType(62);
     internal_static_replaydb_GetModelRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_GetModelRequest_descriptor,
-        new java.lang.String[] { "Projection", "Key", });
+        new java.lang.String[] { "Projection", "Key", "MinSeq", });
     internal_static_replaydb_GetModelResponse_descriptor =
-      getDescriptor().getMessageType(54);
+      getDescriptor().getMessageType(63);
     internal_static_replaydb_GetModelResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_GetModelResponse_descriptor,
         new java.lang.String[] { "Found", "Value", });
     internal_static_replaydb_ScanModelsRequest_descriptor =
-      getDescriptor().getMessageType(55);
+      getDescriptor().getMessageType(64);
     internal_static_replaydb_ScanModelsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ScanModelsRequest_descriptor,
-        new java.lang.String[] { "Projection", "FromKey", "Limit", });
+        new java.lang.String[] { "Projection", "FromKey", "Limit", "MinSeq", });
     internal_static_replaydb_ModelEntry_descriptor =
-      getDescriptor().getMessageType(56);
+      getDescriptor().getMessageType(65);
     internal_static_replaydb_ModelEntry_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ModelEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_replaydb_IndexQueryRequest_descriptor =
-      getDescriptor().getMessageType(57);
+      getDescriptor().getMessageType(66);
     internal_static_replaydb_IndexQueryRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_IndexQueryRequest_descriptor,
-        new java.lang.String[] { "Projection", "Index", "Value", "Prefix", "Limit", });
+        new java.lang.String[] { "Projection", "Index", "Value", "Prefix", "Limit", "MinSeq", });
     internal_static_replaydb_WaitForProjectionRequest_descriptor =
-      getDescriptor().getMessageType(58);
+      getDescriptor().getMessageType(67);
     internal_static_replaydb_WaitForProjectionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_WaitForProjectionRequest_descriptor,
         new java.lang.String[] { "Name", "Seq", "TimeoutMs", });
     internal_static_replaydb_WaitForProjectionResponse_descriptor =
-      getDescriptor().getMessageType(59);
+      getDescriptor().getMessageType(68);
     internal_static_replaydb_WaitForProjectionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_WaitForProjectionResponse_descriptor,
         new java.lang.String[] { "Checkpoint", });
     internal_static_replaydb_SetSnapshotRequest_descriptor =
-      getDescriptor().getMessageType(60);
+      getDescriptor().getMessageType(69);
     internal_static_replaydb_SetSnapshotRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_SetSnapshotRequest_descriptor,
         new java.lang.String[] { "Stream", "Version", "Payload", });
     internal_static_replaydb_SetSnapshotResponse_descriptor =
-      getDescriptor().getMessageType(61);
+      getDescriptor().getMessageType(70);
     internal_static_replaydb_SetSnapshotResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_SetSnapshotResponse_descriptor,
         new java.lang.String[] { "Stream", "Version", });
     internal_static_replaydb_GetSnapshotRequest_descriptor =
-      getDescriptor().getMessageType(62);
+      getDescriptor().getMessageType(71);
     internal_static_replaydb_GetSnapshotRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_GetSnapshotRequest_descriptor,
         new java.lang.String[] { "Stream", });
     internal_static_replaydb_SnapshotInfo_descriptor =
-      getDescriptor().getMessageType(63);
+      getDescriptor().getMessageType(72);
     internal_static_replaydb_SnapshotInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_SnapshotInfo_descriptor,
         new java.lang.String[] { "Stream", "Found", "Version", "Payload", });
     internal_static_replaydb_DeleteSnapshotRequest_descriptor =
-      getDescriptor().getMessageType(64);
+      getDescriptor().getMessageType(73);
     internal_static_replaydb_DeleteSnapshotRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeleteSnapshotRequest_descriptor,
         new java.lang.String[] { "Stream", });
     internal_static_replaydb_DeleteSnapshotResponse_descriptor =
-      getDescriptor().getMessageType(65);
+      getDescriptor().getMessageType(74);
     internal_static_replaydb_DeleteSnapshotResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_DeleteSnapshotResponse_descriptor,
         new java.lang.String[] { "Deleted", });
     internal_static_replaydb_ServerStatsRequest_descriptor =
-      getDescriptor().getMessageType(66);
+      getDescriptor().getMessageType(75);
     internal_static_replaydb_ServerStatsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ServerStatsRequest_descriptor,
         new java.lang.String[] { });
     internal_static_replaydb_ServerStatsResponse_descriptor =
-      getDescriptor().getMessageType(67);
+      getDescriptor().getMessageType(76);
     internal_static_replaydb_ServerStatsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ServerStatsResponse_descriptor,
         new java.lang.String[] { "LastGlobalSeq", "IndexHighWater", "IndexLag", "MemtableBytes", "TailEvents", "LogBytes", "LogSegments", "IndexRuns", "IndexBytes", "SubscriptionsActive", "ProjectionsActive", "UptimeSeconds", });
     internal_static_replaydb_ListStreamsRequest_descriptor =
-      getDescriptor().getMessageType(68);
+      getDescriptor().getMessageType(77);
     internal_static_replaydb_ListStreamsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ListStreamsRequest_descriptor,
         new java.lang.String[] { "Prefix", "After", "Max", });
     internal_static_replaydb_ListStreamsResponse_descriptor =
-      getDescriptor().getMessageType(69);
+      getDescriptor().getMessageType(78);
     internal_static_replaydb_ListStreamsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_ListStreamsResponse_descriptor,
         new java.lang.String[] { "Streams", });
     internal_static_replaydb_BackupRequest_descriptor =
-      getDescriptor().getMessageType(70);
+      getDescriptor().getMessageType(79);
     internal_static_replaydb_BackupRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_BackupRequest_descriptor,
         new java.lang.String[] { });
     internal_static_replaydb_BackupMessage_descriptor =
-      getDescriptor().getMessageType(71);
+      getDescriptor().getMessageType(80);
     internal_static_replaydb_BackupMessage_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_BackupMessage_descriptor,
         new java.lang.String[] { "Header", "Chunk", "Kind", });
     internal_static_replaydb_BackupHeader_descriptor =
-      getDescriptor().getMessageType(72);
+      getDescriptor().getMessageType(81);
     internal_static_replaydb_BackupHeader_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_BackupHeader_descriptor,
         new java.lang.String[] { "FormatVersion", "EngineVersion", "NextGlobalSeq", "LastIndexedSeq", "Files", });
     internal_static_replaydb_BackupFile_descriptor =
-      getDescriptor().getMessageType(73);
+      getDescriptor().getMessageType(82);
     internal_static_replaydb_BackupFile_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_BackupFile_descriptor,
         new java.lang.String[] { "Path", "Size", "Sha256", });
     internal_static_replaydb_BackupChunk_descriptor =
-      getDescriptor().getMessageType(74);
+      getDescriptor().getMessageType(83);
     internal_static_replaydb_BackupChunk_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_BackupChunk_descriptor,
         new java.lang.String[] { "Path", "Data", });
     internal_static_replaydb_RestoreMessage_descriptor =
-      getDescriptor().getMessageType(75);
+      getDescriptor().getMessageType(84);
     internal_static_replaydb_RestoreMessage_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_RestoreMessage_descriptor,
         new java.lang.String[] { "Start", "Chunk", "Kind", });
     internal_static_replaydb_RestoreStart_descriptor =
-      getDescriptor().getMessageType(76);
+      getDescriptor().getMessageType(85);
     internal_static_replaydb_RestoreStart_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_RestoreStart_descriptor,
         new java.lang.String[] { "TargetDir", "Header", });
     internal_static_replaydb_RestoreResponse_descriptor =
-      getDescriptor().getMessageType(77);
+      getDescriptor().getMessageType(86);
     internal_static_replaydb_RestoreResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_replaydb_RestoreResponse_descriptor,

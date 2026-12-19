@@ -980,6 +980,130 @@ public final class ReplayDBGrpc {
     return getRestoreMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<replaydb.Replaydb.PutSecretRequest,
+      replaydb.Replaydb.PutSecretResponse> getPutSecretMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "PutSecret",
+      requestType = replaydb.Replaydb.PutSecretRequest.class,
+      responseType = replaydb.Replaydb.PutSecretResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<replaydb.Replaydb.PutSecretRequest,
+      replaydb.Replaydb.PutSecretResponse> getPutSecretMethod() {
+    io.grpc.MethodDescriptor<replaydb.Replaydb.PutSecretRequest, replaydb.Replaydb.PutSecretResponse> getPutSecretMethod;
+    if ((getPutSecretMethod = ReplayDBGrpc.getPutSecretMethod) == null) {
+      synchronized (ReplayDBGrpc.class) {
+        if ((getPutSecretMethod = ReplayDBGrpc.getPutSecretMethod) == null) {
+          ReplayDBGrpc.getPutSecretMethod = getPutSecretMethod =
+              io.grpc.MethodDescriptor.<replaydb.Replaydb.PutSecretRequest, replaydb.Replaydb.PutSecretResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "PutSecret"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  replaydb.Replaydb.PutSecretRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  replaydb.Replaydb.PutSecretResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new ReplayDBMethodDescriptorSupplier("PutSecret"))
+              .build();
+        }
+      }
+    }
+    return getPutSecretMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<replaydb.Replaydb.GetSecretRequest,
+      replaydb.Replaydb.GetSecretResponse> getGetSecretMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetSecret",
+      requestType = replaydb.Replaydb.GetSecretRequest.class,
+      responseType = replaydb.Replaydb.GetSecretResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<replaydb.Replaydb.GetSecretRequest,
+      replaydb.Replaydb.GetSecretResponse> getGetSecretMethod() {
+    io.grpc.MethodDescriptor<replaydb.Replaydb.GetSecretRequest, replaydb.Replaydb.GetSecretResponse> getGetSecretMethod;
+    if ((getGetSecretMethod = ReplayDBGrpc.getGetSecretMethod) == null) {
+      synchronized (ReplayDBGrpc.class) {
+        if ((getGetSecretMethod = ReplayDBGrpc.getGetSecretMethod) == null) {
+          ReplayDBGrpc.getGetSecretMethod = getGetSecretMethod =
+              io.grpc.MethodDescriptor.<replaydb.Replaydb.GetSecretRequest, replaydb.Replaydb.GetSecretResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "GetSecret"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  replaydb.Replaydb.GetSecretRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  replaydb.Replaydb.GetSecretResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new ReplayDBMethodDescriptorSupplier("GetSecret"))
+              .build();
+        }
+      }
+    }
+    return getGetSecretMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<replaydb.Replaydb.EraseSecretRequest,
+      replaydb.Replaydb.EraseSecretResponse> getEraseSecretMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "EraseSecret",
+      requestType = replaydb.Replaydb.EraseSecretRequest.class,
+      responseType = replaydb.Replaydb.EraseSecretResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<replaydb.Replaydb.EraseSecretRequest,
+      replaydb.Replaydb.EraseSecretResponse> getEraseSecretMethod() {
+    io.grpc.MethodDescriptor<replaydb.Replaydb.EraseSecretRequest, replaydb.Replaydb.EraseSecretResponse> getEraseSecretMethod;
+    if ((getEraseSecretMethod = ReplayDBGrpc.getEraseSecretMethod) == null) {
+      synchronized (ReplayDBGrpc.class) {
+        if ((getEraseSecretMethod = ReplayDBGrpc.getEraseSecretMethod) == null) {
+          ReplayDBGrpc.getEraseSecretMethod = getEraseSecretMethod =
+              io.grpc.MethodDescriptor.<replaydb.Replaydb.EraseSecretRequest, replaydb.Replaydb.EraseSecretResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "EraseSecret"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  replaydb.Replaydb.EraseSecretRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  replaydb.Replaydb.EraseSecretResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new ReplayDBMethodDescriptorSupplier("EraseSecret"))
+              .build();
+        }
+      }
+    }
+    return getEraseSecretMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<replaydb.Replaydb.EraseSubjectRequest,
+      replaydb.Replaydb.EraseSubjectResponse> getEraseSubjectMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "EraseSubject",
+      requestType = replaydb.Replaydb.EraseSubjectRequest.class,
+      responseType = replaydb.Replaydb.EraseSubjectResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<replaydb.Replaydb.EraseSubjectRequest,
+      replaydb.Replaydb.EraseSubjectResponse> getEraseSubjectMethod() {
+    io.grpc.MethodDescriptor<replaydb.Replaydb.EraseSubjectRequest, replaydb.Replaydb.EraseSubjectResponse> getEraseSubjectMethod;
+    if ((getEraseSubjectMethod = ReplayDBGrpc.getEraseSubjectMethod) == null) {
+      synchronized (ReplayDBGrpc.class) {
+        if ((getEraseSubjectMethod = ReplayDBGrpc.getEraseSubjectMethod) == null) {
+          ReplayDBGrpc.getEraseSubjectMethod = getEraseSubjectMethod =
+              io.grpc.MethodDescriptor.<replaydb.Replaydb.EraseSubjectRequest, replaydb.Replaydb.EraseSubjectResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "EraseSubject"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  replaydb.Replaydb.EraseSubjectRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  replaydb.Replaydb.EraseSubjectResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new ReplayDBMethodDescriptorSupplier("EraseSubject"))
+              .build();
+        }
+      }
+    }
+    return getEraseSubjectMethod;
+  }
+
   /**
    * Creates a new async stub that supports all call types for the service
    */
@@ -1213,9 +1337,17 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Ändert Modul/Filter/Limits einer inaktiven Projektion (None = Feld
+     * Ändert Modul/Filter/Limits einer Projektion (None = Feld
      * unverändert); start_seq ist nicht änderbar — die Position ändert
-     * ResetProjection.
+     * ResetProjection. Blue/Green (M3.7): läuft in JEDEM Zustand als
+     * Hintergrund-Rebuild in einem eigenen Schatten-Namensraum — die
+     * aktive Projektion bleibt lesbar und schreibt weiter; der Server
+     * schaltet atomar um, sobald der Schatten am Log-Head ist (beide
+     * aktuell). Schlägt der Schatten fehl, bleibt die alte Konfiguration
+     * aktiv (update_error meldet den Grund). Während des Updates sind
+     * Start/Stop/Delete/Reset und ein weiteres Update mit
+     * FailedPrecondition abgelehnt; der Stand ist über
+     * ProjectionInfo.update_in_progress/update_error sichtbar.
      * </pre>
      */
     default void updateProjection(replaydb.Replaydb.UpdateProjectionRequest request,
@@ -1426,6 +1558,56 @@ public final class ReplayDBGrpc {
     default io.grpc.stub.StreamObserver<replaydb.Replaydb.RestoreMessage> restore(
         io.grpc.stub.StreamObserver<replaydb.Replaydb.RestoreResponse> responseObserver) {
       return io.grpc.stub.ServerCalls.asyncUnimplementedStreamingCall(getRestoreMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * Legt ein Secret an (secret_id leer → neue UUID, version = 1) oder
+     * aktualisiert es (gesetzte secret_id → version + 1, subject muss
+     * übereinstimmen). Antwort: vergebene (secret_id, version) für die
+     * Referenz im folgenden Append (Put-vor-Append, Konzept Abschnitt 5A).
+     * </pre>
+     */
+    default void putSecret(replaydb.Replaydb.PutSecretRequest request,
+        io.grpc.stub.StreamObserver<replaydb.Replaydb.PutSecretResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getPutSecretMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * Löst eine Referenz auf: Klartext nur gegen Authz + Audit-Log.
+     * Unbekannt → NotFound; gelöscht → FailedPrecondition + secret_error
+     * ("erased"). Rolle: writer.
+     * </pre>
+     */
+    default void getSecret(replaydb.Replaydb.GetSecretRequest request,
+        io.grpc.stub.StreamObserver<replaydb.Replaydb.GetSecretResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getGetSecretMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * Löscht eine einzelne Secret-Version (Tombstone im Vault-Log);
+     * Auflösung liefert danach "erased". Der verschlüsselte Wert bleibt
+     * physisch liegen (nur Subject-Erase zerstört den Schlüssel).
+     * Rolle: admin.
+     * </pre>
+     */
+    default void eraseSecret(replaydb.Replaydb.EraseSecretRequest request,
+        io.grpc.stub.StreamObserver<replaydb.Replaydb.EraseSecretResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getEraseSecretMethod(), responseObserver);
+    }
+
+    /**
+     * <pre>
+     * Crypto-Shredding (DSGVO Art. 17): zerstört den Subject-Schlüssel —
+     * ALLE Secrets des Subjects werden unlesbar, auch in alten Backups.
+     * Antwort: Anzahl betroffener Secret-Versionen. Rolle: admin.
+     * </pre>
+     */
+    default void eraseSubject(replaydb.Replaydb.EraseSubjectRequest request,
+        io.grpc.stub.StreamObserver<replaydb.Replaydb.EraseSubjectResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getEraseSubjectMethod(), responseObserver);
     }
   }
 
@@ -1647,9 +1829,17 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Ändert Modul/Filter/Limits einer inaktiven Projektion (None = Feld
+     * Ändert Modul/Filter/Limits einer Projektion (None = Feld
      * unverändert); start_seq ist nicht änderbar — die Position ändert
-     * ResetProjection.
+     * ResetProjection. Blue/Green (M3.7): läuft in JEDEM Zustand als
+     * Hintergrund-Rebuild in einem eigenen Schatten-Namensraum — die
+     * aktive Projektion bleibt lesbar und schreibt weiter; der Server
+     * schaltet atomar um, sobald der Schatten am Log-Head ist (beide
+     * aktuell). Schlägt der Schatten fehl, bleibt die alte Konfiguration
+     * aktiv (update_error meldet den Grund). Während des Updates sind
+     * Start/Stop/Delete/Reset und ein weiteres Update mit
+     * FailedPrecondition abgelehnt; der Stand ist über
+     * ProjectionInfo.update_in_progress/update_error sichtbar.
      * </pre>
      */
     public void updateProjection(replaydb.Replaydb.UpdateProjectionRequest request,
@@ -1878,6 +2068,60 @@ public final class ReplayDBGrpc {
       return io.grpc.stub.ClientCalls.asyncClientStreamingCall(
           getChannel().newCall(getRestoreMethod(), getCallOptions()), responseObserver);
     }
+
+    /**
+     * <pre>
+     * Legt ein Secret an (secret_id leer → neue UUID, version = 1) oder
+     * aktualisiert es (gesetzte secret_id → version + 1, subject muss
+     * übereinstimmen). Antwort: vergebene (secret_id, version) für die
+     * Referenz im folgenden Append (Put-vor-Append, Konzept Abschnitt 5A).
+     * </pre>
+     */
+    public void putSecret(replaydb.Replaydb.PutSecretRequest request,
+        io.grpc.stub.StreamObserver<replaydb.Replaydb.PutSecretResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getPutSecretMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * Löst eine Referenz auf: Klartext nur gegen Authz + Audit-Log.
+     * Unbekannt → NotFound; gelöscht → FailedPrecondition + secret_error
+     * ("erased"). Rolle: writer.
+     * </pre>
+     */
+    public void getSecret(replaydb.Replaydb.GetSecretRequest request,
+        io.grpc.stub.StreamObserver<replaydb.Replaydb.GetSecretResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetSecretMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * Löscht eine einzelne Secret-Version (Tombstone im Vault-Log);
+     * Auflösung liefert danach "erased". Der verschlüsselte Wert bleibt
+     * physisch liegen (nur Subject-Erase zerstört den Schlüssel).
+     * Rolle: admin.
+     * </pre>
+     */
+    public void eraseSecret(replaydb.Replaydb.EraseSecretRequest request,
+        io.grpc.stub.StreamObserver<replaydb.Replaydb.EraseSecretResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getEraseSecretMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * Crypto-Shredding (DSGVO Art. 17): zerstört den Subject-Schlüssel —
+     * ALLE Secrets des Subjects werden unlesbar, auch in alten Backups.
+     * Antwort: Anzahl betroffener Secret-Versionen. Rolle: admin.
+     * </pre>
+     */
+    public void eraseSubject(replaydb.Replaydb.EraseSubjectRequest request,
+        io.grpc.stub.StreamObserver<replaydb.Replaydb.EraseSubjectResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getEraseSubjectMethod(), getCallOptions()), request, responseObserver);
+    }
   }
 
   /**
@@ -2072,9 +2316,17 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Ändert Modul/Filter/Limits einer inaktiven Projektion (None = Feld
+     * Ändert Modul/Filter/Limits einer Projektion (None = Feld
      * unverändert); start_seq ist nicht änderbar — die Position ändert
-     * ResetProjection.
+     * ResetProjection. Blue/Green (M3.7): läuft in JEDEM Zustand als
+     * Hintergrund-Rebuild in einem eigenen Schatten-Namensraum — die
+     * aktive Projektion bleibt lesbar und schreibt weiter; der Server
+     * schaltet atomar um, sobald der Schatten am Log-Head ist (beide
+     * aktuell). Schlägt der Schatten fehl, bleibt die alte Konfiguration
+     * aktiv (update_error meldet den Grund). Während des Updates sind
+     * Start/Stop/Delete/Reset und ein weiteres Update mit
+     * FailedPrecondition abgelehnt; der Stand ist über
+     * ProjectionInfo.update_in_progress/update_error sichtbar.
      * </pre>
      */
     public replaydb.Replaydb.ProjectionInfo updateProjection(replaydb.Replaydb.UpdateProjectionRequest request) throws io.grpc.StatusException {
@@ -2294,6 +2546,56 @@ public final class ReplayDBGrpc {
       return io.grpc.stub.ClientCalls.blockingClientStreamingCall(
           getChannel(), getRestoreMethod(), getCallOptions());
     }
+
+    /**
+     * <pre>
+     * Legt ein Secret an (secret_id leer → neue UUID, version = 1) oder
+     * aktualisiert es (gesetzte secret_id → version + 1, subject muss
+     * übereinstimmen). Antwort: vergebene (secret_id, version) für die
+     * Referenz im folgenden Append (Put-vor-Append, Konzept Abschnitt 5A).
+     * </pre>
+     */
+    public replaydb.Replaydb.PutSecretResponse putSecret(replaydb.Replaydb.PutSecretRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getPutSecretMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * Löst eine Referenz auf: Klartext nur gegen Authz + Audit-Log.
+     * Unbekannt → NotFound; gelöscht → FailedPrecondition + secret_error
+     * ("erased"). Rolle: writer.
+     * </pre>
+     */
+    public replaydb.Replaydb.GetSecretResponse getSecret(replaydb.Replaydb.GetSecretRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getGetSecretMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * Löscht eine einzelne Secret-Version (Tombstone im Vault-Log);
+     * Auflösung liefert danach "erased". Der verschlüsselte Wert bleibt
+     * physisch liegen (nur Subject-Erase zerstört den Schlüssel).
+     * Rolle: admin.
+     * </pre>
+     */
+    public replaydb.Replaydb.EraseSecretResponse eraseSecret(replaydb.Replaydb.EraseSecretRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getEraseSecretMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * Crypto-Shredding (DSGVO Art. 17): zerstört den Subject-Schlüssel —
+     * ALLE Secrets des Subjects werden unlesbar, auch in alten Backups.
+     * Antwort: Anzahl betroffener Secret-Versionen. Rolle: admin.
+     * </pre>
+     */
+    public replaydb.Replaydb.EraseSubjectResponse eraseSubject(replaydb.Replaydb.EraseSubjectRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getEraseSubjectMethod(), getCallOptions(), request);
+    }
   }
 
   /**
@@ -2471,9 +2773,17 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Ändert Modul/Filter/Limits einer inaktiven Projektion (None = Feld
+     * Ändert Modul/Filter/Limits einer Projektion (None = Feld
      * unverändert); start_seq ist nicht änderbar — die Position ändert
-     * ResetProjection.
+     * ResetProjection. Blue/Green (M3.7): läuft in JEDEM Zustand als
+     * Hintergrund-Rebuild in einem eigenen Schatten-Namensraum — die
+     * aktive Projektion bleibt lesbar und schreibt weiter; der Server
+     * schaltet atomar um, sobald der Schatten am Log-Head ist (beide
+     * aktuell). Schlägt der Schatten fehl, bleibt die alte Konfiguration
+     * aktiv (update_error meldet den Grund). Während des Updates sind
+     * Start/Stop/Delete/Reset und ein weiteres Update mit
+     * FailedPrecondition abgelehnt; der Stand ist über
+     * ProjectionInfo.update_in_progress/update_error sichtbar.
      * </pre>
      */
     public replaydb.Replaydb.ProjectionInfo updateProjection(replaydb.Replaydb.UpdateProjectionRequest request) {
@@ -2671,6 +2981,56 @@ public final class ReplayDBGrpc {
       return io.grpc.stub.ClientCalls.blockingServerStreamingCall(
           getChannel(), getBackupMethod(), getCallOptions(), request);
     }
+
+    /**
+     * <pre>
+     * Legt ein Secret an (secret_id leer → neue UUID, version = 1) oder
+     * aktualisiert es (gesetzte secret_id → version + 1, subject muss
+     * übereinstimmen). Antwort: vergebene (secret_id, version) für die
+     * Referenz im folgenden Append (Put-vor-Append, Konzept Abschnitt 5A).
+     * </pre>
+     */
+    public replaydb.Replaydb.PutSecretResponse putSecret(replaydb.Replaydb.PutSecretRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getPutSecretMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * Löst eine Referenz auf: Klartext nur gegen Authz + Audit-Log.
+     * Unbekannt → NotFound; gelöscht → FailedPrecondition + secret_error
+     * ("erased"). Rolle: writer.
+     * </pre>
+     */
+    public replaydb.Replaydb.GetSecretResponse getSecret(replaydb.Replaydb.GetSecretRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetSecretMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * Löscht eine einzelne Secret-Version (Tombstone im Vault-Log);
+     * Auflösung liefert danach "erased". Der verschlüsselte Wert bleibt
+     * physisch liegen (nur Subject-Erase zerstört den Schlüssel).
+     * Rolle: admin.
+     * </pre>
+     */
+    public replaydb.Replaydb.EraseSecretResponse eraseSecret(replaydb.Replaydb.EraseSecretRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getEraseSecretMethod(), getCallOptions(), request);
+    }
+
+    /**
+     * <pre>
+     * Crypto-Shredding (DSGVO Art. 17): zerstört den Subject-Schlüssel —
+     * ALLE Secrets des Subjects werden unlesbar, auch in alten Backups.
+     * Antwort: Anzahl betroffener Secret-Versionen. Rolle: admin.
+     * </pre>
+     */
+    public replaydb.Replaydb.EraseSubjectResponse eraseSubject(replaydb.Replaydb.EraseSubjectRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getEraseSubjectMethod(), getCallOptions(), request);
+    }
   }
 
   /**
@@ -2833,9 +3193,17 @@ public final class ReplayDBGrpc {
 
     /**
      * <pre>
-     * Ändert Modul/Filter/Limits einer inaktiven Projektion (None = Feld
+     * Ändert Modul/Filter/Limits einer Projektion (None = Feld
      * unverändert); start_seq ist nicht änderbar — die Position ändert
-     * ResetProjection.
+     * ResetProjection. Blue/Green (M3.7): läuft in JEDEM Zustand als
+     * Hintergrund-Rebuild in einem eigenen Schatten-Namensraum — die
+     * aktive Projektion bleibt lesbar und schreibt weiter; der Server
+     * schaltet atomar um, sobald der Schatten am Log-Head ist (beide
+     * aktuell). Schlägt der Schatten fehl, bleibt die alte Konfiguration
+     * aktiv (update_error meldet den Grund). Während des Updates sind
+     * Start/Stop/Delete/Reset und ein weiteres Update mit
+     * FailedPrecondition abgelehnt; der Stand ist über
+     * ProjectionInfo.update_in_progress/update_error sichtbar.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<replaydb.Replaydb.ProjectionInfo> updateProjection(
@@ -3005,6 +3373,60 @@ public final class ReplayDBGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getListStreamsMethod(), getCallOptions()), request);
     }
+
+    /**
+     * <pre>
+     * Legt ein Secret an (secret_id leer → neue UUID, version = 1) oder
+     * aktualisiert es (gesetzte secret_id → version + 1, subject muss
+     * übereinstimmen). Antwort: vergebene (secret_id, version) für die
+     * Referenz im folgenden Append (Put-vor-Append, Konzept Abschnitt 5A).
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<replaydb.Replaydb.PutSecretResponse> putSecret(
+        replaydb.Replaydb.PutSecretRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getPutSecretMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * Löst eine Referenz auf: Klartext nur gegen Authz + Audit-Log.
+     * Unbekannt → NotFound; gelöscht → FailedPrecondition + secret_error
+     * ("erased"). Rolle: writer.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<replaydb.Replaydb.GetSecretResponse> getSecret(
+        replaydb.Replaydb.GetSecretRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetSecretMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * Löscht eine einzelne Secret-Version (Tombstone im Vault-Log);
+     * Auflösung liefert danach "erased". Der verschlüsselte Wert bleibt
+     * physisch liegen (nur Subject-Erase zerstört den Schlüssel).
+     * Rolle: admin.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<replaydb.Replaydb.EraseSecretResponse> eraseSecret(
+        replaydb.Replaydb.EraseSecretRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getEraseSecretMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * Crypto-Shredding (DSGVO Art. 17): zerstört den Subject-Schlüssel —
+     * ALLE Secrets des Subjects werden unlesbar, auch in alten Backups.
+     * Antwort: Anzahl betroffener Secret-Versionen. Rolle: admin.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<replaydb.Replaydb.EraseSubjectResponse> eraseSubject(
+        replaydb.Replaydb.EraseSubjectRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getEraseSubjectMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_APPEND = 0;
@@ -3036,8 +3458,12 @@ public final class ReplayDBGrpc {
   private static final int METHODID_SERVER_STATS = 26;
   private static final int METHODID_LIST_STREAMS = 27;
   private static final int METHODID_BACKUP = 28;
-  private static final int METHODID_SUBSCRIBE = 29;
-  private static final int METHODID_RESTORE = 30;
+  private static final int METHODID_PUT_SECRET = 29;
+  private static final int METHODID_GET_SECRET = 30;
+  private static final int METHODID_ERASE_SECRET = 31;
+  private static final int METHODID_ERASE_SUBJECT = 32;
+  private static final int METHODID_SUBSCRIBE = 33;
+  private static final int METHODID_RESTORE = 34;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -3171,6 +3597,22 @@ public final class ReplayDBGrpc {
         case METHODID_BACKUP:
           serviceImpl.backup((replaydb.Replaydb.BackupRequest) request,
               (io.grpc.stub.StreamObserver<replaydb.Replaydb.BackupMessage>) responseObserver);
+          break;
+        case METHODID_PUT_SECRET:
+          serviceImpl.putSecret((replaydb.Replaydb.PutSecretRequest) request,
+              (io.grpc.stub.StreamObserver<replaydb.Replaydb.PutSecretResponse>) responseObserver);
+          break;
+        case METHODID_GET_SECRET:
+          serviceImpl.getSecret((replaydb.Replaydb.GetSecretRequest) request,
+              (io.grpc.stub.StreamObserver<replaydb.Replaydb.GetSecretResponse>) responseObserver);
+          break;
+        case METHODID_ERASE_SECRET:
+          serviceImpl.eraseSecret((replaydb.Replaydb.EraseSecretRequest) request,
+              (io.grpc.stub.StreamObserver<replaydb.Replaydb.EraseSecretResponse>) responseObserver);
+          break;
+        case METHODID_ERASE_SUBJECT:
+          serviceImpl.eraseSubject((replaydb.Replaydb.EraseSubjectRequest) request,
+              (io.grpc.stub.StreamObserver<replaydb.Replaydb.EraseSubjectResponse>) responseObserver);
           break;
         default:
           throw new AssertionError();
@@ -3413,6 +3855,34 @@ public final class ReplayDBGrpc {
               replaydb.Replaydb.RestoreMessage,
               replaydb.Replaydb.RestoreResponse>(
                 service, METHODID_RESTORE)))
+        .addMethod(
+          getPutSecretMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              replaydb.Replaydb.PutSecretRequest,
+              replaydb.Replaydb.PutSecretResponse>(
+                service, METHODID_PUT_SECRET)))
+        .addMethod(
+          getGetSecretMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              replaydb.Replaydb.GetSecretRequest,
+              replaydb.Replaydb.GetSecretResponse>(
+                service, METHODID_GET_SECRET)))
+        .addMethod(
+          getEraseSecretMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              replaydb.Replaydb.EraseSecretRequest,
+              replaydb.Replaydb.EraseSecretResponse>(
+                service, METHODID_ERASE_SECRET)))
+        .addMethod(
+          getEraseSubjectMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              replaydb.Replaydb.EraseSubjectRequest,
+              replaydb.Replaydb.EraseSubjectResponse>(
+                service, METHODID_ERASE_SUBJECT)))
         .build();
   }
 
@@ -3492,6 +3962,10 @@ public final class ReplayDBGrpc {
               .addMethod(getListStreamsMethod())
               .addMethod(getBackupMethod())
               .addMethod(getRestoreMethod())
+              .addMethod(getPutSecretMethod())
+              .addMethod(getGetSecretMethod())
+              .addMethod(getEraseSecretMethod())
+              .addMethod(getEraseSubjectMethod())
               .build();
         }
       }
